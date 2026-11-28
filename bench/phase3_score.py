@@ -38,7 +38,17 @@ def packets(private):
 def review(row, labels):
     key = row["id"] + "/" + row["answer_digest"]
     marks = labels[key] if row["claim_lines"] else []
-    return {**row, **quality(row, {"digest": row["answer_digest"], "atoms": marks})}
+    graded = row
+    if isinstance(marks, dict):
+        # A reviewed fragment can contain no proposition, for example a truncated interjection.
+        ignored = {int(line) for line, reason in marks["ignored_lines"].items() if reason.strip()}
+        original = set(range(1, row["claim_lines"] + 1))
+        if not ignored <= original or len(ignored) != len(marks["ignored_lines"]):
+            raise ValueError("Invalid nonfactual line annotation")
+        renumber = {line: i for i, line in enumerate(sorted(original - ignored), 1)}
+        marks = [[renumber[line], *rest] for line, *rest in marks["atoms"]]
+        graded = {**row, "claim_lines": len(renumber)}
+    return {**row, **quality(graded, {"digest": row["answer_digest"], "atoms": marks})}
 
 
 def quality_summary(rows):
