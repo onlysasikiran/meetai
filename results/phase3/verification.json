@@ -1,0 +1,12 @@
+{
+  "freeze_files_verified": 22,
+  "matched_primary_queries": 19,
+  "cold_calls": 76,
+  "exact_cache_hits": 190,
+  "matched_sources": 10,
+  "scale_variants_per_system": 9,
+  "scale_cold_queries": 36,
+  "largest_requested_tier": 500000,
+  "separate_speaker_turns": 20000,
+  "formats": "equal normalized turns, delivered IDs and released answers for TXT, Markdown and text-layer PDF"
+}
