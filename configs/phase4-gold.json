@@ -1,0 +1,22 @@
+{
+  "el4-004-1": {"attendance": true, "category": "attendance"},
+  "el4-004-2": {"evidence": [[[63]]]},
+  "el4-004-3": {"facts": ["first named event", "second named event"], "evidence": [[[56],[57],[103]],[[56],[58],[84],[87],[88]]]},
+  "el4-005-1": {"attendance": true, "category": "attendance"},
+  "el4-005-2": {"category": "topic-summary", "facts": ["organize workshop or satellite event", "two potential venues"], "evidence": [[[59,64],[147],[509]],[[124],[232,236,238]]]},
+  "el4-005-3": {"category": "temporal", "facts": ["special session will not go ahead", "satellite event option"], "evidence": [[[44],[44,55,56]],[[59,64],[66,67],[509]]]},
+  "el4-006-1": {"attendance": true, "category": "attendance"},
+  "el4-006-2": {"facts": ["named conference as the test"], "evidence": [[[49,51],[51],[56]]]},
+  "el4-006-3": {"evidence": [[[78],[79]]]},
+  "el4-007-1": {"attendance": true, "category": "attendance"},
+  "el4-007-2": {"category": "topic-summary", "facts": ["overall poor performance", "slow with poor recognition", "operator login workaround", "investigate recognition"], "evidence": [[[17],[21]],[[21]],[[27,28],[28]],[[37,39],[38,39]]]},
+  "el4-007-3": {"category": "temporal", "evidence": [[[16,17],[17],[38,39]]]},
+  "el4-008-1": {"attendance": true, "category": "attendance"},
+  "el4-008-2": {"category": "multi-hop", "evidence": [[[57,62]]]},
+  "el4-008-3": {"evidence": [[[48,49]]]},
+  "qm4-Bed008": {"facts": ["distinguish the two models and assign values", "running budget influences decisions", "financial policy scale"], "evidence": [[[46]],[[57,60],[57]],[[62],[80]]]},
+  "qm4-Bmr014": {"facts": ["consider additional headsets", "new base station", "replace wired microphones with wireless"], "evidence": [[[79,81],[79]],[[83],[91,92]],[[81,83],[83],[98,100]]]},
+  "qm4-Bro004": {"facts": ["diversity can hurt training results", "no good results yet"], "evidence": [[[219]],[[227]]]},
+  "qm4-ES2011a": {"facts": ["dolphin and its traits", "designer's animal was easy to draw", "horse suggestion", "water resistant, strong and furry", "25 euro selling price", "50 million euro profit aim", "reflect on remote control experience"], "evidence": [[[32,37]],[[55]],[[67,73]],[[77]],[[85],[87]],[[85],[87]],[[98]]]},
+  "qm4-IS1003a": {"facts": ["original", "trendy", "easy to use", "international", "affordable"], "evidence": [[[5]],[[5]],[[5],[128]],[[29],[114],[121]],[[123]]]}
+}
