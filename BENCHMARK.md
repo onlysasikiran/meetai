@@ -75,3 +75,20 @@ python3 -m bench.phase3_checkpoint --pending
 ~~~
 
 For a new independent execution, install the pinned dependencies with `bash scripts/setup.sh`, then use `bash scripts/reproduce_phase3.sh`. The runner writes fresh outputs into `.work/phase3`. If reviewed answer hashes change, inspect the blinded packet and provide the new labels before scoring. [Claim rubric](#claim-review) · [Checkpoint recovery commands](results/phase3/checkpoints/README.md)
+
+## Phase 4 final comparison
+
+Phase 4 uses a new disjoint roster of 35 questions and repeats the 19 Phase 3 questions as a regression set. The fresh roster includes 15 ELITR questions, five QMSum topic questions and 15 synthetic questions from three new meetings. Review support uses the original transcript. The evaluation records disagreements between the upstream reference and transcript in the protocol. [Roster and adjudications](configs/phase4-protocol.json) · [Gold evidence IDs](configs/phase4-gold.json)
+
+Each paired batch reads the same original text, uses identical pinned CPU models, and caps generator evidence at 1,024 tokens. Each system uses at most one generation per question. An explicit cited answer can skip generation. Each primary query is measured on one cold request and five exact cache replays. Batch order derives from the batch hash. Per-batch RAM is peak resident memory for one process. Ingestion reports token counts divided by total build times and includes the two MeetingBank segments. Timing is a matched comparison on hosted CPUs.
+
+Evidence recall is checked against the complete source-turn groups. An attendance question uses one source group per named participant. A silent or unidentified attendee may be absent from the transcript evidence. The real subset excluding attendance is published alongside overall quality. Citation support requires the cited evidence to establish a claim, including its alias relation when applicable.
+
+The held-out questions and evidence stayed fixed after the configuration freeze. A reviewer assessed the outputs by answer fingerprint with system labels hidden. The scoreboard uses meeting-cluster bootstrap intervals. Synthetic transcripts are reproducible fixtures. Their templated patterns are evaluated separately from the real meetings. [Freeze](configs/phase4-freeze.json) · [Scorer](bench/phase4_score.py)
+
+```bash
+python -m bench.phase4 --pending
+.venv/bin/python -m bench.phase4_score
+```
+
+To reproduce a batch, run setup and use `.venv/bin/python -m bench.phase4 --batch BATCH_NAME`. The command skips an intact batch. A new answer fingerprint requires an updated review. Source transcripts and unredacted model predictions stay in the encrypted review packet. Phase 3 scripts and inputs can be replayed from its original checkpoint commit. [Phase 4 checkpoints](results/phase4/checkpoints) · [Phase 3 checkpoint](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)

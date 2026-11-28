@@ -74,6 +74,7 @@ if st.button(
                     json.dumps(result, ensure_ascii=False, indent=2),
                     "meetai-results.json",
                     "application/json",
+                    on_click="ignore",
                 )
         except (requests.RequestException, ValueError):
             st.error(
