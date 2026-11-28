@@ -1,0 +1,170 @@
+name: MeetAI Phase 4 checkpoints
+on:
+  workflow_dispatch:
+  push:
+    branches: [phase-4-delivery]
+    paths: [.github/workflows/phase4.yml]
+permissions:
+  contents: read
+concurrency:
+  group: meetai-phase4-delivery
+  cancel-in-progress: false
+env:
+  PYTHONHASHSEED: "0"
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "4"
+  TOKENIZERS_PARALLELISM: "false"
+jobs:
+  pending:
+    if: github.ref == 'refs/heads/phase-4-delivery'
+    runs-on: ubuntu-24.04
+    outputs:
+      batches: ${{ steps.queue.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: queue
+        run: echo "batches=$(python3 -m bench.phase4 --pending)" >> "$GITHUB_OUTPUT"
+
+  prepare:
+    needs: pending
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        id: inputs
+        with:
+          path: |
+            .work/wheels
+            .assets
+          key: phase4-ubuntu24-py312-v1-${{ hashFiles('requirements.lock', 'configs/*assets.json') }}
+      - if: steps.inputs.outputs.cache-hit != 'true'
+        env:
+          CMAKE_BUILD_PARALLEL_LEVEL: "4"
+          CMAKE_ARGS: "-DGGML_NATIVE=OFF -DGGML_AVX=ON -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_AVX512=OFF -DGGML_OPENMP=ON -DLLAMA_CURL=OFF"
+        run: |
+          python -m pip wheel --no-binary=llama-cpp-python -r requirements.lock -w .work/wheels
+          for attempt in 1 2 3; do
+            python scripts/assets.py && break
+            if [[ "$attempt" == 3 ]]; then exit 1; fi
+            sleep 8
+          done
+
+  measure:
+    needs: [pending, prepare]
+    if: needs.pending.outputs.batches != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 26
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        batch: ${{ fromJSON(needs.pending.outputs.batches) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .work/wheels
+            .assets
+          key: phase4-ubuntu24-py312-v1-${{ hashFiles('requirements.lock', 'configs/*assets.json') }}
+          fail-on-cache-miss: true
+      - name: Measure both systems on this runner
+        env:
+          MEETAI_BATCH: ${{ matrix.batch }}
+        run: |
+          python -m pip install --no-index --find-links=.work/wheels -r requirements.lock
+          python -m bench.phase4 --batch "$MEETAI_BATCH"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: phase4-${{ matrix.batch }}
+          path: results/phase4/checkpoints/${{ matrix.batch }}
+          retention-days: 30
+      - name: Persist the completed pair
+        env:
+          MEETAI_BATCH: ${{ matrix.batch }}
+        run: bash scripts/publish_phase4_batch.sh
+
+  audit:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            .work/wheels
+            .assets
+          key: phase4-ubuntu24-py312-v1-${{ hashFiles('requirements.lock', 'configs/*assets.json') }}
+          fail-on-cache-miss: true
+      - name: Exercise real model integrations and local UI
+        run: |
+          set -o pipefail
+          python -m pip install --no-index --find-links=.work/wheels -r requirements.lock
+          python -m pip install -r requirements-ui.lock
+          folder=results/phase4/checkpoints/audit
+          mkdir -p "$folder"
+          python -m pytest -q | tee "$folder/pytest.txt"
+          python -m bench.phase4_acceptance
+          cp .work/phase4-interface.json "$folder/interface.json"
+      - name: Build and smoke test the Compose services
+        run: |
+          set -eu
+          folder=results/phase4/checkpoints/audit
+          docker compose config --quiet
+          docker compose build
+          docker compose up -d --no-build
+          trap 'docker compose down' EXIT
+          docker compose cp .assets/models api:/tmp/models
+          docker compose exec -T -u 0 api sh -c 'mv /tmp/models /app/.assets/models && chmod -R a+rX /app/.assets/models'
+          curl -fsS --retry 20 --retry-connrefused --retry-delay 1 http://127.0.0.1:8501/_stcore/health
+          docker compose cp examples/launch.txt api:/tmp/launch.txt
+          docker compose exec -T api python - <<'PY' | tee "$folder/container.txt"
+          from pathlib import Path
+          import requests
+          health = requests.get("http://127.0.0.1:8000/health", timeout=15)
+          health.raise_for_status()
+          assert health.json()["status"] == "ready"
+          payload = Path("/tmp/launch.txt").read_bytes()
+          answer = requests.post(
+              "http://127.0.0.1:8000/analyze",
+              files={"transcript": ("launch.txt", payload)},
+              data={"question": "Who is the current launch owner?"}, timeout=180,
+          )
+          answer.raise_for_status()
+          assert any("Priya" in c["text"] for c in answer.json()["claims"])
+          print("Built the image, started both services, and verified a model-backed container answer.")
+          PY
+      - name: Persist the audit evidence
+        env:
+          MEETAI_BATCH: audit
+        run: |
+          python - <<'PY'
+          from bench.phase4 import OUT, protocol, sha, write
+          import os
+          folder = OUT / "audit"
+          write(folder/"done.json", dict(batch="audit", protocol=protocol(),
+                source_commit=os.environ["GITHUB_SHA"], workflow=os.environ["GITHUB_RUN_ID"],
+                files={p.name:sha(p) for p in folder.iterdir() if p.name!="done.json"}))
+          PY
+          bash scripts/publish_phase4_batch.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase4-audit
+          path: results/phase4/checkpoints/audit
+          retention-days: 30
