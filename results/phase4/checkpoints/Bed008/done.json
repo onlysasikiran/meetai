@@ -1,0 +1,15 @@
+{
+  "batch": "Bed008",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "ba34a48a2ef2653621d0abb0a9d53125efba486d2a9255f99a6becb34a00622c",
+    "meetai.json": "5ac562ad1afb6870e489977d4550b8378b81df6469ec8e8ae9e775db1a271d64",
+    "review.cms": "1517f81ec958977e5fdbac60b4b8a5566fbfbdfa7c9aa8354c4cbbe0123c2517"
+  }
+}
