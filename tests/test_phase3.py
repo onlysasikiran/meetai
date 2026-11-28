@@ -71,3 +71,14 @@ def test_resume_rejects_changed_protocol_or_missing_file(tmp_path, monkeypatch):
     assert not cp.valid("probe")
     write(folder/"done.json",{"batch":"probe","protocol":"new","files":{"probe.json":"missing"}})
     assert not cp.valid("probe")
+
+
+def test_explicitly_reviewed_truncated_line_does_not_create_a_fact():
+    from bench.phase3_score import review
+
+    row = {"id": "example", "answer_digest": "digest", "claim_lines": 2, "gold_units": 1, "abstained": False}
+    labels = {"example/digest": {"atoms": [[1, 1, 1, 1]], "ignored_lines": {"2": "Truncated interjection"}}}
+    scored = review(row, labels)
+    assert scored["correctness"] == 1 and scored["atom_count"] == 1
+    with pytest.raises(ValueError, match="requires an atom review"):
+        review(row, {"example/digest": [[1, 1, 1, 1]]})
