@@ -1,0 +1,102 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.8061596240000029,
+  "queries": [
+    {
+      "id": "qm4-Bro004",
+      "meeting": "Bro004",
+      "dataset": "QMSum",
+      "split": "fresh",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 799,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 913,
+        "completion_tokens": 120,
+        "total_tokens": 1033
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.005592499000002249,
+        "rerank_s": 0.07143824899999629,
+        "assembly_s": 0.009664294000003792,
+        "generation_s": 54.441495144,
+        "validation_s": 0.00038477500001476983,
+        "total_s": 54.532565852000005
+      },
+      "cold_repeats_s": [
+        54.532572301000016
+      ],
+      "warm_s": [
+        6.74140000000989e-05,
+        2.96129999810546e-05,
+        2.21229999795014e-05,
+        1.9119000000955566e-05,
+        1.957199998514625e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "237",
+        "238",
+        "239",
+        "240",
+        "241",
+        "242",
+        "243",
+        "244",
+        "245",
+        "246",
+        "247",
+        "248",
+        "249",
+        "250",
+        "251",
+        "252",
+        "253",
+        "254",
+        "255",
+        "256",
+        "257",
+        "258",
+        "427.2",
+        "428",
+        "429",
+        "430",
+        "431",
+        "432"
+      ],
+      "answer_digest": "12a5421ad39039ca585f6132b1ac4b5c581e3d5cf8559e971d2485cd8354906d"
+    }
+  ],
+  "ingestion": {
+    "Bro004": {
+      "tokens": 20657,
+      "seconds": 2.4542158339999958,
+      "cache_hit": false,
+      "turns": 751,
+      "chunks": 180,
+      "source_sha256": "71bba8a83dda1ebb0dc6d56dc8113c321e8d95ac07ebf672ceaebeb1443e05ea",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4979.94140625
+}

@@ -1,0 +1,15 @@
+{
+  "batch": "Bro004",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "f00ebdc9eb7da01a575dd19b135fa784a2ebcd9905a55bde8c1b55794c627d63",
+    "meetai.json": "b7bbbedb815478532057f6080e1faec713aa91360422a1442f69f17ce8d859be",
+    "review.cms": "ddc1a1def44d9fab60841adab737b2bcc88c7662ad977607c8e21e5c53521701"
+  }
+}
