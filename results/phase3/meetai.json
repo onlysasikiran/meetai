@@ -1,0 +1,2031 @@
+{
+  "system": "meetai",
+  "config_sha256": "857171c9d61178f8d3cb094d3103f341602baa9427bf5caeff4c7a39d8fb8d44",
+  "cold_passes": 2,
+  "warm_passes": 5,
+  "runtime": {
+    "pairing": "same runner for both systems within every meeting",
+    "batches": {
+      "meeting_en_test2_001": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "meeting_en_test2_002": {
+        "cpu": "AMD EPYC 9V45 96-Core Processor",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "meeting_en_test2_003": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "Bed003": {
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "Bmr006": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "ES2004a": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "test-s81037": {
+        "cpu": "Intel(R) Xeon(R) 6975P-C",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39"
+      },
+      "test-s24911": {
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      },
+      "bank": {
+        "cpu": "AMD EPYC 7763 64-Core Processor",
+        "cpus": 4,
+        "python": "3.12.16",
+        "packages": {
+          "llama-cpp-python": "0.3.19",
+          "onnxruntime": "1.23.2",
+          "numpy": "2.3.5",
+          "pypdf": "6.21.4",
+          "tokenizers": "0.22.1"
+        },
+        "omp": "6",
+        "blas": "1",
+        "hash_seed": "0",
+        "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39"
+      }
+    }
+  },
+  "ingestion": {
+    "meeting_en_test2_001": {
+      "tokens": 4376,
+      "seconds": 0.6476544130000548,
+      "cache_hit": false,
+      "turns": 321,
+      "chunks": 40,
+      "graph_cache_hit": false,
+      "blocks": 7,
+      "links": 200,
+      "dataset": "ELITR-Bench",
+      "source_sha256": "08dd26a00d9fdd8b848963ce9ba833015b136f2a8575e7379156e76776807211"
+    },
+    "meeting_en_test2_002": {
+      "tokens": 17638,
+      "seconds": 1.6062662570000157,
+      "cache_hit": false,
+      "turns": 1021,
+      "chunks": 154,
+      "graph_cache_hit": false,
+      "blocks": 26,
+      "links": 770,
+      "dataset": "ELITR-Bench",
+      "source_sha256": "fdad52db9066d9632fe67c021f931a5ce2ee64cbc76b98cc5d1065aeae12a083"
+    },
+    "meeting_en_test2_003": {
+      "tokens": 13895,
+      "seconds": 1.7882223259999819,
+      "cache_hit": false,
+      "turns": 657,
+      "chunks": 123,
+      "graph_cache_hit": false,
+      "blocks": 22,
+      "links": 615,
+      "dataset": "ELITR-Bench",
+      "source_sha256": "bb04077575d43ee026c67b10ade06b17aa72f9a9e5e66d8578a00917e3d7e641"
+    },
+    "Bed003": {
+      "tokens": 20841,
+      "seconds": 6.4630590520000055,
+      "cache_hit": false,
+      "turns": 1029,
+      "chunks": 187,
+      "graph_cache_hit": false,
+      "blocks": 32,
+      "links": 935,
+      "dataset": "QMSum",
+      "source_sha256": "d0b1a62977011ad47dc9eade6e9a4b8013b34b8543d5149cf30efa0eae157897"
+    },
+    "Bmr006": {
+      "tokens": 33790,
+      "seconds": 4.566562057999988,
+      "cache_hit": false,
+      "turns": 1368,
+      "chunks": 302,
+      "graph_cache_hit": false,
+      "blocks": 51,
+      "links": 1510,
+      "dataset": "QMSum",
+      "source_sha256": "1859c01ef535e3670ba83f62bf5bc2dc14a5ecdd12b243a8047f58e03e56fa51"
+    },
+    "ES2004a": {
+      "tokens": 4994,
+      "seconds": 0.7151558349999618,
+      "cache_hit": false,
+      "turns": 320,
+      "chunks": 45,
+      "graph_cache_hit": false,
+      "blocks": 8,
+      "links": 225,
+      "dataset": "QMSum",
+      "source_sha256": "52f7b39b7540b6f8576955170f4fe20b939cf55317f871349d293f16bef3c926"
+    },
+    "test-s81037": {
+      "tokens": 6629,
+      "seconds": 0.6559792309999466,
+      "cache_hit": false,
+      "turns": 287,
+      "chunks": 54,
+      "graph_cache_hit": false,
+      "blocks": 9,
+      "links": 270,
+      "dataset": "MeetAI-Stress",
+      "source_sha256": "ab24ce1836ce4b637bd248e7dd000ca1046d1cec2b86676ffb43db1321a43742"
+    },
+    "test-s24911": {
+      "tokens": 21627,
+      "seconds": 4.905117097000016,
+      "cache_hit": false,
+      "turns": 917,
+      "chunks": 180,
+      "graph_cache_hit": false,
+      "blocks": 30,
+      "links": 900,
+      "dataset": "MeetAI-Stress",
+      "source_sha256": "6ee6ff3b8ad0e596e38fb1404b7cc4a694bbbe4476cb2dac8aca0018781bf387"
+    },
+    "test-bank-first": {
+      "tokens": 1504,
+      "seconds": 0.43046835200000544,
+      "cache_hit": false,
+      "turns": 52,
+      "chunks": 12,
+      "graph_cache_hit": false,
+      "blocks": 2,
+      "links": 60,
+      "dataset": "MeetingBank",
+      "uid": "SeattleCityCouncil_06132016_Res 31669",
+      "source_sha256": "dd4a20bb1816db8b651b3111467cb20c675265ebc49cbdd17eb1d8b2923a6676"
+    },
+    "test-bank-longest": {
+      "tokens": 91126,
+      "seconds": 25.176491503999983,
+      "cache_hit": false,
+      "turns": 5061,
+      "chunks": 793,
+      "graph_cache_hit": false,
+      "blocks": 133,
+      "links": 3965,
+      "dataset": "MeetingBank",
+      "uid": "DenverCityCouncil_02082021_20-0888",
+      "source_sha256": "325c635f2f09d1b4d0b7311cc9d8113ab3e45c895785a8bf746039de215d0e61"
+    }
+  },
+  "queries": [
+    {
+      "id": "et-001-1",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_001",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 1,
+      "context_tokens": 396,
+      "complete_turns": [
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        44,
+        45,
+        46,
+        56,
+        57,
+        58,
+        60,
+        61,
+        62
+      ],
+      "delivered_ids": [
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "44",
+        "45",
+        "46",
+        "56",
+        "57",
+        "58",
+        "60",
+        "61",
+        "62"
+      ],
+      "usage": {
+        "prompt_tokens": 504,
+        "completion_tokens": 52,
+        "total_tokens": 556
+      },
+      "evidence_recall": 0.5,
+      "cold_s": 30.067653431000053,
+      "stage_s": {
+        "retrieval_s": 0.005821232000016607,
+        "rerank_s": 0.07102153300002101,
+        "expansion_s": 0.0009994160000132979,
+        "turn_rerank_s": 0.04303900299998986,
+        "assembly_s": 0.009109450999972069,
+        "generation_s": 29.713594769999986,
+        "validation_s": 0.2222841499999504,
+        "total_s": 30.067647653999984
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        30.067653431000053,
+        30.666261584999916
+      ],
+      "without_validation_digest": "19f4961e7f9b675a113438586d22f2e0ae271b9f83f4ca535dca245547884406",
+      "without_validation_lines": 1,
+      "warm_s": [
+        9.780300001693831e-05,
+        5.1558999984990805e-05,
+        3.506099994865508e-05,
+        3.666800000701187e-05,
+        3.518200003327365e-05
+      ]
+    },
+    {
+      "id": "et-001-2",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_001",
+      "category": "simple",
+      "gold_units": 3,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 0,
+      "context_tokens": 362,
+      "complete_turns": [
+        35,
+        36,
+        37,
+        38,
+        40,
+        41,
+        42,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67
+      ],
+      "delivered_ids": [
+        "35",
+        "36",
+        "37",
+        "38",
+        "40",
+        "41",
+        "42",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67"
+      ],
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 1,
+        "total_tokens": 468
+      },
+      "evidence_recall": 0.6666666666666666,
+      "cold_s": 21.203071139999906,
+      "stage_s": {
+        "retrieval_s": 0.005561078000027919,
+        "rerank_s": 0.06929976499998247,
+        "expansion_s": 0.0009126050000531905,
+        "turn_rerank_s": 0.038046229000087806,
+        "assembly_s": 0.009014173999958075,
+        "generation_s": 21.07848214899991,
+        "validation_s": 0.00010670900007880846,
+        "total_s": 21.203067121999993
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        21.203071139999906,
+        21.272390438000002
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00016974699997263087,
+        3.7583999983326066e-05,
+        2.9500999971787678e-05,
+        2.5602000050639617e-05,
+        2.4686999950063182e-05
+      ]
+    },
+    {
+      "id": "et-002-1",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_002",
+      "category": "simple",
+      "gold_units": 8,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 0,
+      "context_tokens": 588,
+      "complete_turns": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        251,
+        252,
+        253,
+        254,
+        255,
+        256,
+        509,
+        510,
+        511
+      ],
+      "delivered_ids": [
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "251",
+        "252",
+        "253",
+        "254",
+        "255",
+        "256",
+        "509",
+        "510",
+        "511"
+      ],
+      "usage": {
+        "prompt_tokens": 693,
+        "completion_tokens": 1,
+        "total_tokens": 694
+      },
+      "evidence_recall": 0.5,
+      "cold_s": 21.362553479000013,
+      "stage_s": {
+        "retrieval_s": 0.004302878999993709,
+        "rerank_s": 0.05136344100000656,
+        "expansion_s": 0.000775809999993271,
+        "turn_rerank_s": 0.03423595099999943,
+        "assembly_s": 0.011584480999999869,
+        "generation_s": 21.257438717000014,
+        "validation_s": 0.0007944480000219301,
+        "total_s": 21.362546218000006
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        21.362553479000013,
+        20.95805806599998
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.0001262810000071113,
+        5.0406000013936136e-05,
+        3.72069999912128e-05,
+        3.332000000000335e-05,
+        3.268000000389293e-05
+      ]
+    },
+    {
+      "id": "et-002-2",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_002",
+      "category": "simple",
+      "gold_units": 3,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 1,
+      "context_tokens": 1022,
+      "complete_turns": [
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        36,
+        37,
+        38,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        93,
+        94,
+        95,
+        99,
+        100,
+        101,
+        287,
+        288,
+        289,
+        290,
+        291,
+        641,
+        642,
+        643
+      ],
+      "delivered_ids": [
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "36",
+        "37",
+        "38",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "71",
+        "72",
+        "73",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "93",
+        "94",
+        "95",
+        "99",
+        "100",
+        "101",
+        "287",
+        "288",
+        "289",
+        "290",
+        "291",
+        "641",
+        "642",
+        "643"
+      ],
+      "usage": {
+        "prompt_tokens": 1134,
+        "completion_tokens": 66,
+        "total_tokens": 1200
+      },
+      "evidence_recall": 0.0,
+      "cold_s": 43.06387786099998,
+      "stage_s": {
+        "retrieval_s": 0.005170075999984647,
+        "rerank_s": 0.05280951200001027,
+        "expansion_s": 0.0008485390000032567,
+        "turn_rerank_s": 0.03482635099999243,
+        "assembly_s": 0.03485142900001392,
+        "generation_s": 42.93288762499998,
+        "validation_s": 0.0001483739999912359,
+        "total_s": 43.06387221299997
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        43.06387786099998,
+        42.68949636499997
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00017600500001435648,
+        3.641500001094755e-05,
+        3.649499996072336e-05,
+        2.4877000043943553e-05,
+        2.460700000028737e-05
+      ]
+    },
+    {
+      "id": "et-003-1",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_003",
+      "category": "simple",
+      "gold_units": 4,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 1,
+      "context_tokens": 300,
+      "complete_turns": [
+        331,
+        332,
+        333,
+        339,
+        340,
+        341,
+        342,
+        368,
+        369,
+        370
+      ],
+      "delivered_ids": [
+        "331",
+        "332",
+        "333",
+        "339",
+        "340",
+        "341",
+        "342",
+        "368",
+        "369",
+        "370"
+      ],
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 72,
+        "total_tokens": 478
+      },
+      "evidence_recall": 0.75,
+      "cold_s": 27.95609565799998,
+      "stage_s": {
+        "retrieval_s": 0.005385818999968706,
+        "rerank_s": 0.06879147500001181,
+        "expansion_s": 0.0003165489999901183,
+        "turn_rerank_s": 0.04995121700000027,
+        "assembly_s": 0.005065102999992632,
+        "generation_s": 27.258678748999955,
+        "validation_s": 0.5662415979999764,
+        "total_s": 27.956089917999975
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        27.95609565799998,
+        28.397812361999968
+      ],
+      "without_validation_digest": "0ecc0b158d102b84ca15c327be53f79e4c60f3605a6ba335bbbd067b3da40ca2",
+      "without_validation_lines": 1,
+      "warm_s": [
+        9.817799997335896e-05,
+        4.6725000004244066e-05,
+        3.348500001720822e-05,
+        2.9296999969119497e-05,
+        3.201900000249225e-05
+      ]
+    },
+    {
+      "id": "et-003-2",
+      "dataset": "ELITR-Bench",
+      "meeting": "meeting_en_test2_003",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "answer_digest": "979124f14ee87c41a05af37daa6e724cc2b3d65cc810fd7e2c6509a90123cf60",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 808,
+      "complete_turns": [
+        57,
+        58,
+        59,
+        60,
+        211,
+        212,
+        213,
+        214,
+        215,
+        216,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274,
+        281,
+        283,
+        284,
+        285,
+        290,
+        291,
+        292
+      ],
+      "delivered_ids": [
+        "57",
+        "58",
+        "59",
+        "60",
+        "211",
+        "212",
+        "213",
+        "214",
+        "215",
+        "216",
+        "269",
+        "270",
+        "271",
+        "272",
+        "273",
+        "274",
+        "281",
+        "283",
+        "284",
+        "285",
+        "290",
+        "291",
+        "292"
+      ],
+      "usage": {
+        "prompt_tokens": 917,
+        "completion_tokens": 120,
+        "total_tokens": 1037
+      },
+      "evidence_recall": 0.0,
+      "cold_s": 58.90541596100002,
+      "stage_s": {
+        "retrieval_s": 0.006050710000010895,
+        "rerank_s": 0.07524227400000427,
+        "expansion_s": 0.0009082569999918633,
+        "turn_rerank_s": 0.07330426100003251,
+        "assembly_s": 0.015393896999967183,
+        "generation_s": 58.554243930999974,
+        "validation_s": 0.1780193299999837,
+        "total_s": 58.90541181999998
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        58.90541596100002,
+        59.00386630999998
+      ],
+      "without_validation_digest": "979124f14ee87c41a05af37daa6e724cc2b3d65cc810fd7e2c6509a90123cf60",
+      "without_validation_lines": 1,
+      "warm_s": [
+        0.00015604399999347152,
+        3.775099997938014e-05,
+        3.0429999981151923e-05,
+        2.7246000001923676e-05,
+        2.6224999999158172e-05
+      ]
+    },
+    {
+      "id": "qt-Bed003-1",
+      "dataset": "QMSum",
+      "meeting": "Bed003",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 1,
+      "context_tokens": 916,
+      "complete_turns": [
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        146,
+        148,
+        150,
+        151,
+        152,
+        171,
+        172,
+        173,
+        180,
+        181,
+        434,
+        435,
+        436,
+        719,
+        720,
+        721
+      ],
+      "delivered_ids": [
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "143",
+        "145.3",
+        "146",
+        "148",
+        "150",
+        "151",
+        "152",
+        "171",
+        "172",
+        "173",
+        "180",
+        "181",
+        "434",
+        "435",
+        "436",
+        "719",
+        "720",
+        "721"
+      ],
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 52,
+        "total_tokens": 1081
+      },
+      "evidence_recall": 0.0,
+      "cold_s": 57.53097239800002,
+      "stage_s": {
+        "retrieval_s": 0.011003643999970336,
+        "rerank_s": 0.20776412800000799,
+        "expansion_s": 0.0012391849999744409,
+        "turn_rerank_s": 0.19849170599997024,
+        "assembly_s": 0.03812750100001949,
+        "generation_s": 57.069675496,
+        "validation_s": 0.0013188859999786473,
+        "total_s": 57.53096768900002
+      },
+      "llm_calls": 1,
+      "official_turn_recall": 0.7142857142857143,
+      "cold_repeats_s": [
+        57.53097239800002,
+        57.60643358100003
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00015687699999489269,
+        0.00010070999996969476,
+        8.352800000466232e-05,
+        7.819799998287635e-05,
+        7.772700001851263e-05
+      ]
+    },
+    {
+      "id": "qt-Bmr006-1",
+      "dataset": "QMSum",
+      "meeting": "Bmr006",
+      "category": "topic-summary",
+      "gold_units": 4,
+      "answer_digest": "e743b139cd89e682d89e1131b4f85600ef26c3f103b997de9b490af988073db2",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 4,
+      "context_tokens": 1018,
+      "complete_turns": [
+        15,
+        16,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        469,
+        470,
+        471
+      ],
+      "delivered_ids": [
+        "15",
+        "16.1",
+        "16.2",
+        "30",
+        "31",
+        "32",
+        "33.1",
+        "33.2",
+        "33.3",
+        "34",
+        "35",
+        "36",
+        "37",
+        "469",
+        "470",
+        "471"
+      ],
+      "usage": {
+        "prompt_tokens": 1130,
+        "completion_tokens": 120,
+        "total_tokens": 1250
+      },
+      "evidence_recall": 0.0,
+      "cold_s": 69.64307169,
+      "stage_s": {
+        "retrieval_s": 0.006855942999976605,
+        "rerank_s": 0.08254117300000985,
+        "expansion_s": 0.0009388180000087232,
+        "turn_rerank_s": 0.143732147999998,
+        "assembly_s": 0.03318109800000002,
+        "generation_s": 69.24131004400002,
+        "validation_s": 0.13186581899998373,
+        "total_s": 69.64306627599998
+      },
+      "llm_calls": 1,
+      "official_turn_recall": 0.0,
+      "cold_repeats_s": [
+        69.64307169,
+        69.653256575
+      ],
+      "without_validation_digest": "e979027329321393b75ac044cd1aa047aa5fca5cc6fa03392304ed1685de8fba",
+      "without_validation_lines": 4,
+      "warm_s": [
+        9.162500003867535e-05,
+        4.8812999978053995e-05,
+        3.260699998008931e-05,
+        2.8477000000748376e-05,
+        2.701400001114962e-05
+      ]
+    },
+    {
+      "id": "qt-ES2004a-1",
+      "dataset": "QMSum",
+      "meeting": "ES2004a",
+      "category": "topic-summary",
+      "gold_units": 6,
+      "answer_digest": "5d37a44831d72bdb5a90df4992e610146a2cfc0bc3610d850d6fe0e0e54293bb",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 963,
+      "complete_turns": [
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        184,
+        185,
+        186,
+        223,
+        224,
+        225,
+        226,
+        227,
+        238,
+        239,
+        267,
+        268,
+        269,
+        270,
+        309,
+        310,
+        311
+      ],
+      "delivered_ids": [
+        "9",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15.1",
+        "15.2",
+        "47",
+        "48",
+        "49",
+        "50",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "184",
+        "185",
+        "186",
+        "223",
+        "224",
+        "225",
+        "226",
+        "227",
+        "238",
+        "239",
+        "267",
+        "268",
+        "269",
+        "270",
+        "309",
+        "310",
+        "311"
+      ],
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 120,
+        "total_tokens": 1196
+      },
+      "evidence_recall": 0.16666666666666666,
+      "cold_s": 68.78183754100002,
+      "stage_s": {
+        "retrieval_s": 0.00638770000000477,
+        "rerank_s": 0.09087641200000007,
+        "expansion_s": 0.0009791279999831204,
+        "turn_rerank_s": 0.09376215099996443,
+        "assembly_s": 0.03881525500003136,
+        "generation_s": 68.2975525,
+        "validation_s": 0.25077273600004446,
+        "total_s": 68.78183247199996
+      },
+      "llm_calls": 1,
+      "official_turn_recall": 0.1223021582733813,
+      "cold_repeats_s": [
+        68.78183754100002,
+        68.78720285400004
+      ],
+      "without_validation_digest": "5d37a44831d72bdb5a90df4992e610146a2cfc0bc3610d850d6fe0e0e54293bb",
+      "without_validation_lines": 1,
+      "warm_s": [
+        0.00013432200000806915,
+        5.670899997767265e-05,
+        4.2451000012988516e-05,
+        3.897800002050644e-05,
+        3.055899992432387e-05
+      ]
+    },
+    {
+      "id": "s81037-initial",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s81037",
+      "category": "simple",
+      "gold_units": 1,
+      "answer_digest": "d70bddcc7d8134f7e2555425e3a00bd23984aaa954efde77be0f21ddf3e870f6",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 114,
+      "complete_turns": [
+        10,
+        11,
+        12,
+        46,
+        207
+      ],
+      "delivered_ids": [
+        "10",
+        "11",
+        "12",
+        "46",
+        "207"
+      ],
+      "usage": {
+        "prompt_tokens": 221,
+        "completion_tokens": 7,
+        "total_tokens": 228
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 10.824235940999984,
+      "stage_s": {
+        "retrieval_s": 0.004899832000091919,
+        "rerank_s": 0.06593420100000458,
+        "expansion_s": 0.001487123999936557,
+        "turn_rerank_s": 0.03479995500003952,
+        "assembly_s": 0.002206395999905908,
+        "generation_s": 10.697965791000001,
+        "validation_s": 0.015531989999999496,
+        "total_s": 10.824230690000036
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        10.824235940999984,
+        10.828309274999924
+      ],
+      "without_validation_digest": "d70bddcc7d8134f7e2555425e3a00bd23984aaa954efde77be0f21ddf3e870f6",
+      "without_validation_lines": 1,
+      "warm_s": [
+        7.95889999380961e-05,
+        3.7837999911971565e-05,
+        2.797100000861974e-05,
+        2.5123999989773438e-05,
+        2.3632000079487625e-05
+      ]
+    },
+    {
+      "id": "s81037-transfer",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s81037",
+      "category": "temporal",
+      "gold_units": 1,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 1,
+      "context_tokens": 39,
+      "complete_turns": [
+        46,
+        207
+      ],
+      "delivered_ids": [
+        "46",
+        "207"
+      ],
+      "usage": {
+        "prompt_tokens": 147,
+        "completion_tokens": 10,
+        "total_tokens": 157
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 7.921120345999952,
+      "stage_s": {
+        "retrieval_s": 0.0056423219999715,
+        "rerank_s": 0.06543703500005904,
+        "expansion_s": 0.0016417550000369374,
+        "turn_rerank_s": 0.034393412999975226,
+        "assembly_s": 0.0009673529999645325,
+        "generation_s": 7.7981833079999205,
+        "validation_s": 0.013553263000062543,
+        "total_s": 7.921116047000055
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        7.921120345999952,
+        7.939663120999967
+      ],
+      "without_validation_digest": "d08966d919309ef3defa0af002df67315496aaf35838065d8c327cdba653d201",
+      "without_validation_lines": 1,
+      "warm_s": [
+        0.00013175000003684545,
+        3.5189000072932686e-05,
+        2.792500004034082e-05,
+        2.472299991040927e-05,
+        2.318400004241994e-05
+      ]
+    },
+    {
+      "id": "s81037-final",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s81037",
+      "category": "temporal",
+      "gold_units": 2,
+      "answer_digest": "080ab4f1e3eeb174bf6cfe1101da3d95c4c0a2925c6fdde17446b1390a67dabf",
+      "claim_lines": 2,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 64,
+      "complete_turns": [
+        46,
+        207,
+        261
+      ],
+      "delivered_ids": [
+        "46",
+        "207",
+        "261"
+      ],
+      "usage": {
+        "prompt_tokens": 174,
+        "completion_tokens": 24,
+        "total_tokens": 198
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 10.958431439999913,
+      "stage_s": {
+        "retrieval_s": 0.006112605999874177,
+        "rerank_s": 0.06706646100008129,
+        "expansion_s": 0.0018571449999171818,
+        "turn_rerank_s": 0.03811090099998182,
+        "assembly_s": 0.0013816150000138805,
+        "generation_s": 10.820558414999937,
+        "validation_s": 0.02209527699994851,
+        "total_s": 10.958428507999997
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        10.958431439999913,
+        10.95178005699995
+      ],
+      "without_validation_digest": "080ab4f1e3eeb174bf6cfe1101da3d95c4c0a2925c6fdde17446b1390a67dabf",
+      "without_validation_lines": 2,
+      "warm_s": [
+        0.00011746699999548582,
+        3.4977999916918634e-05,
+        2.8353000061542843e-05,
+        2.596399997401022e-05,
+        2.463099997385143e-05
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s81037",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "answer_digest": "46b4e62ecaa3c61fed33c67df45273f9f902ea983736c0224fb202b7d34c9f31",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 34,
+      "complete_turns": [
+        46,
+        155
+      ],
+      "delivered_ids": [
+        "46",
+        "155"
+      ],
+      "usage": {
+        "prompt_tokens": 143,
+        "completion_tokens": 9,
+        "total_tokens": 152
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 7.70929782799999,
+      "stage_s": {
+        "retrieval_s": 0.005911273000037909,
+        "rerank_s": 0.06504199699998026,
+        "expansion_s": 0.001109245999941777,
+        "turn_rerank_s": 0.03621685400003116,
+        "assembly_s": 0.000966812999990907,
+        "generation_s": 7.585719277999942,
+        "validation_s": 0.01303624199999831,
+        "total_s": 7.709294205999981
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        7.70929782799999,
+        7.719066099999964
+      ],
+      "without_validation_digest": "46b4e62ecaa3c61fed33c67df45273f9f902ea983736c0224fb202b7d34c9f31",
+      "without_validation_lines": 1,
+      "warm_s": [
+        0.00012018200004604296,
+        3.410799990888336e-05,
+        2.819999997427658e-05,
+        2.471299990247644e-05,
+        2.3495000050388626e-05
+      ]
+    },
+    {
+      "id": "s81037-absent",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s81037",
+      "category": "unanswerable",
+      "gold_units": 0,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 0,
+      "context_tokens": 64,
+      "complete_turns": [
+        46,
+        207,
+        261
+      ],
+      "delivered_ids": [
+        "46",
+        "207",
+        "261"
+      ],
+      "usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 1,
+        "total_tokens": 174
+      },
+      "evidence_recall": null,
+      "cold_s": 7.973159704999944,
+      "stage_s": {
+        "retrieval_s": 0.0057904039999812085,
+        "rerank_s": 0.06671183900004962,
+        "expansion_s": 0.0010191420000182916,
+        "turn_rerank_s": 0.03768508899997869,
+        "assembly_s": 0.001358624999966196,
+        "generation_s": 7.859126842000023,
+        "validation_s": 0.00010151099991162482,
+        "total_s": 7.973156103999941
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        7.973159704999944,
+        7.972195274000001
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00010811599997850863,
+        3.53819999645566e-05,
+        2.8906000011375e-05,
+        2.5992000018959516e-05,
+        2.449500004786387e-05
+      ]
+    },
+    {
+      "id": "s24911-initial",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s24911",
+      "category": "simple",
+      "gold_units": 1,
+      "answer_digest": "74cc702bc35230ca8af423bc7387dbdb3c195f15561889b72b21133afde4785b",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 90,
+      "complete_turns": [
+        37,
+        38,
+        147,
+        660
+      ],
+      "delivered_ids": [
+        "37",
+        "38",
+        "147",
+        "660"
+      ],
+      "usage": {
+        "prompt_tokens": 201,
+        "completion_tokens": 7,
+        "total_tokens": 208
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 10.958743091999963,
+      "stage_s": {
+        "retrieval_s": 0.01135677599995688,
+        "rerank_s": 0.21536954900000183,
+        "expansion_s": 0.0017231509999646732,
+        "turn_rerank_s": 0.09527616200000466,
+        "assembly_s": 0.0026857880000079604,
+        "generation_s": 10.609270799,
+        "validation_s": 0.020824263000008614,
+        "total_s": 10.958737530999997
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        10.958743091999963,
+        10.85329199399996
+      ],
+      "without_validation_digest": "74cc702bc35230ca8af423bc7387dbdb3c195f15561889b72b21133afde4785b",
+      "without_validation_lines": 1,
+      "warm_s": [
+        0.00014243500004340603,
+        8.14119999859031e-05,
+        5.836799994085595e-05,
+        5.097500002193556e-05,
+        4.940099995565106e-05
+      ]
+    },
+    {
+      "id": "s24911-transfer",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s24911",
+      "category": "temporal",
+      "gold_units": 1,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 0,
+      "context_tokens": 19,
+      "complete_turns": [
+        147
+      ],
+      "delivered_ids": [
+        "147"
+      ],
+      "usage": {
+        "prompt_tokens": 128,
+        "completion_tokens": 1,
+        "total_tokens": 129
+      },
+      "evidence_recall": 0.0,
+      "cold_s": 6.4666775539999435,
+      "stage_s": {
+        "retrieval_s": 0.009382317000017792,
+        "rerank_s": 0.17056998399993972,
+        "expansion_s": 0.001306787000089571,
+        "turn_rerank_s": 0.09004184800005532,
+        "assembly_s": 0.0007143269999687618,
+        "generation_s": 6.192764385000032,
+        "validation_s": 0.0001307229999838455,
+        "total_s": 6.466673086000014
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        6.4666775539999435,
+        6.456804746000103
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00017311199997038784,
+        5.944099996213481e-05,
+        5.241799999566865e-05,
+        4.8559999981989677e-05,
+        4.611600002135674e-05
+      ]
+    },
+    {
+      "id": "s24911-final",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s24911",
+      "category": "temporal",
+      "gold_units": 2,
+      "answer_digest": "7c915825c13d21afd91e5c6ebb8337e6996650f0d202e76b8e1d45b32abe12d9",
+      "claim_lines": 1,
+      "abstained": false,
+      "rejected_lines": 1,
+      "context_tokens": 86,
+      "complete_turns": [
+        37,
+        147,
+        660,
+        834
+      ],
+      "delivered_ids": [
+        "37",
+        "147",
+        "660",
+        "834"
+      ],
+      "usage": {
+        "prompt_tokens": 199,
+        "completion_tokens": 24,
+        "total_tokens": 223
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 12.888413044000004,
+      "stage_s": {
+        "retrieval_s": 0.010816200000022036,
+        "rerank_s": 0.18561296099994706,
+        "expansion_s": 0.0028404060000184472,
+        "turn_rerank_s": 0.09848209599999791,
+        "assembly_s": 0.002643471000055797,
+        "generation_s": 12.55766441000003,
+        "validation_s": 0.02781129000004512,
+        "total_s": 12.888408185000003
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        12.888413044000004,
+        12.760884271000009
+      ],
+      "without_validation_digest": "cb0f3b4e1a1b313c635cdb035d893febec4a0e61bdbb8ca7e1419b4d0974aabe",
+      "without_validation_lines": 2,
+      "warm_s": [
+        0.00019031399995128595,
+        6.40089999706106e-05,
+        5.500300005678582e-05,
+        5.240699999831122e-05,
+        5.157500004315807e-05
+      ]
+    },
+    {
+      "id": "s24911-release",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s24911",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "answer_digest": "498c16f341370d7630ba5a2f2407c3fceeb11fc5643df7fdd4435d030a007871",
+      "claim_lines": 2,
+      "abstained": false,
+      "rejected_lines": 0,
+      "context_tokens": 65,
+      "complete_turns": [
+        146,
+        147,
+        495
+      ],
+      "delivered_ids": [
+        "146",
+        "147",
+        "495"
+      ],
+      "usage": {
+        "prompt_tokens": 173,
+        "completion_tokens": 38,
+        "total_tokens": 211
+      },
+      "evidence_recall": 1.0,
+      "cold_s": 13.349617789000035,
+      "stage_s": {
+        "retrieval_s": 0.008875737000039408,
+        "rerank_s": 0.1653858559999435,
+        "expansion_s": 0.001608597999961603,
+        "turn_rerank_s": 0.08261278099996616,
+        "assembly_s": 0.0017525450000448473,
+        "generation_s": 13.034772136000015,
+        "validation_s": 0.05233174500006044,
+        "total_s": 13.349613610999995
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        13.349617789000035,
+        13.376217057000076
+      ],
+      "without_validation_digest": "995b43421f634fd89066f4db50566f2aac2b8d1213630abbf370fc4c37a8e4c3",
+      "without_validation_lines": 2,
+      "warm_s": [
+        0.00016727000001992565,
+        6.225599997833342e-05,
+        5.5001999953674385e-05,
+        8.703099990725605e-05,
+        5.428099996152014e-05
+      ]
+    },
+    {
+      "id": "s24911-absent",
+      "dataset": "MeetAI-Stress",
+      "meeting": "test-s24911",
+      "category": "unanswerable",
+      "gold_units": 0,
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claim_lines": 0,
+      "abstained": true,
+      "rejected_lines": 0,
+      "context_tokens": 19,
+      "complete_turns": [
+        147
+      ],
+      "delivered_ids": [
+        "147"
+      ],
+      "usage": {
+        "prompt_tokens": 129,
+        "completion_tokens": 1,
+        "total_tokens": 130
+      },
+      "evidence_recall": null,
+      "cold_s": 6.574708350000037,
+      "stage_s": {
+        "retrieval_s": 0.009589942000047813,
+        "rerank_s": 0.16070884199996271,
+        "expansion_s": 0.0012957160000723889,
+        "turn_rerank_s": 0.0818748899999946,
+        "assembly_s": 0.0006821769999305616,
+        "generation_s": 6.31867656899999,
+        "validation_s": 0.0001261849999991682,
+        "total_s": 6.574704530999952
+      },
+      "llm_calls": 1,
+      "cold_repeats_s": [
+        6.574708350000037,
+        6.561027587000012
+      ],
+      "without_validation_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "without_validation_lines": 0,
+      "warm_s": [
+        0.00017757899991011072,
+        8.093099995676312e-05,
+        6.429999996271363e-05,
+        7.780400005685806e-05,
+        5.035399999542278e-05
+      ]
+    }
+  ],
+  "budget_sweep": [
+    {
+      "id": "et-001-1",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 396,
+      "recall": 0.5
+    },
+    {
+      "id": "et-001-1",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 396,
+      "recall": 0.5
+    },
+    {
+      "id": "et-001-1",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 396,
+      "recall": 0.5
+    },
+    {
+      "id": "et-001-2",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 362,
+      "recall": 0.6666666666666666
+    },
+    {
+      "id": "et-001-2",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 362,
+      "recall": 0.6666666666666666
+    },
+    {
+      "id": "et-001-2",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 362,
+      "recall": 0.6666666666666666
+    },
+    {
+      "id": "et-002-1",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 588,
+      "recall": 0.5
+    },
+    {
+      "id": "et-002-1",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 588,
+      "recall": 0.5
+    },
+    {
+      "id": "et-002-1",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 588,
+      "recall": 0.5
+    },
+    {
+      "id": "et-002-2",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 1125,
+      "recall": 1.0
+    },
+    {
+      "id": "et-002-2",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 1125,
+      "recall": 1.0
+    },
+    {
+      "id": "et-002-2",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 1125,
+      "recall": 1.0
+    },
+    {
+      "id": "et-003-1",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 300,
+      "recall": 0.75
+    },
+    {
+      "id": "et-003-1",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 300,
+      "recall": 0.75
+    },
+    {
+      "id": "et-003-1",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 300,
+      "recall": 0.75
+    },
+    {
+      "id": "et-003-2",
+      "dataset": "ELITR-Bench",
+      "budget": 2048,
+      "tokens": 808,
+      "recall": 0.0
+    },
+    {
+      "id": "et-003-2",
+      "dataset": "ELITR-Bench",
+      "budget": 4096,
+      "tokens": 808,
+      "recall": 0.0
+    },
+    {
+      "id": "et-003-2",
+      "dataset": "ELITR-Bench",
+      "budget": 8192,
+      "tokens": 808,
+      "recall": 0.0
+    },
+    {
+      "id": "qt-Bed003-1",
+      "dataset": "QMSum",
+      "budget": 2048,
+      "tokens": 1070,
+      "recall": 0.0
+    },
+    {
+      "id": "qt-Bed003-1",
+      "dataset": "QMSum",
+      "budget": 4096,
+      "tokens": 1070,
+      "recall": 0.0
+    },
+    {
+      "id": "qt-Bed003-1",
+      "dataset": "QMSum",
+      "budget": 8192,
+      "tokens": 1070,
+      "recall": 0.0
+    },
+    {
+      "id": "qt-Bmr006-1",
+      "dataset": "QMSum",
+      "budget": 2048,
+      "tokens": 1198,
+      "recall": 0.25
+    },
+    {
+      "id": "qt-Bmr006-1",
+      "dataset": "QMSum",
+      "budget": 4096,
+      "tokens": 1198,
+      "recall": 0.25
+    },
+    {
+      "id": "qt-Bmr006-1",
+      "dataset": "QMSum",
+      "budget": 8192,
+      "tokens": 1198,
+      "recall": 0.25
+    },
+    {
+      "id": "qt-ES2004a-1",
+      "dataset": "QMSum",
+      "budget": 2048,
+      "tokens": 963,
+      "recall": 0.16666666666666666
+    },
+    {
+      "id": "qt-ES2004a-1",
+      "dataset": "QMSum",
+      "budget": 4096,
+      "tokens": 963,
+      "recall": 0.16666666666666666
+    },
+    {
+      "id": "qt-ES2004a-1",
+      "dataset": "QMSum",
+      "budget": 8192,
+      "tokens": 963,
+      "recall": 0.16666666666666666
+    },
+    {
+      "id": "s81037-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 114,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 114,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 114,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 39,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 39,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 39,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 64,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 64,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 64,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 34,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 34,
+      "recall": 1.0
+    },
+    {
+      "id": "s81037-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 34,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 90,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 90,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-initial",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 90,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 19,
+      "recall": 0.0
+    },
+    {
+      "id": "s24911-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 19,
+      "recall": 0.0
+    },
+    {
+      "id": "s24911-transfer",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 19,
+      "recall": 0.0
+    },
+    {
+      "id": "s24911-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 86,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 86,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-final",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 86,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 2048,
+      "tokens": 65,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 4096,
+      "tokens": 65,
+      "recall": 1.0
+    },
+    {
+      "id": "s24911-release",
+      "dataset": "MeetAI-Stress",
+      "budget": 8192,
+      "tokens": 65,
+      "recall": 1.0
+    }
+  ],
+  "startup_by_batch_s": {
+    "meeting_en_test2_001": 2.396348519999947,
+    "meeting_en_test2_002": 2.224943732000014,
+    "meeting_en_test2_003": 2.3617951420000054,
+    "Bed003": 3.4187288630000126,
+    "Bmr006": 2.4759619189999853,
+    "ES2004a": 2.4171058860000016,
+    "test-s81037": 2.2922414209999715,
+    "test-s24911": 3.6995003070001076,
+    "bank": 3.4270017199999927
+  },
+  "peak_rss_mib": 5439.91796875
+}

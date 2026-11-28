@@ -1,0 +1,1059 @@
+[
+  {
+    "target": 5000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 5024,
+      "seconds": 0.49898132399999895,
+      "cache_hit": false,
+      "turns": 219,
+      "chunks": 41,
+      "graph_cache_hit": false,
+      "blocks": 7,
+      "links": 205
+    },
+    "source_sha256": "126c35ff68c753da0b7f40e754a7cb5d9b8823a4c923b4f9e604fc15a86dafbe",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              158
+            ]
+          ],
+          [
+            [
+              199
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "158"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "199"
+            ]
+          }
+        ],
+        "seconds": 13.255279031000043,
+        "stage_s": {
+          "retrieval_s": 0.0054491429999643515,
+          "rerank_s": 0.06702616900003022,
+          "expansion_s": 0.0018680320000044048,
+          "turn_rerank_s": 0.03681360699999914,
+          "assembly_s": 0.0024342639999872517,
+          "generation_s": 13.11608589399998,
+          "validation_s": 0.02417112900002394,
+          "total_s": 13.25527480200003
+        },
+        "tokens": 120,
+        "ids": [
+          "35",
+          "157",
+          "158",
+          "199",
+          "200"
+        ],
+        "abstained": false,
+        "answer_digest": "9b07945ec60ed061408c6b1ce704642e0102f2ebbe5fba1b6642ca580b8b3b91"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              35
+            ]
+          ],
+          [
+            [
+              118
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "118"
+            ]
+          }
+        ],
+        "seconds": 8.870911950999982,
+        "stage_s": {
+          "retrieval_s": 0.005737373999920692,
+          "rerank_s": 0.0655368130000511,
+          "expansion_s": 0.0012319639999986975,
+          "turn_rerank_s": 0.03521926300004452,
+          "assembly_s": 0.0014173179999943386,
+          "generation_s": 8.747341035000034,
+          "validation_s": 0.013202857000010226,
+          "total_s": 8.870904140999983
+        },
+        "tokens": 62,
+        "ids": [
+          "35",
+          "118",
+          "119"
+        ],
+        "abstained": false,
+        "answer_digest": "63fe2c0e3d8ea35ea0e081caa8805feeb5abf34b6c3ea4446910db013fff986d"
+      }
+    ],
+    "process_high_water_mib": 5122.6953125
+  },
+  {
+    "target": 20000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 20019,
+      "seconds": 1.8559424549999903,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835
+    },
+    "source_sha256": "e21ff7dd2ee47c834e7615df0663b5590bc86197df81e0063fdb79f0c6d68e8f",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              613
+            ]
+          ],
+          [
+            [
+              775
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "613"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "775"
+            ]
+          }
+        ],
+        "seconds": 13.183189980999998,
+        "stage_s": {
+          "retrieval_s": 0.0052359000000024025,
+          "rerank_s": 0.06461305999999922,
+          "expansion_s": 0.0018432559999723708,
+          "turn_rerank_s": 0.03669470300002331,
+          "assembly_s": 0.002310043000022688,
+          "generation_s": 13.04624310500003,
+          "validation_s": 0.024936041999978897,
+          "total_s": 13.183185760999947
+        },
+        "tokens": 121,
+        "ids": [
+          "136",
+          "137",
+          "612",
+          "613",
+          "775"
+        ],
+        "abstained": false,
+        "answer_digest": "0cb7bcf3d9a5780ea5d36c1b8a98350277587a33da4c537deee937c0ba3826fe"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              136
+            ]
+          ],
+          [
+            [
+              460
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "460"
+            ]
+          }
+        ],
+        "seconds": 8.766191957999979,
+        "stage_s": {
+          "retrieval_s": 0.00588511500001232,
+          "rerank_s": 0.06283405099998163,
+          "expansion_s": 0.001107212000022173,
+          "turn_rerank_s": 0.036026863000017784,
+          "assembly_s": 0.001442359000009219,
+          "generation_s": 8.644511256999976,
+          "validation_s": 0.013114364999978534,
+          "total_s": 8.76618439699996
+        },
+        "tokens": 63,
+        "ids": [
+          "136",
+          "137",
+          "460"
+        ],
+        "abstained": false,
+        "answer_digest": "b051d28de411e7c79d22f8dcd42e4daa1420cc8531570d78c3123a28d2f57d0d"
+      }
+    ],
+    "process_high_water_mib": 5141.8984375
+  },
+  {
+    "target": 20000,
+    "format": ".md",
+    "ingestion": {
+      "tokens": 20019,
+      "seconds": 1.835981773999947,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835
+    },
+    "source_sha256": "d0901ff048bf1b1e1e925cec553946fae5c91bdd0f69b032bbb709d1d16c1d4c",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              613
+            ]
+          ],
+          [
+            [
+              775
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "613"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "775"
+            ]
+          }
+        ],
+        "seconds": 13.158538642000053,
+        "stage_s": {
+          "retrieval_s": 0.005247947999976077,
+          "rerank_s": 0.06596331899999086,
+          "expansion_s": 0.0017344199999911325,
+          "turn_rerank_s": 0.03723053700002765,
+          "assembly_s": 0.002762304000043514,
+          "generation_s": 13.023231285000008,
+          "validation_s": 0.02066503499997907,
+          "total_s": 13.15853060500001
+        },
+        "tokens": 121,
+        "ids": [
+          "136",
+          "137",
+          "612",
+          "613",
+          "775"
+        ],
+        "abstained": false,
+        "answer_digest": "0cb7bcf3d9a5780ea5d36c1b8a98350277587a33da4c537deee937c0ba3826fe"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              136
+            ]
+          ],
+          [
+            [
+              460
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "460"
+            ]
+          }
+        ],
+        "seconds": 8.765762354999993,
+        "stage_s": {
+          "retrieval_s": 0.0063169490000518635,
+          "rerank_s": 0.0635697689999688,
+          "expansion_s": 0.0010790869999937058,
+          "turn_rerank_s": 0.035772819999976946,
+          "assembly_s": 0.0013306139999826883,
+          "generation_s": 8.643429556000001,
+          "validation_s": 0.012973385999998754,
+          "total_s": 8.765755255999977
+        },
+        "tokens": 63,
+        "ids": [
+          "136",
+          "137",
+          "460"
+        ],
+        "abstained": false,
+        "answer_digest": "b051d28de411e7c79d22f8dcd42e4daa1420cc8531570d78c3123a28d2f57d0d"
+      }
+    ],
+    "process_high_water_mib": 5177.5234375
+  },
+  {
+    "target": 20000,
+    "format": ".pdf",
+    "ingestion": {
+      "tokens": 20019,
+      "seconds": 1.9652451790000214,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835
+    },
+    "source_sha256": "cd623a143419141d1522761838fad4bb9a7acf33574a73dbc3b967dc6f367f79",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              613
+            ]
+          ],
+          [
+            [
+              775
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "613"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "775"
+            ]
+          }
+        ],
+        "seconds": 13.15126462400002,
+        "stage_s": {
+          "retrieval_s": 0.00571004900001526,
+          "rerank_s": 0.06273693600002161,
+          "expansion_s": 0.0018000110000002678,
+          "turn_rerank_s": 0.03605473800001846,
+          "assembly_s": 0.0023057970000195382,
+          "generation_s": 13.021760691999987,
+          "validation_s": 0.019478030999948714,
+          "total_s": 13.151255563000007
+        },
+        "tokens": 121,
+        "ids": [
+          "136",
+          "137",
+          "612",
+          "613",
+          "775"
+        ],
+        "abstained": false,
+        "answer_digest": "0cb7bcf3d9a5780ea5d36c1b8a98350277587a33da4c537deee937c0ba3826fe"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              136
+            ]
+          ],
+          [
+            [
+              460
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "460"
+            ]
+          }
+        ],
+        "seconds": 8.768199600000003,
+        "stage_s": {
+          "retrieval_s": 0.005336016000001109,
+          "rerank_s": 0.062453903000005084,
+          "expansion_s": 0.0010947209999585539,
+          "turn_rerank_s": 0.036228132000019286,
+          "assembly_s": 0.0013374640000165527,
+          "generation_s": 8.648202911999988,
+          "validation_s": 0.012349282000059247,
+          "total_s": 8.768191516999991
+        },
+        "tokens": 63,
+        "ids": [
+          "136",
+          "137",
+          "460"
+        ],
+        "abstained": false,
+        "answer_digest": "b051d28de411e7c79d22f8dcd42e4daa1420cc8531570d78c3123a28d2f57d0d"
+      }
+    ],
+    "process_high_water_mib": 5185.77734375
+  },
+  {
+    "target": 50000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 50017,
+      "seconds": 4.633336721999967,
+      "cache_hit": false,
+      "turns": 2070,
+      "chunks": 411,
+      "graph_cache_hit": false,
+      "blocks": 69,
+      "links": 2055
+    },
+    "source_sha256": "d120f99369ceece9556f36eb29a7d3c1ea13a1193c80acc895b041f3a24841f0",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              1490
+            ]
+          ],
+          [
+            [
+              1884
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "1490"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "1884"
+            ]
+          }
+        ],
+        "seconds": 11.207689026000025,
+        "stage_s": {
+          "retrieval_s": 0.006899267999983749,
+          "rerank_s": 0.06863064100002703,
+          "expansion_s": 0.0018546650000530462,
+          "turn_rerank_s": 0.038505334999968,
+          "assembly_s": 0.0014973479999866868,
+          "generation_s": 11.06437388400002,
+          "validation_s": 0.024496878999968885,
+          "total_s": 11.207684824000012
+        },
+        "tokens": 67,
+        "ids": [
+          "331",
+          "1490",
+          "1884"
+        ],
+        "abstained": false,
+        "answer_digest": "33baf4e413ee16f7202c8125fab11e1157d4196f2e3118688f6807faa1778da3"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              331
+            ]
+          ],
+          [
+            [
+              1118
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "1118"
+            ]
+          }
+        ],
+        "seconds": 7.71179700700003,
+        "stage_s": {
+          "retrieval_s": 0.006562034000012318,
+          "rerank_s": 0.06419266799997558,
+          "expansion_s": 0.001144076999992194,
+          "turn_rerank_s": 0.03721883500003287,
+          "assembly_s": 0.0009872749999999542,
+          "generation_s": 7.587871645999996,
+          "validation_s": 0.012568160999990141,
+          "total_s": 7.711789269000008
+        },
+        "tokens": 36,
+        "ids": [
+          "331",
+          "1118"
+        ],
+        "abstained": false,
+        "answer_digest": "88f6521dd531f5b4d260d866f307625a1fa987ec58ee5e50be80efd4ed624dc1"
+      }
+    ],
+    "process_high_water_mib": 5197.04296875
+  },
+  {
+    "target": 100000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 100012,
+      "seconds": 7.3752073979999295,
+      "cache_hit": false,
+      "turns": 4089,
+      "chunks": 815,
+      "graph_cache_hit": false,
+      "blocks": 136,
+      "links": 4075
+    },
+    "source_sha256": "8021ce3c0e8993275655ad6bebdf85e6d754f1e8c394ec33641503185c9d7fe8",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              2944
+            ]
+          ],
+          [
+            [
+              3721
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "2944"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "3721"
+            ]
+          }
+        ],
+        "seconds": 7.623373247000018,
+        "stage_s": {
+          "retrieval_s": 0.006823117000067214,
+          "rerank_s": 0.054097879999972065,
+          "expansion_s": 0.0015210169999591017,
+          "turn_rerank_s": 0.029481034000014006,
+          "assembly_s": 0.0011550250000027518,
+          "generation_s": 7.510529437000059,
+          "validation_s": 0.018110796999962986,
+          "total_s": 7.623369231000083
+        },
+        "tokens": 67,
+        "ids": [
+          "654",
+          "2944",
+          "3721"
+        ],
+        "abstained": false,
+        "answer_digest": "f4f5140a174757597464b75d3478c4bc8a54f46deb0cceff5c658bd1c1da695d"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              654
+            ]
+          ],
+          [
+            [
+              2208
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "2208"
+            ]
+          }
+        ],
+        "seconds": 5.569568728999911,
+        "stage_s": {
+          "retrieval_s": 0.006161598000176127,
+          "rerank_s": 0.05180675599990536,
+          "expansion_s": 0.0016183950000367986,
+          "turn_rerank_s": 0.031003121000026113,
+          "assembly_s": 0.000846318000071733,
+          "generation_s": 5.465296448999993,
+          "validation_s": 0.011212167000053341,
+          "total_s": 5.569559795000032
+        },
+        "tokens": 36,
+        "ids": [
+          "654",
+          "2208"
+        ],
+        "abstained": false,
+        "answer_digest": "e7f7f34a6bd5f15605d3a9e1067206cb9d83301f4d7da8fb7b17c8cc37cd5fdc"
+      }
+    ],
+    "process_high_water_mib": 5269.9296875
+  },
+  {
+    "target": 250000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 250040,
+      "seconds": 22.64257630999998,
+      "cache_hit": false,
+      "turns": 10147,
+      "chunks": 2029,
+      "graph_cache_hit": false,
+      "blocks": 339,
+      "links": 10145
+    },
+    "source_sha256": "ea0f720c9187d2ffeb522f0b38dd08beb90902cb229d21066e343c9f86502733",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              7306
+            ]
+          ],
+          [
+            [
+              9234
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "7306"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "9234"
+            ]
+          }
+        ],
+        "seconds": 11.119399240000007,
+        "stage_s": {
+          "retrieval_s": 0.011264587999903597,
+          "rerank_s": 0.06749665699999241,
+          "expansion_s": 0.0018012729999554722,
+          "turn_rerank_s": 0.038568155999996634,
+          "assembly_s": 0.0014645740000105434,
+          "generation_s": 10.97262969399992,
+          "validation_s": 0.02466648200004329,
+          "total_s": 11.119393912999953
+        },
+        "tokens": 68,
+        "ids": [
+          "1624",
+          "7306",
+          "9234"
+        ],
+        "abstained": false,
+        "answer_digest": "52df56c73121204f98daca3418e2524859411f8bfa0ada369ae1e6b250ff5a6c"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              1624
+            ]
+          ],
+          [
+            [
+              5479
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "5479"
+            ]
+          }
+        ],
+        "seconds": 7.7187014739999995,
+        "stage_s": {
+          "retrieval_s": 0.010020402999998623,
+          "rerank_s": 0.05497339099997589,
+          "expansion_s": 0.0010861389999945459,
+          "turn_rerank_s": 0.036391517000083695,
+          "assembly_s": 0.0008897899999738001,
+          "generation_s": 7.6008343689999265,
+          "validation_s": 0.01285292499994739,
+          "total_s": 7.7186929100000725
+        },
+        "tokens": 37,
+        "ids": [
+          "1624",
+          "5479"
+        ],
+        "abstained": false,
+        "answer_digest": "6b59560d93dec2fde552d6d05666e25aca303a30918009150006fc19b6149d29"
+      }
+    ],
+    "process_high_water_mib": 5486.6171875
+  },
+  {
+    "target": 500000,
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 500023,
+      "seconds": 47.66949831299996,
+      "cache_hit": false,
+      "turns": 19855,
+      "chunks": 4134,
+      "graph_cache_hit": false,
+      "blocks": 689,
+      "links": 20670
+    },
+    "source_sha256": "6eba585668768332236e47083f67d4578c19d585a7fb705e5806b6197b70349c",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              14296
+            ]
+          ],
+          [
+            [
+              18068
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "14296"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "18068"
+            ]
+          }
+        ],
+        "seconds": 13.265657073,
+        "stage_s": {
+          "retrieval_s": 0.017595810999978312,
+          "rerank_s": 0.07008006799998157,
+          "expansion_s": 0.0018565810000268357,
+          "turn_rerank_s": 0.039859519999993154,
+          "assembly_s": 0.002131334000011975,
+          "generation_s": 13.107025715999953,
+          "validation_s": 0.025577327999997124,
+          "total_s": 13.265651751999997
+        },
+        "tokens": 102,
+        "ids": [
+          "3177",
+          "14295",
+          "14296",
+          "18068"
+        ],
+        "abstained": false,
+        "answer_digest": "a279fe5ac54af6446bafecc718d77d8940d295a1a8f7654457705c6aab189cea"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              3177
+            ]
+          ],
+          [
+            [
+              10722
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "10722"
+            ]
+          }
+        ],
+        "seconds": 8.124336131000007,
+        "stage_s": {
+          "retrieval_s": 0.014350486000012097,
+          "rerank_s": 0.05884512900001937,
+          "expansion_s": 0.0012006779999751416,
+          "turn_rerank_s": 0.03946915100004844,
+          "assembly_s": 0.000955009000051632,
+          "generation_s": 7.9943183550000185,
+          "validation_s": 0.013790193999966505,
+          "total_s": 8.124326620999966
+        },
+        "tokens": 38,
+        "ids": [
+          "3177",
+          "10722"
+        ],
+        "abstained": false,
+        "answer_digest": "a455d0d039ff713b6a3ea5ca85a7b9e74ea19dc9782a69170cbcf0a773bf4561"
+      }
+    ],
+    "process_high_water_mib": 5878.62109375
+  },
+  {
+    "target": "turns",
+    "format": ".txt",
+    "ingestion": {
+      "tokens": 503752,
+      "seconds": 61.32668796600001,
+      "cache_hit": false,
+      "turns": 20000,
+      "chunks": 4166,
+      "graph_cache_hit": false,
+      "blocks": 695,
+      "links": 20830
+    },
+    "source_sha256": "9f021d3eeed1168850f63bfa5e3f7ebaed4d694af41c1387a8969cb0441ee430",
+    "qa": [
+      {
+        "id": "s81037-final",
+        "gold": [
+          "Omar",
+          "June 18"
+        ],
+        "gold_evidence": [
+          [
+            [
+              14400
+            ]
+          ],
+          [
+            [
+              18200
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Current delivery owner: Omar",
+            "cites": [
+              "14400"
+            ]
+          },
+          {
+            "text": "Current deadline: June 18",
+            "cites": [
+              "18200"
+            ]
+          }
+        ],
+        "seconds": 10.204947439000023,
+        "stage_s": {
+          "retrieval_s": 0.02158478900003047,
+          "rerank_s": 0.07941250900000796,
+          "expansion_s": 0.002110170999969796,
+          "turn_rerank_s": 0.04972749400002385,
+          "assembly_s": 0.001424434000000474,
+          "generation_s": 10.023806968999963,
+          "validation_s": 0.024835576999976183,
+          "total_s": 10.204942813000002
+        },
+        "tokens": 70,
+        "ids": [
+          "3200",
+          "14400",
+          "18200"
+        ],
+        "abstained": false,
+        "answer_digest": "21e0830f5ca94f72af7433d1dda3d006b05d10b225d42e27927d0d5764c240b7"
+      },
+      {
+        "id": "s81037-release",
+        "gold": [
+          "Maple"
+        ],
+        "gold_evidence": [
+          [
+            [
+              3200
+            ]
+          ],
+          [
+            [
+              10800
+            ]
+          ]
+        ],
+        "recall": 1.0,
+        "claims": [
+          {
+            "text": "Maple clearance",
+            "cites": [
+              "10800"
+            ]
+          }
+        ],
+        "seconds": 7.23091462299999,
+        "stage_s": {
+          "retrieval_s": 0.017239431000007244,
+          "rerank_s": 0.07595153500000151,
+          "expansion_s": 0.0013380460000007588,
+          "turn_rerank_s": 0.04975758199998381,
+          "assembly_s": 0.0008783560000438229,
+          "generation_s": 7.071271528000011,
+          "validation_s": 0.012740389999976287,
+          "total_s": 7.230905509000024
+        },
+        "tokens": 38,
+        "ids": [
+          "3200",
+          "10800"
+        ],
+        "abstained": false,
+        "answer_digest": "660f228df347f8e4349054acd99f0f1430aed07d1a7f3f3e751b28db54f1c4cf"
+      }
+    ],
+    "process_high_water_mib": 5881.91015625
+  }
+]
