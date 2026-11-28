@@ -1,0 +1,7 @@
+{
+  "suite": "43 passed, 1 warning in 103.53s (0:01:43)",
+  "host": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "logical_cpus": 9,
+  "interface": "interface-local.json"
+}
