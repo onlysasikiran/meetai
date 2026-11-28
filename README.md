@@ -8,6 +8,22 @@ A meeting can assign a task, change its owner, and revise the deadline hundreds 
 
 In one checkpoint meeting, the baseline returned the revised deadline but named the former owner. Both required pieces of evidence were in its context. In another case it correctly named the new owner but cited an unrelated calibration update. These failures motivate measuring retrieval, answer quality and citation support separately.
 
+## Phase 3 results
+
+The standard RAG remains the default. On 19 held-out questions it answered 13 with 57.9% factual-unit F1. MeetAI answered 9 with 40.4% F1. MeetAI reduced unsupported claims from 5/36 to 1/26 and median fresh-query latency from 50.01 s to 13.36 s. Its slowest queries took longer.
+
+| Held-out measure | Standard RAG | MeetAI | Engineering target |
+| --- | --- | --- | --- |
+| Answer correctness, factual-unit F1 | 57.9% | 40.4% | Complex subset below |
+| Complex answer F1 (11 questions) | 56.4% | 33.4% | +10 points. Missed |
+| Evidence recall (17 eligible) | 68.4% | 56.4% | +10 points. Missed |
+| Unsupported claims | 5/36 (13.9%) | 1/26 (3.8%) | 30% relative reduction. Met |
+| Fresh query P95 | 65.01 s | 69.64 s | 20% reduction. Missed |
+| Fresh ingestion throughput | 4,662 tokens/s | 4,609 tokens/s | At least 80% of baseline. Met |
+| Peak process RAM, primary run | 4.96 GiB | 5.31 GiB | Within approximately 12 GB. Met |
+
+The test roster includes nine real and ten synthetic questions. Both systems correctly abstained on the two deliberately unanswerable questions. At 20,000 speaker turns, MeetAI recovered the revised owner and date. The baseline returned the previous owner. [Phase report](PHASE_REPORT.md) · [Raw scores](results/phase3/scores.json) · [Saved benchmark batches](results/phase3/checkpoints)
+
 ## Solution and architecture
 
 Both systems use the same speaker turns, BGE-small embeddings, BM25, MiniLM reranker, Qwen3-4B generator and citation format.
@@ -51,6 +67,7 @@ The benchmark measured **25.28 s P95** for 44 requests that required fresh infer
 | File | Contents |
 | --- | --- |
 | [Phase report](PHASE_REPORT.md) | Current phase, measurements, decisions, limitations and handoff |
+| [Paired results](results/phase3/scores.json) · [Verification](results/phase3/verification.json) | Phase 3 comparison, component ablations, confidence intervals and input-format checks |
 | [MeetAI settings](configs/meetai.json) · [Functional results](results/phase2-functional.json) | Current settings and archived Phase 2 acceptance outputs |
 | [Benchmark protocol](BENCHMARK.md) | Data splits, six metrics, claim-review rules and reproduction commands |
 | [Research and dependencies](SOURCES.md) | Research decisions, upstream data terms, model sources and pinned assets |
