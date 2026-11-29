@@ -133,3 +133,27 @@ def test_web_input_validation_and_rendering(tmp_path, monkeypatch):
     assert other == ["ask", "Who?", "meetai", True, "Lee: Begin."]
     monkeypatch.setattr(web, "MAX_UPLOAD", 2)
     assert post("large.txt", b"large", question="Who?").status_code == 413
+
+
+def test_release_preserves_the_open_question_call(tmp_path):
+    from meetai.interface import answer_request, system_settings
+
+    cfg = system_settings("meetai")
+    baseline = system_settings("baseline")
+    models = ModelsDouble()
+    calls = []
+
+    def capture(*args, **kwargs):
+        calls.append((args, kwargs))
+        return "Silver [T1]", {}
+
+    models.generate = capture
+    body = "Lee: The prototype was silver.\nTerry: It went to the design group.\n"
+    normal = build(tmp_path / "normal.txt", body, baseline, models)
+    release = build(tmp_path / "release.txt", body, cfg, models)
+    query = "What color was the prototype?"
+    a = answer_request(normal, query, models, baseline)
+    b = answer_request(release, query, models, cfg)
+    assert len(calls) == 2 and calls[0] == calls[1]
+    assert a["claims"] == b["claims"] and a["ids"] == b["ids"]
+    assert b["trace"]["route"] == "standard_open_answer"
