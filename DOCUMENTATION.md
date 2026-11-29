@@ -129,7 +129,7 @@ The replay reuses the 14-question release roster, the separate ten real-topic qu
 | Real-topic fresh P95 | 34.06 s | 39.89 s |
 | Real-topic unsupported claims | 2/26 | 6/38 |
 
-Both systems made ten generator calls on the topic questions. Its packed evidence averaged 1,013 tokens versus 788 for Standard RAG. The topic route recovered more reference facts on this cohort, at higher latency and with more unsupported statements. These are replay results from six threads on an AMD EPYC 7763. The earlier host produced some different generated answers. The reingestion optimization preserves model identity and the retrieval and answer rules. [Current scores and stage profiles](results/performance/)
+Both systems made ten generator calls on the topic questions. Its packed evidence averaged 1,013 tokens versus 788 for Standard RAG. The topic route recovered more reference facts on this cohort, at higher latency and with more unsupported statements. The follow-up and topic replays ran on an AMD EPYC 7763. The scale and format replay ran on an AMD EPYC 9V74. Both hosts exposed 9 logical CPUs and 9.73 GiB of total RAM. Each run used six model threads and zero GPU offload. The earlier host produced some different generated answers. The reingestion optimization preserves model identity and the retrieval and answer rules. [Current scores and stage profiles](results/performance/)
 
 ## Reproduce and verify
 
