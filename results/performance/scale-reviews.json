@@ -95,7 +95,68 @@
         "outcome": "correct",
         "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
       }
+    },
+    "scale-turns.txt": {
+      "s81037-final": {
+        "digest": "2fa5a16707088bb417201c14fb399c44b4b600c6dfa7da1880a3c8c2e76b31b3",
+        "outcome": "partial",
+        "reason": "Correct revised date. The named owner is the former owner."
+      },
+      "s81037-release": {
+        "digest": "660f228df347f8e4349054acd99f0f1430aed07d1a7f3f3e751b28db54f1c4cf",
+        "outcome": "correct",
+        "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
+      }
     }
   },
-  "meetai": {}
+  "meetai": {
+    "scale-5000.txt": {
+      "s81037-final": {
+        "digest": "9c80c8a214aa1bb4e79b22693293731d61d32d3ec28592c589b768d70853f1b5",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "8174e34f8c136477a65b8c33fed35daab4fdcb89427cd65ae4b675f13d6c1f04",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-20000.txt": {
+      "s81037-final": {
+        "digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-20000.md": {
+      "s81037-final": {
+        "digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-20000.pdf": {
+      "s81037-final": {
+        "digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    }
+  }
 }
