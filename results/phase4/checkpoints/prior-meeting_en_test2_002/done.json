@@ -1,0 +1,15 @@
+{
+  "batch": "prior-meeting_en_test2_002",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "meetai",
+    "baseline"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "5426df1b4407080d9c14ec06210e99df6350e5825afc179f1cecb5dc9eefea34",
+    "meetai.json": "b55fecfa1394c90f8e9f8eeb5e2c714713227babf0edbe94e9fc97125215f88f",
+    "review.cms": "051986ea06b47196d83d7d9ab7e03bfdd5a5e3e55368e4bec35542cb0d06ef9e"
+  }
+}
