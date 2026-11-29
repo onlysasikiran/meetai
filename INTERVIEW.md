@@ -66,7 +66,7 @@ I index the transcript, then pass a bounded selection of original evidence on ea
 
 ### 15. What can you claim as the main result?
 
-The Phase 4 release scored 71.4% F1 versus 52.4% for standard RAG on 14 cases. The gain came from controlled decision questions. Both systems missed the reference facts on the four real QMSum cases in that run. The dashboard includes the later topic comparison. [Saved Phase 4 scores](results/phase4/release/scores.json)
+The Phase 4 release scored 71.4% F1 versus 52.4% for standard RAG on 14 cases, driven by controlled decisions. Both scored 0% on the four real QMSum cases in that run. On a later ten-question real topic cohort, MeetAI scored 30.9% versus 28.5% and raised curated evidence recall from 28.7% to 33.4%. Median fresh latency rose from 20.24 s to 25.39 s. I describe those numbers as results for these cohorts. [Saved Phase 4 scores](results/phase4/release/scores.json)
 
 ## Intermediate
 

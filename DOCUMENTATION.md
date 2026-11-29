@@ -80,6 +80,26 @@ The follow-up holds the transcript, roster, local model weights, thread cap, ans
 
 The follow-up topic roster has ten questions across five meetings. Its factual units and evidence groups were frozen before generation. One reviewer inspected distinct outputs with systems hidden and assessed the source and citation separately. The scale roster uses the same two question shapes at each tier. TXT, Markdown and text-layer PDF were compared at 20,019 source tokens. The longest fixture contains 20,000 speaker turns. [Frozen inputs](configs/enhancements-freeze.json) · [Benchmark code](bench/enhancements.py) · [Definitions](TECHNICAL_TERMS.md)
 
+## Current measured results
+
+| Fresh benchmark | Standard RAG | MeetAI |
+| --- | ---: | ---: |
+| Real topic factual-unit F1, 10 questions | 28.5% | 30.9% |
+| Real topic curated evidence recall | 28.7% | 33.4% |
+| Real topic official span recall | 16.1% | 22.8% |
+| Real topic unsupported claims | 2/32 | 1/33 |
+| Real topic median / P95 wall seconds | 20.24 / 25.26 | 25.39 / 27.34 |
+| Real topic CPU seconds, 10 requests | 1,179.04 | 1,465.03 |
+| Synthetic decisions fully correct, 18 questions each | 12/18 | 18/18 |
+| Synthetic decision generation calls | 18 | 0 |
+| Synthetic decision query CPU seconds, 18 requests | 1,901.45 | 0.052 |
+| Synthetic ingestion CPU seconds, 9 inputs | 517.00 | 522.65 |
+| Synthetic peak process RAM | 5.40 GiB | 5.51 GiB |
+
+The real-topic route traded about five seconds of median latency for a small answer F1 gain and wider evidence coverage on this cohort. It used 1,015.6 evidence tokens on average, versus 785.7 for standard RAG. Both called the same model on all ten real questions. The synthetic speedup comes from answering explicit decisions directly after indexing. At 20,000 turns, standard RAG named the former owner and the revised date. MeetAI cited the revised owner and date. The 20,019-token format variants returned identical answers and delivered evidence IDs within each system. [Dashboard](dashboard.html) · [Raw scores](results/enhancements/scores.json)
+
+The corrected speaker parser changed one meeting. Its two questions were remeasured under both systems using the corrected input mapping. The other four pairs were retained after verifying exact normal and timestamp-aware parser equality with the upstream turns. CPU timing compares the paired workload on one host. The ten real topic questions share only five meetings, so the observed F1 change is descriptive.
+
 ## Reproduce and verify
 
 Start with [the installation instructions](README.md#install-and-run). The checked-in measurements can be scored without downloading model weights or generating answers again.
