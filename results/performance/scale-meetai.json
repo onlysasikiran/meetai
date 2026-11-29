@@ -1444,9 +1444,715 @@
           "cited_evidence": 1.0
         }
       ]
+    },
+    "scale-250000.txt": {
+      "dataset": "MeetAI-Stress",
+      "sha256": "ea0f720c9187d2ffeb522f0b38dd08beb90902cb229d21066e343c9f86502733",
+      "first": {
+        "tokens": 250040,
+        "seconds": 26.29888401700009,
+        "cache_hit": false,
+        "mode": "build",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 2029,
+        "turns": 10147,
+        "chunks": 2029,
+        "graph_cache_hit": false,
+        "blocks": 339,
+        "links": 10145,
+        "wall_s": 26.29892087299993,
+        "cpu_s": 84.210531917,
+        "process_peak_mib": 5347.28515625,
+        "rss_mib": 5347.28515625
+      },
+      "disk": {
+        "tokens": 250040,
+        "seconds": 0.10381599499987715,
+        "cache_hit": true,
+        "mode": "disk",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 10147,
+        "chunks": 2029,
+        "graph_cache_hit": true,
+        "blocks": 339,
+        "links": 10145,
+        "wall_s": 0.10385383100015133,
+        "cpu_s": 0.10385391299999469,
+        "process_peak_mib": 5356.59375,
+        "rss_mib": 5356.59375
+      },
+      "memory": {
+        "tokens": 250040,
+        "seconds": 0.0009248290000414272,
+        "cache_hit": true,
+        "mode": "memory",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 10147,
+        "chunks": 2029,
+        "graph_cache_hit": true,
+        "blocks": 339,
+        "links": 10145,
+        "wall_s": 0.0009597209998446488,
+        "cpu_s": 0.000958494999991899,
+        "process_peak_mib": 5355.921875,
+        "rss_mib": 5355.90234375
+      },
+      "append_10_turns": null,
+      "queries": [
+        {
+          "id": "s81037-final",
+          "answer_digest": "e7620186c93b70405db17e6ce328931e424638bf9247a0c269baecfb408ab381",
+          "claim_lines": 2,
+          "gold_units": 2,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "7306",
+            "9234"
+          ],
+          "context_tokens": 49,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.0018298479999430128,
+            "cpu_s": 0.0018305499999939912,
+            "process_peak_mib": 5355.921875,
+            "rss_mib": 5355.90234375
+          },
+          "replays": [
+            {
+              "wall_s": 9.177799984172452e-05,
+              "cpu_s": 9.154599999305901e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90234375
+            },
+            {
+              "wall_s": 0.0001152330000877555,
+              "cpu_s": 0.00011546099997872261,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 6.016099996486446e-05,
+              "cpu_s": 6.0199000017746584e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 5.489199998010008e-05,
+              "cpu_s": 5.4911999995965743e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 4.797199994754919e-05,
+              "cpu_s": 4.793099998323669e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.0014931529999557824,
+            "total_s": 0.0017219549999936135
+          },
+          "cold_repeats_s": [
+            0.0018298479999430128
+          ],
+          "warm_s": [
+            9.177799984172452e-05,
+            0.0001152330000877555,
+            6.016099996486446e-05,
+            5.489199998010008e-05,
+            4.797199994754919e-05
+          ],
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "7306"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "9234"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "answer_digest": "7b62a86e76cc7783a4fede44cce56c1163b74a281099c7905eb1fbc0b847fe29",
+          "claim_lines": 1,
+          "gold_units": 1,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "1624",
+            "5479"
+          ],
+          "context_tokens": 37,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.0010322900000119262,
+            "cpu_s": 0.0010328650000133166,
+            "process_peak_mib": 5355.921875,
+            "rss_mib": 5355.90625
+          },
+          "replays": [
+            {
+              "wall_s": 7.708599991929077e-05,
+              "cpu_s": 7.700500000851207e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 6.038099991201307e-05,
+              "cpu_s": 6.03489999946305e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 6.872299991300679e-05,
+              "cpu_s": 6.891199998904085e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 5.1708000000871834e-05,
+              "cpu_s": 5.171699999095836e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            },
+            {
+              "wall_s": 7.067599995025375e-05,
+              "cpu_s": 7.010400000240224e-05,
+              "process_peak_mib": 5355.921875,
+              "rss_mib": 5355.90625
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.00090191499998582,
+            "total_s": 0.0009962059998542827
+          },
+          "cold_repeats_s": [
+            0.0010322900000119262
+          ],
+          "warm_s": [
+            7.708599991929077e-05,
+            6.038099991201307e-05,
+            6.872299991300679e-05,
+            5.1708000000871834e-05,
+            7.067599995025375e-05
+          ],
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "1624",
+                "5479"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ]
+    },
+    "scale-500000.txt": {
+      "dataset": "MeetAI-Stress",
+      "sha256": "6eba585668768332236e47083f67d4578c19d585a7fb705e5806b6197b70349c",
+      "first": {
+        "tokens": 500023,
+        "seconds": 56.48278633599989,
+        "cache_hit": false,
+        "mode": "build",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 4134,
+        "turns": 19855,
+        "chunks": 4134,
+        "graph_cache_hit": false,
+        "blocks": 689,
+        "links": 20670,
+        "wall_s": 56.48282509399996,
+        "cpu_s": 184.81071855200003,
+        "process_peak_mib": 5683.203125,
+        "rss_mib": 5683.203125
+      },
+      "disk": {
+        "tokens": 500023,
+        "seconds": 0.28546788099993137,
+        "cache_hit": true,
+        "mode": "disk",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 19855,
+        "chunks": 4134,
+        "graph_cache_hit": true,
+        "blocks": 689,
+        "links": 20670,
+        "wall_s": 0.2855083110000578,
+        "cpu_s": 0.28548083300000826,
+        "process_peak_mib": 5699.8671875,
+        "rss_mib": 5699.8671875
+      },
+      "memory": {
+        "tokens": 500023,
+        "seconds": 0.001695823999853019,
+        "cache_hit": true,
+        "mode": "memory",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 19855,
+        "chunks": 4134,
+        "graph_cache_hit": true,
+        "blocks": 689,
+        "links": 20670,
+        "wall_s": 0.0017397910000909178,
+        "cpu_s": 0.0017286390000208485,
+        "process_peak_mib": 5699.27734375,
+        "rss_mib": 5693.52734375
+      },
+      "append_10_turns": null,
+      "queries": [
+        {
+          "id": "s81037-final",
+          "answer_digest": "c47ee64aa7ab3a91df95e163d437bb82268d650bbbc45acd8cadc373bda5fe9e",
+          "claim_lines": 2,
+          "gold_units": 2,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "14296",
+            "18068"
+          ],
+          "context_tokens": 51,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.003865640000185522,
+            "cpu_s": 0.0038669170000389386,
+            "process_peak_mib": 5699.27734375,
+            "rss_mib": 5693.52734375
+          },
+          "replays": [
+            {
+              "wall_s": 0.0001312770000367891,
+              "cpu_s": 0.00013116499997067876,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 7.200799996098795e-05,
+              "cpu_s": 7.207699997024974e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 6.00200000917539e-05,
+              "cpu_s": 6.005899996353037e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 5.4761999990660115e-05,
+              "cpu_s": 5.479100002503401e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 5.174700004317856e-05,
+              "cpu_s": 5.175699999426797e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.0013797199999316945,
+            "total_s": 0.0037669819998882303
+          },
+          "cold_repeats_s": [
+            0.003865640000185522
+          ],
+          "warm_s": [
+            0.0001312770000367891,
+            7.200799996098795e-05,
+            6.00200000917539e-05,
+            5.4761999990660115e-05,
+            5.174700004317856e-05
+          ],
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "14296"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "18068"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "answer_digest": "9d04e9140b19e227780666fcc6c5678924b263ad8c96e7fb440779a8875d2988",
+          "claim_lines": 1,
+          "gold_units": 1,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "3177",
+            "10722"
+          ],
+          "context_tokens": 38,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.0012592890000178159,
+            "cpu_s": 0.00125939100001915,
+            "process_peak_mib": 5699.27734375,
+            "rss_mib": 5693.52734375
+          },
+          "replays": [
+            {
+              "wall_s": 8.483700003125705e-05,
+              "cpu_s": 8.482600003389962e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 6.186299992805289e-05,
+              "cpu_s": 6.188200001133737e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 5.514300005415862e-05,
+              "cpu_s": 5.518199998277851e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 5.198799999561743e-05,
+              "cpu_s": 5.198700000619283e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            },
+            {
+              "wall_s": 5.392100001699873e-05,
+              "cpu_s": 5.390000001170847e-05,
+              "process_peak_mib": 5699.27734375,
+              "rss_mib": 5693.52734375
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.0010879120000026887,
+            "total_s": 0.0012130400000387453
+          },
+          "cold_repeats_s": [
+            0.0012592890000178159
+          ],
+          "warm_s": [
+            8.483700003125705e-05,
+            6.186299992805289e-05,
+            5.514300005415862e-05,
+            5.198799999561743e-05,
+            5.392100001699873e-05
+          ],
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "3177",
+                "10722"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ]
+    },
+    "scale-turns.txt": {
+      "dataset": "MeetAI-Stress",
+      "sha256": "9f021d3eeed1168850f63bfa5e3f7ebaed4d694af41c1387a8969cb0441ee430",
+      "first": {
+        "tokens": 503752,
+        "seconds": 54.01607551500001,
+        "cache_hit": false,
+        "mode": "build",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 4166,
+        "turns": 20000,
+        "chunks": 4166,
+        "graph_cache_hit": false,
+        "blocks": 695,
+        "links": 20830,
+        "wall_s": 54.016111549000016,
+        "cpu_s": 178.12019454699998,
+        "process_peak_mib": 5726.9453125,
+        "rss_mib": 5428.73046875
+      },
+      "disk": {
+        "tokens": 503752,
+        "seconds": 0.27682832499999677,
+        "cache_hit": true,
+        "mode": "disk",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 20000,
+        "chunks": 4166,
+        "graph_cache_hit": true,
+        "blocks": 695,
+        "links": 20830,
+        "wall_s": 0.27687731800006077,
+        "cpu_s": 0.27684327300005407,
+        "process_peak_mib": 5726.9453125,
+        "rss_mib": 5429.24609375
+      },
+      "memory": {
+        "tokens": 503752,
+        "seconds": 0.0016506800000115618,
+        "cache_hit": true,
+        "mode": "memory",
+        "reused_embedding_chunks": 0,
+        "embedded_chunks": 0,
+        "turns": 20000,
+        "chunks": 4166,
+        "graph_cache_hit": true,
+        "blocks": 695,
+        "links": 20830,
+        "wall_s": 0.0017156480000721785,
+        "cpu_s": 0.0017140369999424365,
+        "process_peak_mib": 5726.9453125,
+        "rss_mib": 5422.35546875
+      },
+      "append_10_turns": {
+        "tokens": 503913,
+        "seconds": 14.274697036999896,
+        "cache_hit": false,
+        "mode": "build",
+        "reused_embedding_chunks": 4160,
+        "embedded_chunks": 7,
+        "turns": 20010,
+        "chunks": 4167,
+        "graph_cache_hit": false,
+        "blocks": 695,
+        "links": 20835,
+        "wall_s": 14.274714552999967,
+        "cpu_s": 14.474279934999913,
+        "process_peak_mib": 5726.9453125,
+        "rss_mib": 5441.9453125
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "answer_digest": "f65565f3c8b5ec0936762cda9563de94c997c4e23f5c1e9e942f773bd87c8a9a",
+          "claim_lines": 2,
+          "gold_units": 2,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "14400",
+            "18200"
+          ],
+          "context_tokens": 51,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.0016936140000325395,
+            "cpu_s": 0.0016942480000352589,
+            "process_peak_mib": 5726.9453125,
+            "rss_mib": 5422.35546875
+          },
+          "replays": [
+            {
+              "wall_s": 9.076700007426552e-05,
+              "cpu_s": 9.067500002402085e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 6.454699996538693e-05,
+              "cpu_s": 6.460599990987248e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 5.6073999985528644e-05,
+              "cpu_s": 5.5993999922065996e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 8.24339999780932e-05,
+              "cpu_s": 8.258299999397423e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 5.9670000155165326e-05,
+              "cpu_s": 5.9718999978031206e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.001303338000070653,
+            "total_s": 0.0016065429999798653
+          },
+          "cold_repeats_s": [
+            0.0016936140000325395
+          ],
+          "warm_s": [
+            9.076700007426552e-05,
+            6.454699996538693e-05,
+            5.6073999985528644e-05,
+            8.24339999780932e-05,
+            5.9670000155165326e-05
+          ],
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "14400"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "18200"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "answer_digest": "edbd4e9a429fb5af398a5d72d3ca443033c63dd524c097bf616ef7cf4c884d54",
+          "claim_lines": 1,
+          "gold_units": 1,
+          "abstained": false,
+          "evidence_recall": 1.0,
+          "evidence_ids": [
+            "3200",
+            "10800"
+          ],
+          "context_tokens": 38,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "fresh": {
+            "wall_s": 0.0010713490000853199,
+            "cpu_s": 0.0010717130001012265,
+            "process_peak_mib": 5726.9453125,
+            "rss_mib": 5422.35546875
+          },
+          "replays": [
+            {
+              "wall_s": 7.563400004073628e-05,
+              "cpu_s": 7.551300006980455e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 5.97490000018297e-05,
+              "cpu_s": 5.98889999992025e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 5.4822999800308025e-05,
+              "cpu_s": 5.480100003296684e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 5.1908000159528456e-05,
+              "cpu_s": 5.196799997975177e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            },
+            {
+              "wall_s": 4.9293999836663716e-05,
+              "cpu_s": 4.926299993712746e-05,
+              "process_peak_mib": 5726.9453125,
+              "rss_mib": 5422.35546875
+            }
+          ],
+          "components_s": {
+            "retrieval_s": 0.0008869119999417308,
+            "total_s": 0.0009943940001448937
+          },
+          "cold_repeats_s": [
+            0.0010713490000853199
+          ],
+          "warm_s": [
+            7.563400004073628e-05,
+            5.97490000018297e-05,
+            5.4822999800308025e-05,
+            5.1908000159528456e-05,
+            4.9293999836663716e-05
+          ],
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "3200",
+                "10800"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ]
     }
   },
-  "done": false,
+  "done": true,
   "startup": {
     "wall_s": 2.9666046309999956,
     "cpu_s": 2.793302569,

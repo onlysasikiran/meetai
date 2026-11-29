@@ -157,6 +157,66 @@
         "outcome": "correct",
         "reason": "All requested values are correct."
       }
+    },
+    "scale-50000.txt": {
+      "s81037-final": {
+        "digest": "a2ec37bada8ec063a91625552a5cd441865f2dbe7c91ed8b303acd0c244e35f8",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "a9a4d8d5131eba1dea42d29b5043ccc3a7eca9a44a59f6c3b0303e6f8190418a",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-100000.txt": {
+      "s81037-final": {
+        "digest": "2d65591fa17167786a328e6613c159a4caecd88a99c9535e653de68dc77331d8",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "b5a6d71e1a34416d1e0b4d9ecd12e35a381c4b0d6c243cdfcef918ac64bc93bb",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-250000.txt": {
+      "s81037-final": {
+        "digest": "e7620186c93b70405db17e6ce328931e424638bf9247a0c269baecfb408ab381",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "7b62a86e76cc7783a4fede44cce56c1163b74a281099c7905eb1fbc0b847fe29",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-500000.txt": {
+      "s81037-final": {
+        "digest": "c47ee64aa7ab3a91df95e163d437bb82268d650bbbc45acd8cadc373bda5fe9e",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "9d04e9140b19e227780666fcc6c5678924b263ad8c96e7fb440779a8875d2988",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
+    },
+    "scale-turns.txt": {
+      "s81037-final": {
+        "digest": "f65565f3c8b5ec0936762cda9563de94c997c4e23f5c1e9e942f773bd87c8a9a",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "edbd4e9a429fb5af398a5d72d3ca443033c63dd524c097bf616ef7cf4c884d54",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      }
     }
   }
 }
