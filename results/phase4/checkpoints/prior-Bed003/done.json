@@ -1,0 +1,15 @@
+{
+  "batch": "prior-Bed003",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "meetai",
+    "baseline"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "11e6985e33fc5e77cfaea27c11fb0673197f2707040d612b26b6bab06fbedc22",
+    "meetai.json": "bfd2360948e6ea2187be445834ddfc77e0637c593709d7d02bf0605ff78f68bb",
+    "review.cms": "9258d35e45df12c311ea2ea314f99b945037a9668a657151419d1833ea89e4ad"
+  }
+}
