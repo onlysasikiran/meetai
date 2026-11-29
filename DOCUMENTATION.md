@@ -35,7 +35,7 @@ The baseline was selected from a 24-configuration sweep. Validation measured evi
 ## Request lifecycle
 
 1. **Ingest the transcript.** `meetai/text.py` reads the text layer of PDFs with pypdf and decodes TXT and Markdown as text. It assigns one-based turn numbers and suffixes split fragments with IDs such as `T66.2`. The normalized text stored in the index retains speaker and chronology.
-2. **Build or reuse the index.** `meetai/retrieval.py` keys the data by source bytes, settings, model assets and parser version. It builds chunks, BM25 statistics and normalized BGE vectors. MeetAI can also use the topic blocks and sparse links in `meetai/linked_index.py`. A tokenizer optimization grows a bounded prefix for long turns. It avoids re-tokenizing the entire unconsumed tail at every split.
+2. **Build or reuse the index.** `meetai/retrieval.py` keys the data by source bytes, settings, model assets and parser version. It builds chunks, BM25 statistics and normalized BGE vectors. MeetAI can also use the topic blocks and sparse links in `meetai/linked_index.py`. A tokenizer optimization grows a bounded prefix for long turns. It avoids re-tokenizing the entire unconsumed tail at every split. The API holds one index in memory. When an edited transcript arrives, MeetAI reuses a prior embedding batch only when every passage in it matches in text, order and count under the same asset ID. It parses the edited input and rebuilds the lexical index, turn IDs, topic blocks and links.
 3. **Choose an evidence path.** `meetai/interface.py` dispatches QA through the selected configuration. `meetai/topic_qa.py` recognizes some summary-style questions by wording, preserves baseline fragments by ID and tries complete dialogue fragments from nearby and ranked chunks. `meetai/evidence_qa.py` handles explicit scoped decisions and their fallback. The linked fallback can expand once when there is an evidence gap.
 4. **Return supported output.** A scoped decision can be read directly when the source supports it. Other routes can call the common local generator. Deliver only citation IDs inside the evidence bundle. Summary and minutes use topic-block representatives and model passes within their respective budgets. Minutes validate the JSON fields and attach evidence to text, owner and deadline.
 5. **Present the result.** The CLI and `POST /analyze` use the same request logic. The local Streamlit app exposes the answer and original source evidence. Exact replay can return the prior validated QA response with zero model calls. Model startup and first ingestion still take time.
@@ -50,9 +50,9 @@ The baseline was selected from a 24-configuration sweep. Validation measured evi
 | **2 · MeetAI** | Added hierarchical retrieval, links, chronological handling, validation and summaries or minutes. Passed 13 functional checks on development inputs and examples. [Functional outputs](results/phase2-functional.json) |
 | **3 · Comparison and ablation** | On 19 held-out questions, standard RAG scored 57.9% factual-unit F1. The Phase 3 MeetAI scored 40.4%. The same MeetAI predictions scored 55.4% with strict validation removed, implicating both retrieval and validation. [Ablations](results/phase3/scores.json) |
 | **4 · Audit and release** | The first Phase 4 candidate scored 57.7% against 42.8% across 35 questions, but lost accuracy on real non-attendance questions. The release restored standard open QA and retained scoped decisions. On a 14-question follow-up it scored 71.4% versus 52.4%. The ten controlled cases explain that gain. Both systems scored 0% on the four real topic questions in that follow-up. [Initial comparison](results/phase4/scores.json) · [Release comparison](results/phase4/release/scores.json) |
-| **Follow-up · Performance and topic QA** | Reduced long-turn parsing work, corrected speaker labels in public-hearing transcripts and tested a budgeted evidence top-up on ten new real questions. Measured CPU, turns, tokens and outcomes on nine controlled scale and format cases. [Current results](results/enhancements/) · [Dashboard](dashboard.html) |
+| **Follow-up · Performance and topic QA** | Reduced long-turn parsing work, corrected speaker labels in public-hearing transcripts and tested a budgeted evidence top-up on ten new real questions. Measured CPU, turns, tokens and outcomes on nine controlled scale and format cases. [Topic QA results](results/enhancements/) |
 
-The latest tokenizer microbenchmark used one long speaker turn, the pinned Qwen tokenizer and the same fragment cap. At 29,840 normalized source tokens it fell from 15.53 s to 1.88 s wall time and from 15.52 to 1.85 CPU-s, with 209 fragments on each version. It measures splitting, excluding embedding, index storage and generation. In the parliamentary example the parser now preserves all 321 upstream turns. The earlier parser produced 269. Four other checked meetings produced exactly the same parsed turns before and after the fix. [Tokenizer profile](results/enhancements/fragment-profile.json) · [Parser audit](results/enhancements/parser-audit.json)
+The tokenizer microbenchmark used one long speaker turn, the pinned Qwen tokenizer and the same fragment cap. At 29,840 normalized source tokens it fell from 15.53 s to 1.88 s wall time and from 15.52 to 1.85 CPU-s, with 209 fragments on each version. It measures splitting, excluding embedding, index storage and generation. In the parliamentary example the parser now preserves all 321 upstream turns. The earlier parser produced 269. Four other checked meetings produced exactly the same parsed turns before and after the fix. [Tokenizer profile](results/enhancements/fragment-profile.json) · [Parser audit](results/enhancements/parser-audit.json)
 
 ## Datasets
 
@@ -80,7 +80,7 @@ The follow-up holds the transcript, roster, local model weights, thread cap, ans
 
 The follow-up topic roster has ten questions across five meetings. Its factual units and evidence groups were frozen before generation. One reviewer inspected distinct outputs with systems hidden and assessed the source and citation separately. The scale roster uses the same two question shapes at each tier. TXT, Markdown and text-layer PDF were compared at 20,019 source tokens. The longest fixture contains 20,000 speaker turns. [Frozen inputs](configs/enhancements-freeze.json) · [Benchmark code](bench/enhancements.py) · [Definitions](TECHNICAL_TERMS.md)
 
-## Current measured results
+## Previous topic and scale comparison
 
 | Fresh benchmark | Standard RAG | MeetAI |
 | --- | ---: | ---: |
@@ -100,28 +100,59 @@ The real-topic route traded about five seconds of median latency for a small ans
 
 The corrected speaker parser changed one meeting. Its two questions were remeasured under both systems using the corrected input mapping. The other four pairs were retained after verifying exact normal and timestamp-aware parser equality with the upstream turns. CPU timing compares the paired workload on one host. The ten real topic questions share only five meetings, so the observed F1 change is descriptive.
 
+## Reingestion and response measurement
+
+| Operation | Timed work |
+| --- | --- |
+| **First ingestion** | From transcript bytes and an empty SQLite database to a complete index, with model startup timed separately. |
+| **Same bytes, SQLite reload** | Content hash, read saved fragments and embeddings, then reconstruct the searchable index structures. |
+| **Same bytes, memory reuse** | Content hash and reuse of the process's most recent index. Cached inference uses a separate answer key. |
+| **Edited reingestion** | Re-parse and index the transcript after ten new turns. MeetAI skips BGE inference for identical batches from the preceding index. Standard RAG embeds every chunk in the edited source. |
+| **Fresh query to result** | Answer-cache miss on a loaded index, from retrieval or direct decision lookup through citation attachment and the ready-to-serialize public answer. |
+| **Exact query replay** | Same question against the same transcript and settings. It reads the validated answer from SQLite and attaches the cited source fragments. |
+
+The runner records wall time, CPU work across all threads, resident RAM at operation return and the process high-water mark. Turns/s is source utterances divided by the stage's wall time. For unchanged files it describes index reopening. For edited files it describes the effective whole-transcript rate, with reused and computed chunks counted separately. HTTP upload and browser latency are outside these measurements. [Stage measurements](results/performance/) · [Dashboard](dashboard.html) · [Recording](meetai-dashboard.mp4)
+
+The replay reuses the 14-question release roster, the separate ten real-topic questions and the 18 controlled scale questions. The hosted CPU differs from the earlier checkpoint. Compare current systems on the same host. Batch reuse is most effective for appends and edits that leave the other batches intact. It requires a previous index in the running service. An edit that shifts the chunk boundaries throughout a transcript can require a full embedding pass. A four-question development trial shortened the topic evidence and prompt. It preserved aggregate evidence recall, but omitted reference points and copied dialogue in some answers, so the released topic route stayed in place. [Development trial](results/performance/topic-pilot.json)
+
+## Latest replay results
+
+| Cohort and metric | Standard RAG | MeetAI |
+| --- | ---: | ---: |
+| Follow-up F1, 14 questions | 52.4% | 73.5% |
+| Follow-up evidence recall | 45.8% | 70.8% |
+| Follow-up fresh median | 22.43 s | 10.28 ms |
+| Follow-up fresh P95 | 31.07 s | 35.47 s |
+| Real-topic F1, 10 questions | 22.9% | 35.7% |
+| Real-topic evidence recall | 28.7% | 33.4% |
+| Real-topic fresh median | 28.39 s | 36.29 s |
+| Real-topic fresh P95 | 34.06 s | 39.89 s |
+| Real-topic unsupported claims | 2/26 | 6/38 |
+
+Both systems made ten generator calls on the topic questions. Its packed evidence averaged 1,013 tokens versus 788 for Standard RAG. The topic route recovered more reference facts on this cohort, at higher latency and with more unsupported statements. These are replay results from six threads on an AMD EPYC 7763. The earlier host produced some different generated answers. The reingestion optimization preserves model identity and the retrieval and answer rules. [Current scores and stage profiles](results/performance/)
+
 ## Reproduce and verify
 
 Start with [the installation instructions](README.md#install-and-run). The checked-in measurements can be scored without downloading model weights or generating answers again.
 
 ```bash
-.venv/bin/python -m bench.enhancements --score
+.venv/bin/python -m bench.performance_score
 python3 scripts/render_dashboard.py --check
 ```
 
-Use a separate checkout to regenerate benchmark results on a different host. Keep the committed scores, reviews and profiles for comparison. The runner records the host and frozen input fingerprint, saves completed transcripts and resumes after an interruption on the matching host. Move the checked-in `topic-*.json` and `scale-*.json` run files out of the way in that checkout before a new measurement. Output digests that change require a fresh review.
+Use a separate checkout to regenerate benchmark results on a different host. Keep the committed scores, reviews and profiles for comparison. The runner records the host and frozen input fingerprint, saves completed transcripts and resumes after an interruption on the matching host. Move the six `results/performance/{followup,topics,scale}-{baseline,meetai}.json` run files out of the way in that checkout before a new measurement. Output digests that change require a fresh review.
 
 ```bash
-.venv/bin/python -m bench.enhancements --hydrate
+.venv/bin/python -m bench.performance --hydrate
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=6 TOKENIZERS_PARALLELISM=false
-for workload in topic scale; do
+for workload in followup topics scale; do
   for system in baseline meetai; do
-    .venv/bin/python -m bench.enhancements --run "$workload" --system "$system"
+    .venv/bin/python -m bench.performance --scope "$workload" --system "$system"
   done
 done
 ```
 
-The repository keeps the original models, config and result fingerprints for each phase in Git history. Legacy benchmark drivers may require the corresponding pinned checkpoint. [Earlier protocols](<unneccessary files/BENCHMARK.md>) · [Earlier phase report](<unneccessary files/PHASE_REPORT.md>)
+The repository keeps original model references, settings and result fingerprints for each phase in Git history. Legacy benchmark drivers may require the corresponding pinned checkpoint. [Earlier protocols](<unneccessary files/BENCHMARK.md>) · [Earlier phase report](<unneccessary files/PHASE_REPORT.md>)
 
 ## Applications and limitations
 

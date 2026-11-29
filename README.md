@@ -59,4 +59,4 @@ Use `--system baseline` to compare the standard RAG on a question.
 | [bench/](bench/) and [results/](results/) | Evaluation scripts and saved measurements |
 | [unneccessary files/](<unneccessary files/>) | Historical reports that the app does not require |
 
-[Full documentation and datasets](DOCUMENTATION.md) · [Results dashboard](dashboard.html) · [Interview questions](INTERVIEW.md) · [Technical terms](TECHNICAL_TERMS.md)
+[Full documentation and datasets](DOCUMENTATION.md) · [Results dashboard](dashboard.html) · [Dashboard recording](meetai-dashboard.mp4) · [Interview questions](INTERVIEW.md) · [Technical terms](TECHNICAL_TERMS.md)
