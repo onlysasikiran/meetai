@@ -1,0 +1,1189 @@
+{
+  "system": "meetai",
+  "scope": "scale",
+  "protocol": "35f6852d73f95b397bef65dc5599a8e9bf63a23dae95e13b22f3cc65b401b67b",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 9,
+    "system": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    },
+    "omp_threads": "6",
+    "openblas_threads": "1",
+    "threads": 6
+  },
+  "records": [
+    {
+      "name": "scale-5000.txt",
+      "source_sha256": "126c35ff68c753da0b7f40e754a7cb5d9b8823a4c923b4f9e604fc15a86dafbe",
+      "ingestion": {
+        "tokens": 5024,
+        "seconds": 0.7114889389999917,
+        "cache_hit": false,
+        "turns": 219,
+        "chunks": 41,
+        "graph_cache_hit": false,
+        "blocks": 7,
+        "links": 205,
+        "wall_s": 0.7115174830000797,
+        "cpu_s": 2.308138699,
+        "fragments": 219,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "9c80c8a214aa1bb4e79b22693293731d61d32d3ec28592c589b768d70853f1b5",
+          "abstained": false,
+          "context_tokens": 47,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "158",
+            "199"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.013932710000062798,
+            "total_s": 0.014316946999997526
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.017487620999872888
+          ],
+          "warm_s": [
+            0.00023260900002242124,
+            6.244399992283434e-05,
+            4.8503000016353326e-05,
+            0.00014231399995878746,
+            0.00012226399985593162
+          ],
+          "cpu_s": 0.017490363000000286,
+          "cpu_per_wall": 1.0001567966350264,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "158"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "199"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "8174e34f8c136477a65b8c33fed35daab4fdcb89427cd65ae4b675f13d6c1f04",
+          "abstained": false,
+          "context_tokens": 34,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "35",
+            "118"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.001762827999982619,
+            "total_s": 0.0018969499999457184
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0020294890000513988
+          ],
+          "warm_s": [
+            0.00014478700018116797,
+            5.281899984765914e-05,
+            4.2804000031537726e-05,
+            3.759699984584586e-05,
+            3.838799989352992e-05
+          ],
+          "cpu_s": 0.002029616999999817,
+          "cpu_per_wall": 1.0000630700380317,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "35",
+                "118"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5066.71875
+    },
+    {
+      "name": "scale-20000.txt",
+      "source_sha256": "e21ff7dd2ee47c834e7615df0663b5590bc86197df81e0063fdb79f0c6d68e8f",
+      "ingestion": {
+        "tokens": 20019,
+        "seconds": 2.337699652999845,
+        "cache_hit": false,
+        "turns": 852,
+        "chunks": 167,
+        "graph_cache_hit": false,
+        "blocks": 28,
+        "links": 835,
+        "wall_s": 2.3381900199999563,
+        "cpu_s": 7.596584171,
+        "fragments": 852,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+          "abstained": false,
+          "context_tokens": 47,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "613",
+            "775"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.004491248000022097,
+            "total_s": 0.00469752799995149
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.004857949000097506
+          ],
+          "warm_s": [
+            0.00010668000004443456,
+            5.40519999958633e-05,
+            4.4766999963030685e-05,
+            4.268400016371743e-05,
+            3.762699998333119e-05
+          ],
+          "cpu_s": 0.0048587810000011444,
+          "cpu_per_wall": 1.0001712656727402,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "613"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "775"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+          "abstained": false,
+          "context_tokens": 35,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "136",
+            "460"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0015637889998743049,
+            "total_s": 0.0017776100000901351
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.001813044000073205
+          ],
+          "warm_s": [
+            9.557299995321955e-05,
+            5.016499994781043e-05,
+            4.190200002085476e-05,
+            6.926400010343059e-05,
+            4.30350000897306e-05
+          ],
+          "cpu_s": 0.0018133649999985124,
+          "cpu_per_wall": 1.000177050267558,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "136",
+                "460"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5072.12109375
+    },
+    {
+      "name": "scale-20000.md",
+      "source_sha256": "d0901ff048bf1b1e1e925cec553946fae5c91bdd0f69b032bbb709d1d16c1d4c",
+      "ingestion": {
+        "tokens": 20019,
+        "seconds": 2.100638092000054,
+        "cache_hit": false,
+        "turns": 852,
+        "chunks": 167,
+        "graph_cache_hit": false,
+        "blocks": 28,
+        "links": 835,
+        "wall_s": 2.101658544999964,
+        "cpu_s": 7.371934723999999,
+        "fragments": 852,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+          "abstained": false,
+          "context_tokens": 47,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "613",
+            "775"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.004970758000126807,
+            "total_s": 0.005139400999951249
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0053473829998438305
+          ],
+          "warm_s": [
+            0.00013573399996857916,
+            5.117700015944138e-05,
+            4.1593000105422107e-05,
+            3.7606999967465526e-05,
+            3.4872000014729565e-05
+          ],
+          "cpu_s": 0.0053475469999995084,
+          "cpu_per_wall": 1.0000306692368366,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "613"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "775"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+          "abstained": false,
+          "context_tokens": 35,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "136",
+            "460"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0017089180000766646,
+            "total_s": 0.0018887579999500304
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0019227989998853445
+          ],
+          "warm_s": [
+            7.12569999450352e-05,
+            4.722099993159645e-05,
+            3.827699993053102e-05,
+            3.6374000046635047e-05,
+            3.531299989845138e-05
+          ],
+          "cpu_s": 0.0019230480000018702,
+          "cpu_per_wall": 1.000129498775764,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "136",
+                "460"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5075.49609375
+    },
+    {
+      "name": "scale-20000.pdf",
+      "source_sha256": "cd623a143419141d1522761838fad4bb9a7acf33574a73dbc3b967dc6f367f79",
+      "ingestion": {
+        "tokens": 20019,
+        "seconds": 2.5237848479998775,
+        "cache_hit": false,
+        "turns": 852,
+        "chunks": 167,
+        "graph_cache_hit": false,
+        "blocks": 28,
+        "links": 835,
+        "wall_s": 2.5247617759998775,
+        "cpu_s": 8.043460181,
+        "fragments": 852,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+          "abstained": false,
+          "context_tokens": 47,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "613",
+            "775"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0015608649998739565,
+            "total_s": 0.0017471649998697103
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0018864339999709046
+          ],
+          "warm_s": [
+            0.00022052100007385889,
+            5.669600000146602e-05,
+            4.285399995751504e-05,
+            3.856800003632088e-05,
+            8.854299994709436e-05
+          ],
+          "cpu_s": 0.0018868050000016012,
+          "cpu_per_wall": 1.000196667379141,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "613"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "775"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+          "abstained": false,
+          "context_tokens": 35,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "136",
+            "460"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0008974180000222987,
+            "total_s": 0.0009964270000182296
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0010302569999112166
+          ],
+          "warm_s": [
+            7.139699982872116e-05,
+            4.8413000058644684e-05,
+            3.958899992539955e-05,
+            6.204299984347017e-05,
+            4.001000002062938e-05
+          ],
+          "cpu_s": 0.0010300810000032357,
+          "cpu_per_wall": 0.9998291689277568,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "136",
+                "460"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5088.41015625
+    },
+    {
+      "name": "scale-50000.txt",
+      "source_sha256": "d120f99369ceece9556f36eb29a7d3c1ea13a1193c80acc895b041f3a24841f0",
+      "ingestion": {
+        "tokens": 50017,
+        "seconds": 5.367851589000111,
+        "cache_hit": false,
+        "turns": 2070,
+        "chunks": 411,
+        "graph_cache_hit": false,
+        "blocks": 69,
+        "links": 2055,
+        "wall_s": 5.368517419999989,
+        "cpu_s": 16.943098800999998,
+        "fragments": 2070,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "a2ec37bada8ec063a91625552a5cd441865f2dbe7c91ed8b303acd0c244e35f8",
+          "abstained": false,
+          "context_tokens": 49,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "1490",
+            "1884"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0020940049998898758,
+            "total_s": 0.002266125000005559
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.00239337599987266
+          ],
+          "warm_s": [
+            0.00023503300008087535,
+            6.918400003996794e-05,
+            4.727099985757377e-05,
+            4.1151999994326616e-05,
+            4.0330000047106296e-05
+          ],
+          "cpu_s": 0.0023936880000050564,
+          "cpu_per_wall": 1.0001303598483535,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "1490"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "1884"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "a9a4d8d5131eba1dea42d29b5043ccc3a7eca9a44a59f6c3b0303e6f8190418a",
+          "abstained": false,
+          "context_tokens": 36,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "331",
+            "1118"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0012234079999871028,
+            "total_s": 0.001350328999933481
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0013863530000435276
+          ],
+          "warm_s": [
+            7.401199991363683e-05,
+            4.9954999894907814e-05,
+            4.2634000010366435e-05,
+            7.133700000849785e-05,
+            4.100199998902099e-05
+          ],
+          "cpu_s": 0.0013863309999990747,
+          "cpu_per_wall": 0.9999841309937281,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "331",
+                "1118"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5145.03515625
+    },
+    {
+      "name": "scale-100000.txt",
+      "source_sha256": "8021ce3c0e8993275655ad6bebdf85e6d754f1e8c394ec33641503185c9d7fe8",
+      "ingestion": {
+        "tokens": 100012,
+        "seconds": 9.73287057199991,
+        "cache_hit": false,
+        "turns": 4089,
+        "chunks": 815,
+        "graph_cache_hit": false,
+        "blocks": 136,
+        "links": 4075,
+        "wall_s": 9.734257895999917,
+        "cpu_s": 31.508530222000005,
+        "fragments": 4089,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "2d65591fa17167786a328e6613c159a4caecd88a99c9535e653de68dc77331d8",
+          "abstained": false,
+          "context_tokens": 49,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "2944",
+            "3721"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0012545250001494423,
+            "total_s": 0.0014373490000707534
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0015095880000899342
+          ],
+          "warm_s": [
+            8.269399995697313e-05,
+            5.318000012266566e-05,
+            4.436699987309112e-05,
+            6.686000006084214e-05,
+            3.9328999946519616e-05
+          ],
+          "cpu_s": 0.0015096540000030245,
+          "cpu_per_wall": 1.0000437204807446,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "2944"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "3721"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "b5a6d71e1a34416d1e0b4d9ecd12e35a381c4b0d6c243cdfcef918ac64bc93bb",
+          "abstained": false,
+          "context_tokens": 36,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "654",
+            "2208"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0008956059998581622,
+            "total_s": 0.00098871499994857
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0010198719999152672
+          ],
+          "warm_s": [
+            7.060600000841077e-05,
+            4.863300000579329e-05,
+            4.2122999957427965e-05,
+            3.7656999893442844e-05,
+            3.4842999866668833e-05
+          ],
+          "cpu_s": 0.001020385999993323,
+          "cpu_per_wall": 1.0005039848903572,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "654",
+                "2208"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5221.7421875
+    },
+    {
+      "name": "scale-250000.txt",
+      "source_sha256": "ea0f720c9187d2ffeb522f0b38dd08beb90902cb229d21066e343c9f86502733",
+      "ingestion": {
+        "tokens": 250040,
+        "seconds": 26.54933816100015,
+        "cache_hit": false,
+        "turns": 10147,
+        "chunks": 2029,
+        "graph_cache_hit": false,
+        "blocks": 339,
+        "links": 10145,
+        "wall_s": 26.551964967000004,
+        "cpu_s": 85.95863847300001,
+        "fragments": 10147,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "e7620186c93b70405db17e6ce328931e424638bf9247a0c269baecfb408ab381",
+          "abstained": false,
+          "context_tokens": 49,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "7306",
+            "9234"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0012076440000328148,
+            "total_s": 0.0014201429999047832
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0015063529999679304
+          ],
+          "warm_s": [
+            8.172299999387178e-05,
+            0.0001626450000458135,
+            5.347100000108185e-05,
+            4.124199995203526e-05,
+            3.880799999933515e-05
+          ],
+          "cpu_s": 0.0015055180000160817,
+          "cpu_per_wall": 0.9994456810907759,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "7306"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "9234"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "7b62a86e76cc7783a4fede44cce56c1163b74a281099c7905eb1fbc0b847fe29",
+          "abstained": false,
+          "context_tokens": 37,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "1624",
+            "5479"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0009577890000400657,
+            "total_s": 0.0010489549999874725
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0010776189999432972
+          ],
+          "warm_s": [
+            7.32400001197675e-05,
+            4.993500010641583e-05,
+            4.2975000042133615e-05,
+            4.00500000523607e-05,
+            3.457200000411831e-05
+          ],
+          "cpu_s": 0.0010778519999803393,
+          "cpu_per_wall": 1.0002162174544569,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "1624",
+                "5479"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5405.25390625
+    },
+    {
+      "name": "scale-500000.txt",
+      "source_sha256": "6eba585668768332236e47083f67d4578c19d585a7fb705e5806b6197b70349c",
+      "ingestion": {
+        "tokens": 500023,
+        "seconds": 56.74820864200001,
+        "cache_hit": false,
+        "turns": 19855,
+        "chunks": 4134,
+        "graph_cache_hit": false,
+        "blocks": 689,
+        "links": 20670,
+        "wall_s": 56.75555842299991,
+        "cpu_s": 188.54788145300003,
+        "fragments": 19855,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "c47ee64aa7ab3a91df95e163d437bb82268d650bbbc45acd8cadc373bda5fe9e",
+          "abstained": false,
+          "context_tokens": 51,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "14296",
+            "18068"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.002004500999873926,
+            "total_s": 0.002320475000033184
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0024222490001193364
+          ],
+          "warm_s": [
+            9.040600002663268e-05,
+            5.189800003790879e-05,
+            4.267400004209776e-05,
+            3.971000001001812e-05,
+            3.8178000068000983e-05
+          ],
+          "cpu_s": 0.002421179000009488,
+          "cpu_per_wall": 0.9995582617188424,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "14296"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "18068"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "9d04e9140b19e227780666fcc6c5678924b263ad8c96e7fb440779a8875d2988",
+          "abstained": false,
+          "context_tokens": 38,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "3177",
+            "10722"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0008208530000501923,
+            "total_s": 0.0009107879998282442
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.0009407529998952668
+          ],
+          "warm_s": [
+            6.775200017727911e-05,
+            4.829199997402611e-05,
+            4.064100016876182e-05,
+            6.33459999335173e-05,
+            4.097099986211106e-05
+          ],
+          "cpu_s": 0.0009411789999944631,
+          "cpu_per_wall": 1.000452828850127,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "3177",
+                "10722"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5605.765625
+    },
+    {
+      "name": "scale-turns.txt",
+      "source_sha256": "9f021d3eeed1168850f63bfa5e3f7ebaed4d694af41c1387a8969cb0441ee430",
+      "ingestion": {
+        "tokens": 503752,
+        "seconds": 52.708494845999894,
+        "cache_hit": false,
+        "turns": 20000,
+        "chunks": 4166,
+        "graph_cache_hit": false,
+        "blocks": 695,
+        "links": 20830,
+        "wall_s": 52.72527827800013,
+        "cpu_s": 174.37063316200005,
+        "fragments": 20000,
+        "speakers": 5
+      },
+      "queries": [
+        {
+          "id": "s81037-final",
+          "gold_units": 2,
+          "claim_lines": 2,
+          "answer_digest": "f65565f3c8b5ec0936762cda9563de94c997c4e23f5c1e9e942f773bd87c8a9a",
+          "abstained": false,
+          "context_tokens": 51,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "14400",
+            "18200"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.00177058000008401,
+            "total_s": 0.0020836199998939264
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.002188887999864164
+          ],
+          "warm_s": [
+            8.310499993058329e-05,
+            5.250900017017557e-05,
+            4.383500004223606e-05,
+            3.8897999957043794e-05,
+            3.624400005719508e-05
+          ],
+          "cpu_s": 0.002187920999972448,
+          "cpu_per_wall": 0.9995582232202944,
+          "extra_fragments": 0,
+          "question": "Give the current delivery owner and deadline for Aster.",
+          "expected": [
+            "Omar",
+            "June 18"
+          ],
+          "claims": [
+            {
+              "text": "Owner: Omar",
+              "cites": [
+                "14400"
+              ]
+            },
+            {
+              "text": "Deadline: June 18",
+              "cites": [
+                "18200"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        },
+        {
+          "id": "s81037-release",
+          "gold_units": 1,
+          "claim_lines": 1,
+          "answer_digest": "edbd4e9a429fb5af398a5d72d3ca443033c63dd524c097bf616ef7cf4c884d54",
+          "abstained": false,
+          "context_tokens": 38,
+          "usage": {
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0
+          },
+          "evidence_ids": [
+            "3200",
+            "10800"
+          ],
+          "llm_calls": 0,
+          "route": "explicit_evidence",
+          "timings": {
+            "retrieval_s": 0.0009713490001104219,
+            "total_s": 0.0010589410001102806
+          },
+          "evidence_recall": 1.0,
+          "cold_repeats_s": [
+            0.001088524999886431
+          ],
+          "warm_s": [
+            6.858300002932083e-05,
+            4.985400005352858e-05,
+            4.293500001040229e-05,
+            3.8108000126158004e-05,
+            3.6514999919745605e-05
+          ],
+          "cpu_s": 0.0010888890000160245,
+          "cpu_per_wall": 1.000334397583548,
+          "extra_fragments": 0,
+          "question": "What clearance does dispatch require before releasing Aster?",
+          "expected": [
+            "Maple"
+          ],
+          "claims": [
+            {
+              "text": "Release gate: Maple",
+              "cites": [
+                "3200",
+                "10800"
+              ]
+            }
+          ],
+          "cited_evidence": 1.0
+        }
+      ],
+      "rss_mib": 5642.640625
+    }
+  ],
+  "done": true,
+  "startup": {
+    "wall_s": 2.936696510999809,
+    "cpu_s": 2.822578075
+  }
+}
