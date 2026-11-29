@@ -1,0 +1,18 @@
+{
+  "Bed016": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bed016.json",
+    "sha256": "c8f8cb9ad047361dd3f364e28aa44d150d2b9c730434ef88c0dece6ce34a9756"
+  },
+  "Bro019": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bro019.json",
+    "sha256": "b2f4aee0ced969ee2c3a9d4dc71d24dce227e9513aca8acc539ae3cfda5a2cec"
+  },
+  "TS3004a": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/TS3004a.json",
+    "sha256": "dcd543b2ebe895069a33cd3b1e0bf3e7072010bc32e34c31798d43a9a4616c10"
+  },
+  "education_4": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/education_4.json",
+    "sha256": "dbea7eb2a18e4616922ab1a405cf846c0e9e11f3272ec6eb366a9f93c2b52e2f"
+  }
+}

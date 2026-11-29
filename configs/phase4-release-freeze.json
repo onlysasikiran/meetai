@@ -1,0 +1,11 @@
+{
+  "utc": "2026-11-29T00:09:24.564418+00:00",
+  "scope": "Post-audit release verification. Four new QMSum meetings and two new controlled fixtures, plus exact prompt and retrieval checks for 15 open question regressions.",
+  "files": {
+    "bench/phase4_release.py": "ae86a82dddf5b2489aa1594b89e7db72271cdd56398f17fb5e9acc5f3b494450",
+    "meetai/interface.py": "38f4a649cabe6ff5a74f21aa1d61458d87542fa321dbb7dbc1517a353ff62047",
+    "configs/meetai-release.json": "d20f317d9aae03beee200bd406e02f021822db9e24ff4244d8826091a9a3ca71",
+    "configs/phase4-release-gold.json": "9e7948f069c6f2269a7de280c253754c3fdecf1a9635f831a2db3609a8f62cd9",
+    "configs/phase4-release-assets.json": "41bed9528b889d559b36f7010c8be1a704c24382a16d466f8a3431c67ccae270"
+  }
+}
