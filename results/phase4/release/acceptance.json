@@ -1,0 +1,141 @@
+{
+  "pytest": "44 passed, 1 warning in 97.74s (0:01:37)",
+  "interface": {
+    "input_parity": {
+      "txt": [
+        {
+          "text": "Priya is the current launch owner",
+          "cites": [
+            "3"
+          ]
+        }
+      ],
+      "md": [
+        {
+          "text": "Priya is the current launch owner",
+          "cites": [
+            "3"
+          ]
+        }
+      ],
+      "pdf": [
+        {
+          "text": "Priya is the current launch owner",
+          "cites": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "summary": [
+      {
+        "text": "We approved the Riverside pilot launch",
+        "cites": [
+          "1"
+        ]
+      },
+      {
+        "text": "Pablo will send the Riverside checklist by May 14",
+        "cites": [
+          "2"
+        ]
+      },
+      {
+        "text": "The vendor quote is still unresolved and will be revisited next week",
+        "cites": [
+          "4"
+        ]
+      }
+    ],
+    "minutes": [
+      {
+        "kind": "decision",
+        "text": "The Riverside pilot launch was approved.",
+        "cites": [
+          "1"
+        ],
+        "owner": null,
+        "deadline": null
+      },
+      {
+        "kind": "action",
+        "text": "Pablo will send the Riverside checklist by May 14.",
+        "cites": [
+          "2",
+          "3"
+        ],
+        "owner": {
+          "value": "Pablo",
+          "cites": [
+            "2"
+          ]
+        },
+        "deadline": {
+          "value": "May 14",
+          "cites": [
+            "2"
+          ]
+        }
+      },
+      {
+        "kind": "open_issue",
+        "text": "The vendor quote is still unresolved.",
+        "cites": [
+          "4"
+        ],
+        "owner": null,
+        "deadline": null
+      },
+      {
+        "kind": "follow_up",
+        "text": "The vendor quote will be revisited next week.",
+        "cites": [
+          "4"
+        ],
+        "owner": null,
+        "deadline": null
+      }
+    ],
+    "repeated_requests_cache_hit": 3,
+    "frontend_loaded": true
+  },
+  "cli": {
+    "claims": [
+      {
+        "text": "Priya is the current launch owner",
+        "cites": [
+          "3"
+        ]
+      }
+    ],
+    "abstained": false,
+    "llm_calls": 1,
+    "evidence": {
+      "3": {
+        "turn": 3,
+        "speaker": "Mara",
+        "text": "We have approved the handover. Priya is now the launch owner."
+      }
+    },
+    "trace": {
+      "route": "standard_open_answer",
+      "budget": 1024
+    },
+    "validation": [],
+    "delivered_ids": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "timings": {
+      "retrieval_s": 0.008823685000152182,
+      "rerank_s": 0.007566094999674533,
+      "assembly_s": 0.0017001940000227478,
+      "generation_s": 3.0701821570000902,
+      "validation_s": 0.0004449580001164577,
+      "total_s": 3.093773914999929
+    },
+    "cache_hit": false
+  }
+}

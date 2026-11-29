@@ -1,0 +1,15 @@
+{
+  "scope": "Approved release benchmark and model-backed interface acceptance",
+  "fixtures": 14,
+  "open_question_parity_checks": 15,
+  "freeze": "76cf1f6ffcd7e86146b72f582d0d7b3a745d5fe589d4b67cde050195a5ed5e50",
+  "files": {
+    "acceptance.json": "ecfba94ed48db19fcaed94c97a23726374e6104a77b753bb2d5f3cfd539bd86c",
+    "baseline.json": "d00fae2fc9c447f386916d2b058dc853f9bb49babbe3ddbf221a24ed09af5ed7",
+    "meetai.json": "556da3cc449ff237f9044ff1e36a7ab515afbd4619ebbd7bbfe03b6c0b0cfd74",
+    "review.cms": "0a3e55dfe08625631d47ca21d4aa4efb328d4d0e45a7fbf2ab0260930eb5e82a",
+    "reviews.json": "f3ea6b9e59ea4310a7cf5eca02baf07cdd55b05d0ae2522fe85cb4741637856b",
+    "scores.json": "2b3b3b7e8f7c6b8fc239efd9a5021484dbd02d67e8ffd747f44186e24b7d7b0e",
+    "standard-path-audit.json": "92f3153a0de329f5baf33041f0b3d6936e472717ba500ea609243b9c02fc5759"
+  }
+}
