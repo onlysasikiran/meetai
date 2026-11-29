@@ -12,6 +12,7 @@ from urllib.request import urlopen
 from meetai.interface import answer_request, system_settings
 from meetai.models import Models
 from meetai.retrieval import Cache, Index
+from meetai.text import read_turns
 
 from .data import RAW, ROOT, WORK, save_transcript
 from .metrics import evidence_score, fingerprint, rollup
@@ -36,6 +37,7 @@ PACKAGE_FILES = (
     "configs/topic-audit-assets.json",
     "bench/enhancements.py",
     "requirements.lock",
+    "configs/enhancements-parser-correction.json",
 )
 
 
@@ -89,7 +91,16 @@ def topic_meetings():
                     official=query["relevant_text_span"],
                 )
             )
-        yield name, path, cases, None, None
+        expected = [
+            (x["speaker"], " ".join((x["content"] or "[pause]").split()))
+            for x in source["meeting_transcripts"]
+        ]
+        if (
+            read_turns(path) != expected
+            or [r[:2] for r in read_turns(path, timestamps=True)] != expected
+        ):
+            raise ValueError(f"Parsed turns differ from source labels for {name}")
+        yield name, path, cases, None, len(expected)
 
 
 def large_meetings(models):
@@ -150,8 +161,10 @@ def run(scope, system):
                     speakers=len({line.speaker for line in index.lines}),
                 )
                 assert not ingest["cache_hit"]
+                if turns is not None:
+                    assert ingest["turns"] == turns
                 if tokens is not None:
-                    assert (ingest["tokens"], ingest["turns"]) == (tokens, turns)
+                    assert ingest["tokens"] == tokens
                 queries = []
                 sources = {line.id: line for line in index.lines}
                 for case in cases:
@@ -257,6 +270,9 @@ def run(scope, system):
         if private:
             write(private_path, private)
         write(result_path, result)
+    if scope == "topic":
+        order = {name: pos for pos, name in enumerate(read(CONFIG))}
+        result["records"].sort(key=lambda row: order[row["name"]])
     result["done"] = True
     write(result_path, result)
 
