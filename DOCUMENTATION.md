@@ -128,8 +128,25 @@ The replay reuses the 14-question release roster, the separate ten real-topic qu
 | Real-topic fresh median | 28.39 s | 36.29 s |
 | Real-topic fresh P95 | 34.06 s | 39.89 s |
 | Real-topic unsupported claims | 2/26 | 6/38 |
+| Fully correct controlled decisions, 18 questions | 12/18 | 18/18 |
+| Controlled decision fresh median | 23.23 s | 1.62 ms |
+| Controlled decision fresh P95 | 32.94 s | 15.28 ms |
+| Controlled decision query CPU work | 2,467.73 CPU-s | 0.0468 CPU-s |
+| Peak process RAM during scale replay | 5.13 GiB | 5.59 GiB |
 
 Both systems made ten generator calls on the topic questions. Its packed evidence averaged 1,013 tokens versus 788 for Standard RAG. The topic route recovered more reference facts on this cohort, at higher latency and with more unsupported statements. The follow-up and topic replays ran on an AMD EPYC 7763. The scale and format replay ran on an AMD EPYC 9V74. Both hosts exposed 9 logical CPUs and 9.73 GiB of total RAM. Each run used six model threads and zero GPU offload. The earlier host produced some different generated answers. The reingestion optimization preserves model identity and the retrieval and answer rules. [Current scores and stage profiles](results/performance/)
+
+On the 503,752-token, 20,000-turn fixture, the measured wall times were as follows.
+
+| Index operation | Standard RAG | MeetAI |
+| --- | ---: | ---: |
+| First ingestion | 56.92 s at 351.4 turns/s | 54.02 s at 370.3 turns/s |
+| Unchanged SQLite reopen | 316.49 ms | 276.88 ms |
+| Unchanged memory reopen | 1.66 ms | 1.72 ms |
+| Reingestion after appending ten turns | 54.86 s at 364.8 turns/s | 14.27 s at 1,401.8 turns/s |
+| CPU work for that append | 179.17 CPU-s | 14.47 CPU-s |
+
+MeetAI reused 4,160 of 4,167 embedding chunks in that append. Across the 18 scale queries, MeetAI took the direct cited decision route with no model generation. A generator call remained necessary for all ten real-topic questions. [Measured stage profiles](results/performance/scale-meetai.json) · [Side-by-side dashboard](dashboard.html)
 
 ## Reproduce and verify
 
@@ -140,7 +157,7 @@ Start with [the installation instructions](README.md#install-and-run). The check
 python3 scripts/render_dashboard.py --check
 ```
 
-Use a separate checkout to regenerate benchmark results on a different host. Keep the committed scores, reviews and profiles for comparison. The runner records the host and frozen input fingerprint, saves completed transcripts and resumes after an interruption on the matching host. Move the six `results/performance/{followup,topics,scale}-{baseline,meetai}.json` run files out of the way in that checkout before a new measurement. Output digests that change require a fresh review.
+Use a separate checkout to regenerate benchmark results on a different host. Keep the committed scores, reviews and profiles for comparison. The runner records the host and frozen input fingerprint, saves completed transcripts and resumes after an interruption on the matching host. Move the six `results/performance/{followup,topics,scale}-{baseline,meetai}.json` run files out of the way in that checkout before a new measurement. Output digests that change require a fresh review. Update `results/performance/hardware.json` with the recording host's `MemTotal` when replaying on a different machine.
 
 ```bash
 .venv/bin/python -m bench.performance --hydrate
