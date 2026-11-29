@@ -1,5 +1,7 @@
 # MeetAI benchmark protocol
 
+The steps below record the original phase runs. Use the matching checkout from the [archive index](README.md) when repeating them.
+
 ## What is being measured
 
 One English transcript per index. All neural inference runs in one local CPU process. Phase 1 tunes the standard RAG. Phase 3 compares it with the frozen linked RAG on disjoint held-out meetings. Both use the same six metrics.
@@ -34,7 +36,7 @@ The question roster, reference outlines and evidence groups live in [bench/data.
 
 ### Claim review
 
-In [claim_review.json](../results/claim_review.json) an atom is an array of four integers. They give the output line number, matched reference unit (zero for an extra or erroneous fact), support anywhere in the source (0/1), and support in the cited fragment(s) (0/1). Split independently checkable statements. Ignore fillers, greetings, incomplete sentence tails and markup. A named person put forward as the answer counts as an assertion. Use the ordered reference outlines from the adapters. An ELITR short answer is one unit. Credit each gold unit once. A source-true extra remains in the precision denominator. Count a wrong current owner against support even if that person once owned the task.
+In [claim_review.json](results/claim_review.json) an atom is an array of four integers. They give the output line number, matched reference unit (zero for an extra or erroneous fact), support anywhere in the source (0/1), and support in the cited fragment(s) (0/1). Split independently checkable statements. Ignore fillers, greetings, incomplete sentence tails and markup. A named person put forward as the answer counts as an assertion. Use the ordered reference outlines from the adapters. An ELITR short answer is one unit. Credit each gold unit once. A source-true extra remains in the precision denominator. Count a wrong current owner against support even if that person once owned the task.
 
 The scorer rejects missing reviews, changed digests, and unchecked output lines. Reproduction writes the full original questions, references, accepted and rejected output, and cited evidence into the local predictions directory. The published traces carry IDs, model-token counts and fingerprints so the upstream protected question archive stays intact.
 
@@ -67,7 +69,7 @@ The comparison covers 19 questions on eight meetings. Seventeen have gold eviden
 
 Use the original Phase 3 checkpoint for these commands. [Phase 3 release](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)
 
-The dedicated [checkpoint folder](../results/phase3/checkpoints) contains the measurements from each completed batch. A restart checks its manifest before scheduling work. The [hosted workflow](../.github/workflows/phase3.yml) publishes each finished batch to the benchmark branch. Its artifacts supply a second recovery path. Only newly generated or changed answers need fresh review. The private key is needed only to inspect the archived source material.
+The dedicated [checkpoint folder](results/phase3/checkpoints) contains the measurements from each completed batch. A restart checks its manifest before scheduling work. The [hosted workflow](../.github/workflows/phase3.yml) publishes each finished batch to the benchmark branch. Its artifacts supply a second recovery path. Only newly generated or changed answers need fresh review. The private key is needed only to inspect the archived source material.
 
 ~~~bash
 python3 -m bench.phase3_checkpoint --pending
@@ -76,7 +78,7 @@ python3 -m bench.phase3_checkpoint --pending
 .venv/bin/python -m bench.phase3_verify --dir .work/phase3
 ~~~
 
-For a new independent execution, install the pinned dependencies with `bash scripts/setup.sh`, then use `bash scripts/reproduce_phase3.sh`. The runner writes fresh outputs into `.work/phase3`. If reviewed answer hashes change, inspect the blinded packet and provide the new labels before scoring. [Claim rubric](#claim-review) · [Checkpoint recovery commands](../results/phase3/checkpoints/README.md)
+For a new independent execution, install the pinned dependencies with `bash scripts/setup.sh`, then use `bash scripts/reproduce_phase3.sh`. The runner writes fresh outputs into `.work/phase3`. If reviewed answer hashes change, inspect the blinded packet and provide the new labels before scoring. [Claim rubric](#claim-review) · [Checkpoint recovery commands](results/phase3/checkpoints/README.md)
 
 ## Phase 4 final comparison
 
@@ -93,11 +95,11 @@ python -m bench.phase4 --pending
 .venv/bin/python -m bench.phase4_score
 ```
 
-To reproduce a batch, run setup and use `.venv/bin/python -m bench.phase4 --batch BATCH_NAME`. The command skips an intact batch. A new answer fingerprint requires an updated review. Source transcripts and unredacted model predictions stay in the encrypted review packet. Phase 3 scripts and inputs can be replayed from its original checkpoint commit. [Phase 4 checkpoints](../results/phase4/checkpoints) · [Phase 3 checkpoint](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)
+To reproduce a batch, run setup and use `.venv/bin/python -m bench.phase4 --batch BATCH_NAME`. The command skips an intact batch. A new answer fingerprint requires an updated review. Source transcripts and unredacted model predictions stay in the encrypted review packet. Phase 3 scripts and inputs can be replayed from its original checkpoint commit. [Phase 4 checkpoints](results/phase4/checkpoints) · [Phase 3 checkpoint](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)
 
 ### Shipped release after the audit
 
-The initial candidate comparison above and its 29 pairs retain the original Phase 4 configuration. The final interface uses the same scoped route and the standard RAG prompt, evidence and answer parser for open questions. The audit intercepts both calls on the 15 open-question comparison cases. For the follow-up, use four new QMSum test meetings, Bed016, Bro019, TS3004a and education_4, plus two controlled scenarios. The frozen plan records the five questions per controlled meeting. Both systems ran separately and sequentially on one hosted AMD CPU with six threads. The comparison reports fresh misses and five exact replays per question. [Release freeze](../configs/phase4-release-freeze.json) · [Release measurements](../results/phase4/release)
+The initial candidate comparison above and its 29 pairs retain the original Phase 4 configuration. The final interface uses the same scoped route and the standard RAG prompt, evidence and answer parser for open questions. The audit intercepts both calls on the 15 open-question comparison cases. For the follow-up, use four new QMSum test meetings, Bed016, Bro019, TS3004a and education_4, plus two controlled scenarios. The frozen plan records the five questions per controlled meeting. Both systems ran separately and sequentially on one hosted AMD CPU with six threads. The comparison reports fresh misses and five exact replays per question. [Release freeze](configs/phase4-release-freeze.json) · [Release measurements](results/phase4/release)
 
 The audit and fresh condition can be replayed in an isolated checkout. Hydrate the four checked source files and install the same pinned models. The scorer requires reviews for newly generated answer fingerprints.
 

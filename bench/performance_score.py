@@ -9,7 +9,7 @@ from .performance import OUT, ROSTERS, SYSTEMS, freeze
 from .phase3_score import review
 from .phase4 import read, write
 
-PRIOR = ROOT / "results/enhancements"
+REFERENCE = ROOT / "results/reference"
 
 
 def status(row):
@@ -154,8 +154,8 @@ def score_run(run, reviews, scale_labels):
 
 def main():
     reviews = {
-        **read(ROOT / "results/phase4/release/reviews.json"),
-        **read(PRIOR / "topic-reviews.json"),
+        **read(REFERENCE / "phase4/release/reviews.json"),
+        **read(REFERENCE / "enhancements/topic-reviews.json"),
         **read(OUT / "reviews.json"),
     }
     scale_labels = read(OUT / "scale-reviews.json")

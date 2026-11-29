@@ -30,7 +30,7 @@ The baseline addresses relevance and context with hybrid search, reranking and n
 | Validation | Check that citation IDs are present in the delivered evidence. | Adds literal and entailment checks on relevant fallback routes and checks owner and deadline fields separately in structured minutes. |
 | Caching | Persist the index and exact answers in SQLite. | Adds linked index data. Exact answer keys include the indexed transcript, system settings and question. |
 
-The baseline was selected from a 24-configuration sweep. Validation measured evidence delivered inside the context budget, including all required fragments of a split turn. Both systems use the same pinned Qwen, BGE and MiniLM assets. The active config preserves the frozen baseline parameters. [Standard config](configs/baseline.json) · [MeetAI config](configs/meetai-current.json) · [Phase 1 tuning results](results/tuning.json)
+The baseline was selected from a 24-configuration sweep. Validation measured evidence delivered inside the context budget, including all required fragments of a split turn. Both systems use the same pinned Qwen, BGE and MiniLM assets. The active config preserves the frozen baseline parameters. [Standard config](configs/baseline.json) · [MeetAI config](configs/meetai-current.json) · [Phase 1 tuning results](unnecessary-files/results/tuning.json)
 
 ## Request lifecycle
 
@@ -46,13 +46,13 @@ The baseline was selected from a 24-configuration sweep. Validation measured evi
 
 | Phase | Delivered and measured |
 | --- | --- |
-| **1 · Baseline** | Built the pinned ingestion and QA pipeline, benchmark roster and six metrics. Tuned 24 retrieval configurations and scored the frozen model on a separate checkpoint roster. [Checkpoint](results/checkpoint.json) |
-| **2 · MeetAI** | Added hierarchical retrieval, links, chronological handling, validation and summaries or minutes. Passed 13 functional checks on development inputs and examples. [Functional outputs](results/phase2-functional.json) |
-| **3 · Comparison and ablation** | On 19 held-out questions, standard RAG scored 57.9% factual-unit F1. The Phase 3 MeetAI scored 40.4%. The same MeetAI predictions scored 55.4% with strict validation removed, implicating both retrieval and validation. [Ablations](results/phase3/scores.json) |
-| **4 · Audit and release** | The first Phase 4 candidate scored 57.7% against 42.8% across 35 questions, but lost accuracy on real non-attendance questions. The release restored standard open QA and retained scoped decisions. On a 14-question follow-up it scored 71.4% versus 52.4%. The ten controlled cases explain that gain. Both systems scored 0% on the four real topic questions in that follow-up. [Initial comparison](results/phase4/scores.json) · [Release comparison](results/phase4/release/scores.json) |
-| **Follow-up · Performance and topic QA** | Reduced long-turn parsing work, corrected speaker labels in public-hearing transcripts and tested a budgeted evidence top-up on ten new real questions. Measured CPU, turns, tokens and outcomes on nine controlled scale and format cases. [Topic QA results](results/enhancements/) |
+| **1 · Baseline** | Built the pinned ingestion and QA pipeline, benchmark roster and six metrics. Tuned 24 retrieval configurations and scored the frozen model on a separate checkpoint roster. [Checkpoint](unnecessary-files/results/checkpoint.json) |
+| **2 · MeetAI** | Added hierarchical retrieval, links, chronological handling, validation and summaries or minutes. Passed 13 functional checks on development inputs and examples. [Functional outputs](unnecessary-files/results/phase2-functional.json) |
+| **3 · Comparison and ablation** | On 19 held-out questions, standard RAG scored 57.9% factual-unit F1. The Phase 3 MeetAI scored 40.4%. The same MeetAI predictions scored 55.4% with strict validation removed, implicating both retrieval and validation. [Ablations](results/reference/phase3/scores.json) |
+| **4 · Audit and release** | The first Phase 4 candidate scored 57.7% against 42.8% across 35 questions, but lost accuracy on real non-attendance questions. The release restored standard open QA and retained scoped decisions. On a 14-question follow-up it scored 71.4% versus 52.4%. The ten controlled cases explain that gain. Both systems scored 0% on the four real topic questions in that follow-up. [Initial comparison](results/reference/phase4/scores.json) · [Release comparison](results/reference/phase4/release/scores.json) |
+| **Follow-up · Performance and topic QA** | Reduced long-turn parsing work, corrected speaker labels in public-hearing transcripts and tested a budgeted evidence top-up on ten new real questions. Measured CPU, turns, tokens and outcomes on nine controlled scale and format cases. [Topic QA results](unnecessary-files/results/enhancements/) |
 
-The tokenizer microbenchmark used one long speaker turn, the pinned Qwen tokenizer and the same fragment cap. At 29,840 normalized source tokens it fell from 15.53 s to 1.88 s wall time and from 15.52 to 1.85 CPU-s, with 209 fragments on each version. It measures splitting, excluding embedding, index storage and generation. In the parliamentary example the parser now preserves all 321 upstream turns. The earlier parser produced 269. Four other checked meetings produced exactly the same parsed turns before and after the fix. [Tokenizer profile](results/enhancements/fragment-profile.json) · [Parser audit](results/enhancements/parser-audit.json)
+The tokenizer microbenchmark used one long speaker turn, the pinned Qwen tokenizer and the same fragment cap. At 29,840 normalized source tokens it fell from 15.53 s to 1.88 s wall time and from 15.52 to 1.85 CPU-s, with 209 fragments on each version. It measures splitting, excluding embedding, index storage and generation. In the parliamentary example the parser now preserves all 321 upstream turns. The earlier parser produced 269. Four other checked meetings produced exactly the same parsed turns before and after the fix. [Tokenizer profile](results/reference/enhancements/fragment-profile.json) · [Parser audit](unnecessary-files/results/enhancements/parser-audit.json)
 
 ## Datasets
 
@@ -63,7 +63,7 @@ The tokenizer microbenchmark used one long speaker turn, the pinned Qwen tokeniz
 | **MeetingBank** | Real agenda segments for ingestion, memory and a summary check. The dataset card declares CC BY-NC-SA 4.0. [Dataset](https://huggingface.co/datasets/huuuyeah/meetingbank) · [Project](https://meetingbank.github.io/) |
 | **MeetAI-Stress** | Deterministic fixtures for revised decisions, distant aliases, unknown answers and very large transcripts. Inputs, gold evidence and scale tiers are generated by code. [Fixtures](bench/phase4_data.py) · [Scale generator](bench/phase3_scale.py) |
 
-The repository keeps public measurements, reference outlines where allowed and review marks tied to output digests. Original corpus text stays outside the working tree. The research notes link to model licenses, upstream artifacts and the work that informed hybrid retrieval, hierarchical evidence and linking. [Source notes](<unneccessary files/SOURCES.md>)
+The repository keeps public measurements, reference outlines where allowed and review marks tied to output digests. Original corpus text stays outside the working tree. The research notes link to model licenses, upstream artifacts and the work that informed hybrid retrieval, hierarchical evidence and linking. [Source notes](unnecessary-files/SOURCES.md)
 
 ## Evaluation
 
@@ -96,7 +96,7 @@ The follow-up topic roster has ten questions across five meetings. Its factual u
 | Synthetic ingestion CPU seconds, 9 inputs | 517.00 | 522.65 |
 | Synthetic peak process RAM | 5.40 GiB | 5.51 GiB |
 
-The real-topic route traded about five seconds of median latency for a small answer F1 gain and wider evidence coverage on this cohort. It used 1,015.6 evidence tokens on average, versus 785.7 for standard RAG. Both called the same model on all ten real questions. The synthetic speedup comes from answering explicit decisions directly after indexing. At 20,000 turns, standard RAG named the former owner and the revised date. MeetAI cited the revised owner and date. The 20,019-token format variants returned identical answers and delivered evidence IDs within each system. [Dashboard](dashboard.html) · [Raw scores](results/enhancements/scores.json)
+The real-topic route traded about five seconds of median latency for a small answer F1 gain and wider evidence coverage on this cohort. It used 1,015.6 evidence tokens on average, versus 785.7 for standard RAG. Both called the same model on all ten real questions. The synthetic speedup comes from answering explicit decisions directly after indexing. At 20,000 turns, standard RAG named the former owner and the revised date. MeetAI cited the revised owner and date. The 20,019-token format variants returned identical answers and delivered evidence IDs within each system. [Dashboard](dashboard.html) · [Raw scores](results/reference/enhancements/scores.json)
 
 The corrected speaker parser changed one meeting. Its two questions were remeasured under both systems using the corrected input mapping. The other four pairs were retained after verifying exact normal and timestamp-aware parser equality with the upstream turns. CPU timing compares the paired workload on one host. The ten real topic questions share only five meetings, so the observed F1 change is descriptive.
 
@@ -169,7 +169,7 @@ for workload in followup topics scale; do
 done
 ```
 
-The repository keeps original model references, settings and result fingerprints for each phase in Git history. Legacy benchmark drivers may require the corresponding pinned checkpoint. [Earlier protocols](<unneccessary files/BENCHMARK.md>) · [Earlier phase report](<unneccessary files/PHASE_REPORT.md>)
+Use the original checkpoint for a historical replay. Those commits preserve the model references, file paths and fingerprints used in each phase. Current scoring and dashboard generation use the earlier summary scores and claim reviews under `results/reference/`. [Benchmark records](results/README.md) · [Archived runs and original commits](unnecessary-files/README.md)
 
 ## Applications and limitations
 

@@ -10,6 +10,7 @@ from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "results/performance"
+REFERENCE = ROOT / "results/reference"
 SYSTEMS = ("baseline", "meetai")
 NAMES = ("Standard RAG", "MeetAI")
 COHORTS = {
@@ -528,9 +529,9 @@ def case_sections(score):
 
 
 def history():
-    prior = load(Path("results/phase4/release/scores.json"))
-    topics = load(Path("results/enhancements/scores.json"))
-    profile = load(Path("results/enhancements/fragment-profile.json"))["runs"][-1]
+    prior = load(REFERENCE / "phase4/release/scores.json")
+    topics = load(REFERENCE / "enhancements/scores.json")
+    profile = load(REFERENCE / "enhancements/fragment-profile.json")["runs"][-1]
     sections = []
     for title, previous, median_key in (
         ("Earlier final follow-up · 14 questions", prior, "cold_p50_s"),
@@ -545,8 +546,8 @@ def history():
         sections.append(
             block(title, metrics_pair([previous[s] for s in SYSTEMS], row_defs))
         )
-    preceding = load(Path("results/phase3/scores.json"))
-    initial = load(Path("results/phase4/scores.json"))
+    preceding = load(REFERENCE / "phase3/scores.json")
+    initial = load(REFERENCE / "phase4/scores.json")
     sections.append(
         "<details><summary>Phase 3 and initial Phase 4 comparisons</summary>"
     )
@@ -575,7 +576,7 @@ def history():
         )
     sections.append("</details>")
     old_scale = topics["scale"]
-    old_labels = load(Path("results/enhancements/scale-reviews.json"))
+    old_labels = load(REFERENCE / "enhancements/scale-reviews.json")
     old_correct = {
         s: sum(
             x["outcome"] == "correct"

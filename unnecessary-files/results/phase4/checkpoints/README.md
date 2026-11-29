@@ -15,4 +15,4 @@ The review packets contain model predictions and corresponding source evidence. 
 .venv/bin/python -m bench.phase4_score
 ```
 
-The second command combines all finished batches and grades the exact published fingerprints using the saved adjudications. Previously reviewed answer digests can be reused across matching question IDs. Source and model assets are downloaded from their original providers. [Hosted workflow and artifacts](https://github.com/onlysasikiran/meetai/actions/runs/46203604582) · [Frozen inputs](../../../configs/phase4-freeze.json)
+The second command combines all finished batches and grades the exact published fingerprints using the saved adjudications. Previously reviewed answer digests can be reused across matching question IDs. Source and model assets are downloaded from their original providers. [Hosted workflow and artifacts](https://github.com/onlysasikiran/meetai/actions/runs/46203604582) · [Frozen inputs](../../../../configs/phase4-freeze.json)
