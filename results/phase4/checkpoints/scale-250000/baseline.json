@@ -1,0 +1,178 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.954288297000005,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-250000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 862,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 63,
+        "total_tokens": 1035
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.01132241899999542,
+        "rerank_s": 0.06065568000001065,
+        "assembly_s": 0.010655244999995261,
+        "generation_s": 51.87856718900001,
+        "validation_s": 0.0008827430000053482,
+        "total_s": 51.966093243
+      },
+      "cold_repeats_s": [
+        51.96610053399999
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "397",
+        "398",
+        "399",
+        "400",
+        "401",
+        "402",
+        "403",
+        "404",
+        "405",
+        "406",
+        "9227",
+        "9228",
+        "9229",
+        "9230",
+        "9231",
+        "9232",
+        "9233",
+        "9234",
+        "9235",
+        "9236",
+        "9737",
+        "9738",
+        "9739",
+        "9740",
+        "9741",
+        "9742",
+        "9743",
+        "9744",
+        "9745",
+        "9746"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claims": [],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-250000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 853,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 16,
+        "total_tokens": 978
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.010396571000001131,
+        "rerank_s": 0.07799774099999013,
+        "assembly_s": 0.010410505999999486,
+        "generation_s": 45.663663767,
+        "validation_s": 0.0005685890000108884,
+        "total_s": 45.76786628300002
+      },
+      "cold_repeats_s": [
+        45.767873664999996
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "397",
+        "398",
+        "399",
+        "400",
+        "401",
+        "402",
+        "403",
+        "404",
+        "405",
+        "406",
+        "4257",
+        "4258",
+        "4259",
+        "4260",
+        "4261",
+        "4262",
+        "4263",
+        "4264",
+        "4265",
+        "4266",
+        "5477",
+        "5478",
+        "5479",
+        "5480",
+        "5481",
+        "5482",
+        "5483",
+        "5484",
+        "5485",
+        "5486"
+      ],
+      "answer_digest": "5d04e77a005a2020ff85fc3d2a3ee0fc5f5485d360c89b737234c6614f27d38c",
+      "claims": [
+        {
+          "text": "Dispatch requires the Maple clearance for Quartz before release",
+          "cites": [
+            "5479"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-250000.txt": {
+      "tokens": 250040,
+      "seconds": 20.655305808999998,
+      "cache_hit": false,
+      "turns": 10147,
+      "chunks": 2029,
+      "source_sha256": "ea0f720c9187d2ffeb522f0b38dd08beb90902cb229d21066e343c9f86502733",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5287.578125
+}

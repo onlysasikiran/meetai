@@ -1,0 +1,242 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.2724501120000014,
+  "queries": [
+    {
+      "id": "el4-007-1",
+      "meeting": "el-007",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "attendance",
+      "gold_units": 8,
+      "claim_lines": 8,
+      "abstained": false,
+      "context_tokens": 110,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0014534390000164876,
+        "total_s": 0.01159742400000141
+      },
+      "cold_repeats_s": [
+        0.011600600000008399
+      ],
+      "warm_s": [
+        6.833300000153031e-05,
+        3.2819000011841126e-05,
+        2.5717999989183227e-05,
+        2.311500000473643e-05,
+        2.238400000464935e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "1",
+        "4",
+        "7",
+        "26",
+        "124",
+        "363",
+        "417",
+        "752"
+      ],
+      "answer_digest": "0915fa63845bf8d45bae3046aefe8752ea6873afe3b2c93e2c819b0a28f6ecff"
+    },
+    {
+      "id": "el4-007-2",
+      "meeting": "el-007",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "topic-summary",
+      "gold_units": 4,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 878,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 120,
+        "total_tokens": 1164
+      },
+      "evidence_recall": 0.25,
+      "stage_s": {
+        "retrieval_s": 0.005004732000003287,
+        "rerank_s": 0.05344007499999748,
+        "assembly_s": 0.009864252999989276,
+        "generation_s": 40.95257534000001,
+        "validation_s": 0.0009241180000003624,
+        "total_s": 41.02543903
+      },
+      "cold_repeats_s": [
+        41.025443697000014
+      ],
+      "warm_s": [
+        9.08369999876868e-05,
+        4.555900000013935e-05,
+        3.539400000818205e-05,
+        3.315999998676489e-05,
+        3.466300000809497e-05
+      ],
+      "route": "topic",
+      "ids": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "274",
+        "275",
+        "276",
+        "277",
+        "278",
+        "279",
+        "280",
+        "281",
+        "282",
+        "283",
+        "284",
+        "285",
+        "286",
+        "287",
+        "378",
+        "379",
+        "380",
+        "381",
+        "382",
+        "383",
+        "384",
+        "385",
+        "386",
+        "387",
+        "388",
+        "389"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "el4-007-3",
+      "meeting": "el-007",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "temporal",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 933,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1091,
+        "completion_tokens": 29,
+        "total_tokens": 1120
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.004622294000000693,
+        "rerank_s": 0.04430347799998913,
+        "assembly_s": 0.009374000999997634,
+        "generation_s": 35.64670236699999,
+        "validation_s": 0.01388105500001302,
+        "total_s": 35.721998506999995
+      },
+      "cold_repeats_s": [
+        35.72200288299999
+      ],
+      "warm_s": [
+        7.616499999585358e-05,
+        4.852399999322188e-05,
+        2.5969000006398346e-05,
+        2.500700000496181e-05,
+        2.328499999748601e-05
+      ],
+      "route": "fact",
+      "ids": [
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49",
+        "50",
+        "442",
+        "443",
+        "444",
+        "445",
+        "446",
+        "447",
+        "448",
+        "449",
+        "450",
+        "451",
+        "494",
+        "495",
+        "496",
+        "497",
+        "498",
+        "499",
+        "500",
+        "501",
+        "502",
+        "503",
+        "504",
+        "505",
+        "506",
+        "507",
+        "508",
+        "509",
+        "510"
+      ],
+      "answer_digest": "781367648e55827e4d5fd62af9275d247dcd3180351640bae4246a750625b1fb"
+    }
+  ],
+  "ingestion": {
+    "el-007": {
+      "tokens": 14967,
+      "seconds": 1.3085803479999925,
+      "cache_hit": false,
+      "turns": 934,
+      "chunks": 131,
+      "graph_cache_hit": false,
+      "blocks": 22,
+      "links": 655,
+      "source_sha256": "ba44c3f5432318e20ded33187f5346652030bf5321422cddf2f5e7a63d4d58fe",
+      "dataset": "ELITR-Bench"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5161.0703125
+}

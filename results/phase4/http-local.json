@@ -1,0 +1,14 @@
+{
+  "api": "ready",
+  "ui": "ok",
+  "claims": [
+    {
+      "text": "Priya is the current launch owner",
+      "cites": [
+        "3"
+      ]
+    }
+  ],
+  "llm_calls": 1,
+  "format": ".pdf"
+}

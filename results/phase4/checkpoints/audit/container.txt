@@ -1,0 +1,1 @@
+Built the image, started both services, and verified a model-backed container answer.

@@ -1,0 +1,98 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.406414216999991,
+  "queries": [
+    {
+      "id": "qt-Bed003-1",
+      "meeting": "Bed003",
+      "dataset": "QMSum",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 763,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 78,
+        "total_tokens": 954
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.007906539999993356,
+        "rerank_s": 0.10915888300002052,
+        "assembly_s": 0.01146570699998506,
+        "generation_s": 50.18735692999999,
+        "validation_s": 0.0005311010000070837,
+        "total_s": 50.31965681
+      },
+      "cold_repeats_s": [
+        50.319664949999975
+      ],
+      "warm_s": [
+        9.268499999848245e-05,
+        4.1701999975884974e-05,
+        3.2443999998577056e-05,
+        2.9904000001579334e-05,
+        3.034299999171708e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "140",
+        "141",
+        "142",
+        "143",
+        "144",
+        "145.3",
+        "146",
+        "147",
+        "148",
+        "149",
+        "150",
+        "151",
+        "152",
+        "172",
+        "173",
+        "174",
+        "175",
+        "176",
+        "177",
+        "178",
+        "179",
+        "180",
+        "181",
+        "182"
+      ],
+      "answer_digest": "f4058d6568421d690effe7e8517414b46923e528041dafe176fa64d6aadc4005"
+    }
+  ],
+  "ingestion": {
+    "Bed003": {
+      "tokens": 20841,
+      "seconds": 3.6323104940000093,
+      "cache_hit": false,
+      "turns": 1029,
+      "chunks": 187,
+      "source_sha256": "d0b1a62977011ad47dc9eade6e9a4b8013b34b8543d5149cf30efa0eae157897",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4977.94921875
+}

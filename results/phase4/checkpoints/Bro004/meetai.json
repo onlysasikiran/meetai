@@ -1,0 +1,105 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.342057694999994,
+  "queries": [
+    {
+      "id": "qm4-Bro004",
+      "meeting": "Bro004",
+      "dataset": "QMSum",
+      "split": "fresh",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 799,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 963,
+        "completion_tokens": 65,
+        "total_tokens": 1028
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.006157800000011093,
+        "rerank_s": 0.0725453889999983,
+        "assembly_s": 0.009728280999979688,
+        "generation_s": 50.235100130999996,
+        "validation_s": 0.034151231999999254,
+        "total_s": 50.370088994000014
+      },
+      "cold_repeats_s": [
+        50.37009375699998
+      ],
+      "warm_s": [
+        8.353299998020702e-05,
+        3.742999999190033e-05,
+        2.706899999793677e-05,
+        2.4776000003612353e-05,
+        3.057700001818375e-05
+      ],
+      "route": "topic",
+      "ids": [
+        "237",
+        "238",
+        "239",
+        "240",
+        "241",
+        "242",
+        "243",
+        "244",
+        "245",
+        "246",
+        "247",
+        "248",
+        "249",
+        "250",
+        "251",
+        "252",
+        "253",
+        "254",
+        "255",
+        "256",
+        "257",
+        "258",
+        "427.2",
+        "428",
+        "429",
+        "430",
+        "431",
+        "432"
+      ],
+      "answer_digest": "3a554fd434e401feceaace2a87b3b14b8fd64515d6543e7c168d1ef2959eee8f"
+    }
+  ],
+  "ingestion": {
+    "Bro004": {
+      "tokens": 20657,
+      "seconds": 2.5019823750000114,
+      "cache_hit": false,
+      "turns": 751,
+      "chunks": 180,
+      "graph_cache_hit": false,
+      "blocks": 30,
+      "links": 900,
+      "source_sha256": "71bba8a83dda1ebb0dc6d56dc8113c321e8d95ac07ebf672ceaebeb1443e05ea",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5194.38671875
+}

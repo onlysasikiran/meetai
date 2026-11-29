@@ -11,13 +11,27 @@ def answer(index, question, models, cfg, cache=None, use_answer_cache=True):
         raise ValueError("Question is empty")
     key = digest(json.dumps([index.key, cfg, question, "qa"], sort_keys=True).encode())
     if cache and use_answer_cache:
-        row = cache.db.execute("SELECT data FROM answers WHERE key=?", (key,)).fetchone()
+        row = cache.db.execute(
+            "SELECT data FROM answers WHERE key=?", (key,)
+        ).fetchone()
         if row:
             result = json.loads(row[0])
             result["cache_hit"] = True
             result["timings"] = {"total_s": perf_counter() - started}
             result["llm_calls"] = 0
             return result
+    if cfg.get("evidence_qa"):
+        from .evidence_qa import predict
+
+        result = predict(index, question, models, cfg)
+        if cache and use_answer_cache:
+            with cache.db:
+                cache.db.execute(
+                    "INSERT OR REPLACE INTO answers VALUES(?,?)",
+                    (key, json.dumps(result)),
+                )
+        result["timings"]["total_s"] = perf_counter() - started
+        return result
     linked = cfg.get("system") == "meetai"
     trace = None
     if linked:
@@ -55,7 +69,9 @@ def answer(index, question, models, cfg, cache=None, use_answer_cache=True):
     result["timings"] = timings
     if cache and use_answer_cache:
         with cache.db:
-            cache.db.execute("INSERT OR REPLACE INTO answers VALUES(?,?)", (key, json.dumps(result)))
+            cache.db.execute(
+                "INSERT OR REPLACE INTO answers VALUES(?,?)", (key, json.dumps(result))
+            )
     timings["total_s"] = perf_counter() - started
     return result
 
@@ -74,11 +90,17 @@ def summarize(index, models, cfg):
         group = []
         for item in rows:
             candidate = group + [item]
-            if group and len(models.tokens("\n".join(text for text, _ in candidate))) > budget:
+            if (
+                group
+                and len(models.tokens("\n".join(text for text, _ in candidate)))
+                > budget
+            ):
                 yield group
                 group = []
             if len(models.tokens(item[0])) > budget:
-                raise ValueError("A summary item exceeds the configured evidence budget")
+                raise ValueError(
+                    "A summary item exceeds the configured evidence budget"
+                )
             group.append(item)
         if group:
             yield group
@@ -97,7 +119,12 @@ def summarize(index, models, cfg):
         claims = [c for batch in batches for c in summarize_group(batch)]
         if len(batches) == 1 or not claims:
             break
-        rows = [(c["text"] + " " + " ".join(f"[T{r}]" for r in c["cites"]), c["cites"]) for c in claims]
+        rows = [
+            (c["text"] + " " + " ".join(f"[T{r}]" for r in c["cites"]), c["cites"])
+            for c in claims
+        ]
         if len(list(groups(rows))) >= len(batches):
-            raise ValueError("Summary reduction failed to shrink; increase the context budget")
+            raise ValueError(
+                "Summary reduction failed to shrink; increase the context budget"
+            )
     return {"claims": claims, "abstained": not bool(claims), "llm_calls": calls}

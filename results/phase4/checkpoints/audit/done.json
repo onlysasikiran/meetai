@@ -1,0 +1,11 @@
+{
+  "batch": "audit",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "workflow": "46203604582",
+  "files": {
+    "interface.json": "8a072de4afdab0f50a33394cff92cd7f299272a8246cd27d3e4466dd97b88373",
+    "pytest.txt": "101805a52d3bc2f65f86a366ca44a95a1cb3604ace29a9761da28346758baccb",
+    "container.txt": "46afe3f9b65eec3019f45c3e39410c15d6f9c34240c853f1e649e45b99f6c46f"
+  }
+}

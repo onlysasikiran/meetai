@@ -1,0 +1,1193 @@
+{
+  "summary": {
+    "baseline": {
+      "real_recall": 0.5384615384615384,
+      "qmsum_recall": 0.8,
+      "tokens": 841.9565217391304,
+      "retrieval_s": 0.07088739921737611
+    },
+    "parent-12": {
+      "real_recall": 0.5384615384615384,
+      "qmsum_recall": 0.8,
+      "tokens": 841.9565217391304,
+      "retrieval_s": 0.09213495430433637
+    },
+    "parent-24": {
+      "real_recall": 0.48717948717948717,
+      "qmsum_recall": 0.6666666666666666,
+      "tokens": 837.5217391304348,
+      "retrieval_s": 0.14542402256519993
+    },
+    "parent-36": {
+      "real_recall": 0.48717948717948717,
+      "qmsum_recall": 0.6666666666666666,
+      "tokens": 851.2173913043479,
+      "retrieval_s": 0.20111812039133187
+    },
+    "windows-12": {
+      "real_recall": 0.5,
+      "qmsum_recall": 0.7,
+      "tokens": 1016.6086956521739,
+      "retrieval_s": 0.23352780630434805
+    },
+    "windows-24": {
+      "real_recall": 0.46153846153846156,
+      "qmsum_recall": 0.6,
+      "tokens": 1017.3478260869565,
+      "retrieval_s": 0.2901347176521728
+    },
+    "windows-36": {
+      "real_recall": 0.44871794871794873,
+      "qmsum_recall": 0.36666666666666664,
+      "tokens": 1017.3913043478261,
+      "retrieval_s": 0.34580078730434016
+    }
+  },
+  "rows": {
+    "baseline": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 863,
+        "seconds": 0.06983357299998261
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 608,
+        "seconds": 0.06946277600002304
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 826,
+        "seconds": 0.06984906099989985
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 912,
+        "seconds": 0.06559832599998572
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 575,
+        "seconds": 0.07281388399997013
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 883,
+        "seconds": 0.07377186299993355
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 878,
+        "seconds": 0.08368576499992741
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 918,
+        "seconds": 0.08902001700005258
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 608,
+        "seconds": 0.08634863400004633
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 799,
+        "seconds": 0.0810557739999922
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 779,
+        "seconds": 0.08934882099993047
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 801,
+        "seconds": 0.0791572250000172
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 869,
+        "seconds": 0.07567298499998287
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.07197552999991785
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.06213710199995148
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.06597877300009714
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 917,
+        "seconds": 0.06740419799996289
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 909,
+        "seconds": 0.05062664699994457
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.06206922199999099
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.06308656199996676
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.0654093619999685
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 881,
+        "seconds": 0.04870403000006718
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 921,
+        "seconds": 0.06740005200003907
+      }
+    ],
+    "parent-12": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 863,
+        "seconds": 0.09336822000000211
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 608,
+        "seconds": 0.08530674199994337
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 826,
+        "seconds": 0.09259345100008431
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 912,
+        "seconds": 0.09194487699994625
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 575,
+        "seconds": 0.08780690200001118
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 883,
+        "seconds": 0.09594603799996548
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 878,
+        "seconds": 0.10315280299994356
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 918,
+        "seconds": 0.10892732699994667
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 608,
+        "seconds": 0.07635799799993492
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 799,
+        "seconds": 0.09709885199981727
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 779,
+        "seconds": 0.09791157600000133
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 801,
+        "seconds": 0.09522304600000098
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 869,
+        "seconds": 0.11435583699994822
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.10270504700008587
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.07564679000006436
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.09502266799995596
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 917,
+        "seconds": 0.08719653300011032
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 909,
+        "seconds": 0.08889345400007187
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.08746681499997067
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.0872148669999433
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.08937044300000707
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 881,
+        "seconds": 0.08131059299989829
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 921,
+        "seconds": 0.08428307000008317
+      }
+    ],
+    "parent-24": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 849,
+        "seconds": 0.12700391700002456
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 608,
+        "seconds": 0.13374752300001091
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 859,
+        "seconds": 0.13745984999991379
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 906,
+        "seconds": 0.14277813199998945
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 575,
+        "seconds": 0.15034929899991312
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 883,
+        "seconds": 0.1581216229999427
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 878,
+        "seconds": 0.16333438700007719
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 897,
+        "seconds": 0.16645612499996787
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 608,
+        "seconds": 0.1662589879999814
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 0.3333333333333333,
+        "tokens": 734,
+        "seconds": 0.1776734979999901
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 779,
+        "seconds": 0.17122407800002293
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 801,
+        "seconds": 0.15440594400001828
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 864,
+        "seconds": 0.12746824400005607
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.1460604300000341
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.13850547200001984
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.12477174100001776
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 917,
+        "seconds": 0.1337090699998953
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 909,
+        "seconds": 0.14325825099990652
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.13751599299996542
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.1375697640000908
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.13456796599996323
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 857,
+        "seconds": 0.14158802299982653
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 921,
+        "seconds": 0.1309242009999707
+      }
+    ],
+    "parent-36": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 849,
+        "seconds": 0.21937218500011113
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 908,
+        "seconds": 0.1849044100000583
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 874,
+        "seconds": 0.2024437279999347
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 906,
+        "seconds": 0.18182579599999826
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 575,
+        "seconds": 0.22280230500007292
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 883,
+        "seconds": 0.2287104439999439
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 878,
+        "seconds": 0.23054614700004095
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 897,
+        "seconds": 0.22543391300007443
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 608,
+        "seconds": 0.2637835799999948
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 0.3333333333333333,
+        "tokens": 734,
+        "seconds": 0.25450927000008505
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 779,
+        "seconds": 0.24046848599994064
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 801,
+        "seconds": 0.21341996199998903
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 864,
+        "seconds": 0.17834414100002505
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.15356228700011343
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.15151244900005167
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 909,
+        "seconds": 0.17638356800000565
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 917,
+        "seconds": 0.18488481500003218
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 909,
+        "seconds": 0.17935649000003195
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.1905686999999716
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.17055496199998288
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 897,
+        "seconds": 0.19241788800002269
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 857,
+        "seconds": 0.19801008700005696
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 921,
+        "seconds": 0.1819011560000945
+      }
+    ],
+    "windows-12": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.23831275199995616
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1018,
+        "seconds": 0.15861991999997826
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.24079183000003468
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1024,
+        "seconds": 0.23259942600009254
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1020,
+        "seconds": 0.1668453849999878
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.20393705599997247
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1021,
+        "seconds": 0.25049193500012734
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1016,
+        "seconds": 0.20655400099997223
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1016,
+        "seconds": 0.1914829690000488
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.19327924300000632
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 1021,
+        "seconds": 0.17431101199997556
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 0.5,
+        "tokens": 1022,
+        "seconds": 0.21851086499998473
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1020,
+        "seconds": 0.20318023100003302
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1010,
+        "seconds": 0.2687667899999724
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1024,
+        "seconds": 0.26761963699993885
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1006,
+        "seconds": 0.27881708500001423
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 1017,
+        "seconds": 0.2742625229999476
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1010,
+        "seconds": 0.27553679599998304
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.26754936500003623
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1007,
+        "seconds": 0.2593165209999597
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.26900233899993964
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.26211782500013214
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1007,
+        "seconds": 0.2692340389999117
+      }
+    ],
+    "windows-24": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1017,
+        "seconds": 0.3039517350000551
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1024,
+        "seconds": 0.23585051800000656
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.2904188579999527
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1020,
+        "seconds": 0.31710209599998507
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.2563256769999498
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.28417327699992256
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1022,
+        "seconds": 0.2861643260000619
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1021,
+        "seconds": 0.2578733429999147
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.5,
+        "tokens": 1022,
+        "seconds": 0.2395388140000705
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.24516032200006066
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 1022,
+        "seconds": 0.236480697999923
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 0.5,
+        "tokens": 1021,
+        "seconds": 0.26788319700006014
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1022,
+        "seconds": 0.24768622700003107
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1010,
+        "seconds": 0.34433633900005134
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1024,
+        "seconds": 0.3141217449999658
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1010,
+        "seconds": 0.3216105679999828
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 1017,
+        "seconds": 0.3071867310000016
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1010,
+        "seconds": 0.320730731000026
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.34060946600004627
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1007,
+        "seconds": 0.3107027980000794
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.3207297269998435
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.30872068799999397
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1007,
+        "seconds": 0.31574062499998945
+      }
+    ],
+    "windows-36": [
+      {
+        "id": "el-001-3",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1024,
+        "seconds": 0.3814306099999385
+      },
+      {
+        "id": "el-001-5",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1022,
+        "seconds": 0.3193408280000085
+      },
+      {
+        "id": "el-001-6",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1018,
+        "seconds": 0.3560537189999877
+      },
+      {
+        "id": "el-001-7",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1020,
+        "seconds": 0.3665226130000292
+      },
+      {
+        "id": "el-003-2",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.3131196240000236
+      },
+      {
+        "id": "el-003-3",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1023,
+        "seconds": 0.32322205200000553
+      },
+      {
+        "id": "el-003-4",
+        "dataset": "ELITR-Bench",
+        "recall": 1.0,
+        "tokens": 1022,
+        "seconds": 0.3551852229999213
+      },
+      {
+        "id": "el-003-5",
+        "dataset": "ELITR-Bench",
+        "recall": 0.0,
+        "tokens": 1021,
+        "seconds": 0.32322938599997997
+      },
+      {
+        "id": "qm-Bed004-2",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 1024,
+        "seconds": 0.3197324139999864
+      },
+      {
+        "id": "qm-Bed004-3",
+        "dataset": "QMSum",
+        "recall": 0.3333333333333333,
+        "tokens": 1024,
+        "seconds": 0.3272234700000354
+      },
+      {
+        "id": "qm-Bed004-6",
+        "dataset": "QMSum",
+        "recall": 0.0,
+        "tokens": 1024,
+        "seconds": 0.30452314199999364
+      },
+      {
+        "id": "qm-ES2002a-2",
+        "dataset": "QMSum",
+        "recall": 0.5,
+        "tokens": 1024,
+        "seconds": 0.3275360529999034
+      },
+      {
+        "id": "qm-ES2002a-5",
+        "dataset": "QMSum",
+        "recall": 1.0,
+        "tokens": 1015,
+        "seconds": 0.3066464130000668
+      },
+      {
+        "id": "stress-0-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1010,
+        "seconds": 0.34731079700009104
+      },
+      {
+        "id": "stress-0-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1024,
+        "seconds": 0.3404082939999853
+      },
+      {
+        "id": "stress-0-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1010,
+        "seconds": 0.35476374099982877
+      },
+      {
+        "id": "stress-0-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 0.5,
+        "tokens": 1017,
+        "seconds": 0.3420240159998684
+      },
+      {
+        "id": "stress-0-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1010,
+        "seconds": 0.3860437670000465
+      },
+      {
+        "id": "stress-1-original",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1023,
+        "seconds": 0.3805597460000172
+      },
+      {
+        "id": "stress-1-owner",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1007,
+        "seconds": 0.3738359710000623
+      },
+      {
+        "id": "stress-1-final",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.35307839900008275
+      },
+      {
+        "id": "stress-1-gate",
+        "dataset": "MeetAI-Stress",
+        "recall": 1.0,
+        "tokens": 1004,
+        "seconds": 0.37673201000006884
+      },
+      {
+        "id": "stress-1-missing",
+        "dataset": "MeetAI-Stress",
+        "recall": null,
+        "tokens": 1007,
+        "seconds": 0.3748958199998924
+      }
+    ]
+  },
+  "explicit_check_ids": [
+    "stress-0-gate",
+    "stress-1-gate"
+  ]
+}

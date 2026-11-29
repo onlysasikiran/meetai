@@ -1,0 +1,48 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.935474143999997,
+  "queries": [],
+  "ingestion": {
+    "test-bank-first": {
+      "tokens": 1504,
+      "seconds": 0.2292577300000005,
+      "cache_hit": false,
+      "turns": 52,
+      "chunks": 12,
+      "graph_cache_hit": false,
+      "blocks": 2,
+      "links": 60,
+      "source_sha256": "dd4a20bb1816db8b651b3111467cb20c675265ebc49cbdd17eb1d8b2923a6676",
+      "dataset": "MeetingBank"
+    },
+    "test-bank-longest": {
+      "tokens": 91126,
+      "seconds": 13.73253330899999,
+      "cache_hit": false,
+      "turns": 5061,
+      "chunks": 793,
+      "graph_cache_hit": false,
+      "blocks": 133,
+      "links": 3965,
+      "source_sha256": "325c635f2f09d1b4d0b7311cc9d8113ab3e45c895785a8bf746039de215d0e61",
+      "dataset": "MeetingBank"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5282.0703125
+}

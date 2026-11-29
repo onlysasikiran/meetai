@@ -1,0 +1,120 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.234183331000011,
+  "queries": [
+    {
+      "id": "qm4-IS1003a",
+      "meeting": "IS1003a",
+      "dataset": "QMSum",
+      "split": "fresh",
+      "category": "topic-summary",
+      "gold_units": 5,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 798,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 958,
+        "completion_tokens": 120,
+        "total_tokens": 1078
+      },
+      "evidence_recall": 0.6,
+      "stage_s": {
+        "retrieval_s": 0.0037881869999978335,
+        "rerank_s": 0.04410150299999316,
+        "assembly_s": 0.010094683999994913,
+        "generation_s": 38.805845227000006,
+        "validation_s": 0.0760187220000148,
+        "total_s": 38.951354138
+      },
+      "cold_repeats_s": [
+        38.951358004
+      ],
+      "warm_s": [
+        8.516900001609429e-05,
+        3.963000000339889e-05,
+        2.748200000723955e-05,
+        2.5568000012299308e-05,
+        2.6039999994509344e-05
+      ],
+      "route": "topic",
+      "ids": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138"
+      ],
+      "answer_digest": "2e8e1ca3438c3c490a6b67df73feec63077696bfa0e4d38f771a7daf3af6e29f"
+    }
+  ],
+  "ingestion": {
+    "IS1003a": {
+      "tokens": 3809,
+      "seconds": 0.3706987919999989,
+      "cache_hit": false,
+      "turns": 301,
+      "chunks": 36,
+      "graph_cache_hit": false,
+      "blocks": 6,
+      "links": 180,
+      "source_sha256": "c20d873259e9be88e5c83806a31e2082cfed3f63a9002f01c254a1dc00fb8f19",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5147.52734375
+}

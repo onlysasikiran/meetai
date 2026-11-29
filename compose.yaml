@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    image: meetai:local
+    volumes:
+      - model-files:/app/.assets
+      - index-cache:/app/.work
+  ui:
+    image: meetai:local
+    depends_on:
+      - api
+    command: ["python", "-m", "streamlit", "run", "app.py", "--server.address", "0.0.0.0", "--server.headless", "true", "--browser.gatherUsageStats", "false"]
+    environment:
+      MEETAI_API: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+volumes:
+  model-files:
+  index-cache:

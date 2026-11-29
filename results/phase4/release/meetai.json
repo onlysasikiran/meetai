@@ -1,0 +1,721 @@
+{
+  "system": "meetai",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 9,
+    "system": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 6,
+  "queries": [
+    {
+      "id": "r-Bed016",
+      "meeting": "Bed016",
+      "dataset": "QMSum",
+      "category": "topic-summary",
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "gold_units": 3,
+      "claim_lines": 0,
+      "abstained": true,
+      "llm_calls": 1,
+      "context_tokens": 755,
+      "evidence_recall": 0.0,
+      "cold_repeats_s": [
+        15.007797173000199
+      ],
+      "warm_s": [
+        0.00015510299999732524,
+        5.2489000154309906e-05,
+        3.5774000025412533e-05,
+        3.0805999813310336e-05,
+        2.9974999961268622e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.007139444999666011,
+        "rerank_s": 0.11367399000027945,
+        "assembly_s": 0.01021894199993767,
+        "generation_s": 14.872536082999886,
+        "validation_s": 0.0003331099997012643,
+        "total_s": 15.005353852000098
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "91",
+        "92",
+        "338",
+        "339",
+        "340",
+        "341",
+        "342",
+        "343",
+        "394",
+        "395",
+        "396",
+        "397",
+        "398",
+        "399",
+        "400",
+        "401",
+        "402",
+        "403",
+        "404",
+        "405",
+        "406"
+      ]
+    },
+    {
+      "id": "r-Bro019",
+      "meeting": "Bro019",
+      "dataset": "QMSum",
+      "category": "topic-summary",
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "gold_units": 2,
+      "claim_lines": 0,
+      "abstained": true,
+      "llm_calls": 1,
+      "context_tokens": 861,
+      "evidence_recall": 0.0,
+      "cold_repeats_s": [
+        14.182841219999773
+      ],
+      "warm_s": [
+        0.00010900400002356037,
+        4.181299982519704e-05,
+        3.530300000420539e-05,
+        3.079699990848894e-05,
+        4.4056000206182944e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.008343345999946905,
+        "rerank_s": 0.1127527779999582,
+        "assembly_s": 0.008410035999986576,
+        "generation_s": 14.05138346900003,
+        "validation_s": 0.00014124300014373148,
+        "total_s": 14.182806708000044
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "320",
+        "321",
+        "322",
+        "323",
+        "324",
+        "584.1",
+        "584.2",
+        "675.3",
+        "675.4",
+        "676",
+        "677"
+      ]
+    },
+    {
+      "id": "r-TS3004a",
+      "meeting": "TS3004a",
+      "dataset": "QMSum",
+      "category": "topic-summary",
+      "answer_digest": "5ce96e4d2b6dab59c8dabf0e7feb436c84cb7031884df3ea4fba33ca94bb005f",
+      "gold_units": 5,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 1,
+      "context_tokens": 924,
+      "evidence_recall": 0.0,
+      "cold_repeats_s": [
+        22.49890389300026
+      ],
+      "warm_s": [
+        0.00028422700006558443,
+        0.00010680000013962854,
+        6.866299963803613e-05,
+        7.908899988251505e-05,
+        6.0992000271653524e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.01248604800002795,
+        "rerank_s": 0.09669159699978991,
+        "assembly_s": 0.012457183999686094,
+        "generation_s": 22.375141899000027,
+        "validation_s": 0.00015351000001828652,
+        "total_s": 22.49875313700022
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "61.1",
+        "61.2",
+        "62",
+        "225",
+        "226",
+        "227",
+        "228",
+        "229",
+        "230",
+        "231",
+        "232",
+        "233",
+        "234",
+        "235",
+        "236",
+        "237",
+        "238",
+        "239",
+        "240",
+        "241",
+        "364",
+        "365",
+        "366",
+        "367",
+        "368",
+        "369",
+        "370",
+        "371",
+        "372",
+        "373",
+        "374",
+        "375",
+        "376",
+        "377",
+        "378",
+        "379"
+      ]
+    },
+    {
+      "id": "r-education_4",
+      "meeting": "education_4",
+      "dataset": "QMSum",
+      "category": "topic-summary",
+      "answer_digest": "6bf4281cf8ac545a08c5a07c82ec9d35d9d57bf4cc40d368bdd601c40fd98f77",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 1,
+      "context_tokens": 732,
+      "evidence_recall": 0.0,
+      "cold_repeats_s": [
+        19.622982139000214
+      ],
+      "warm_s": [
+        0.0003796800001509837,
+        4.667999974117265e-05,
+        2.7220999982091598e-05,
+        2.439700028844527e-05,
+        2.620899977046065e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.00829600199995184,
+        "rerank_s": 0.08687189100010073,
+        "assembly_s": 0.006657351999820094,
+        "generation_s": 19.518932022999707,
+        "validation_s": 9.20480001695978e-05,
+        "total_s": 19.62286465299985
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "20",
+        "21",
+        "22",
+        "32.1",
+        "32.2",
+        "33",
+        "178",
+        "179.1"
+      ]
+    },
+    {
+      "id": "r-4071-1",
+      "meeting": "release-4071",
+      "dataset": "MeetAI-Stress",
+      "category": "historical",
+      "answer_digest": "6c01ff3c9f33ff53fe6c7d364783833e435b4110328a597474a2cf90ab37cb97",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 17,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.007740715000181808
+      ],
+      "warm_s": [
+        8.257399986177916e-05,
+        4.7650999931647675e-05,
+        3.893799976140144e-05,
+        3.718600009960937e-05,
+        3.443200012043235e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.007466021999789518,
+        "total_s": 0.007598721000249498
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "25"
+      ]
+    },
+    {
+      "id": "r-4071-2",
+      "meeting": "release-4071",
+      "dataset": "MeetAI-Stress",
+      "category": "temporal",
+      "answer_digest": "f97475aa6efc76ac7a75dcdc611ba2b24b3f931bf6b0b034672af04b16a13aae",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 19,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.0008959449996837066
+      ],
+      "warm_s": [
+        6.536799992318265e-05,
+        4.1773000248213066e-05,
+        3.602400011004647e-05,
+        3.162699977110606e-05,
+        0.00016273399978672387
+      ],
+      "stage_s": {
+        "retrieval_s": 0.0007446079998771893,
+        "total_s": 0.0008392210002057254
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "228"
+      ]
+    },
+    {
+      "id": "r-4071-3",
+      "meeting": "release-4071",
+      "dataset": "MeetAI-Stress",
+      "category": "temporal",
+      "answer_digest": "4c97cf8f0e9121a14692732dbe17149904cd3762547b2d4f6472083528a0ab13",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 38,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.0010171279996029625
+      ],
+      "warm_s": [
+        7.266900001923204e-05,
+        4.907399988951511e-05,
+        4.464699986783671e-05,
+        3.9430000015272526e-05,
+        3.931899982489995e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.0008916689998841321,
+        "total_s": 0.0009861409998848103
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "228",
+        "288"
+      ]
+    },
+    {
+      "id": "r-4071-4",
+      "meeting": "release-4071",
+      "dataset": "MeetAI-Stress",
+      "category": "multi-hop",
+      "answer_digest": "ed139f7397d28858d816df0933f29c11ab8fe2ce130751052b7fa903cb8f2705",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 34,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.0008896559997992881
+      ],
+      "warm_s": [
+        5.838800007040845e-05,
+        4.060099990965682e-05,
+        3.539299996191403e-05,
+        6.107199988036882e-05,
+        3.4020999919448514e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.0006819440000072063,
+        "total_s": 0.0007773970000926056
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "70",
+        "171"
+      ]
+    },
+    {
+      "id": "r-4071-5",
+      "meeting": "release-4071",
+      "dataset": "MeetAI-Stress",
+      "category": "unanswerable",
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "gold_units": 0,
+      "claim_lines": 0,
+      "abstained": true,
+      "llm_calls": 1,
+      "context_tokens": 892,
+      "evidence_recall": null,
+      "cold_repeats_s": [
+        15.39620186800039
+      ],
+      "warm_s": [
+        0.0002432450000924291,
+        7.417100005113753e-05,
+        4.964399977325229e-05,
+        0.00013324000019565574,
+        5.416100020738668e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.006064046999654238,
+        "rerank_s": 0.0701376610004445,
+        "assembly_s": 0.012156506000337686,
+        "generation_s": 15.306341116000112,
+        "validation_s": 0.0001301849997616955,
+        "total_s": 15.396177161000196
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "224",
+        "225",
+        "226",
+        "227",
+        "228",
+        "229",
+        "230",
+        "231",
+        "232",
+        "233",
+        "234",
+        "235",
+        "236",
+        "237",
+        "280",
+        "281",
+        "282",
+        "283",
+        "284",
+        "285",
+        "286",
+        "287",
+        "288",
+        "289",
+        "290",
+        "291",
+        "292",
+        "293"
+      ]
+    },
+    {
+      "id": "r-9239-1",
+      "meeting": "release-9239",
+      "dataset": "MeetAI-Stress",
+      "category": "historical",
+      "answer_digest": "4f2682af07c7bba993d6b5f5ab16268c258757a12f6fac769865d6cb8044d88e",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 15,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.009182925000004616
+      ],
+      "warm_s": [
+        0.00011964899977101595,
+        4.725100006908178e-05,
+        3.787700006796513e-05,
+        3.378100018380792e-05,
+        6.129199982751743e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.008998798999982682,
+        "total_s": 0.009132389000114927
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "90"
+      ]
+    },
+    {
+      "id": "r-9239-2",
+      "meeting": "release-9239",
+      "dataset": "MeetAI-Stress",
+      "category": "temporal",
+      "answer_digest": "e982a071c42a75aa2d6468ee314a4b66d0c594a83a8bec7622694f44e984b9e7",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 19,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.000976816999809671
+      ],
+      "warm_s": [
+        6.1021999954391504e-05,
+        4.0411000099993544e-05,
+        3.609400027926313e-05,
+        3.356000024723471e-05,
+        7.716499976595514e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.0008640179999019892,
+        "total_s": 0.000956345999838959
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "813"
+      ]
+    },
+    {
+      "id": "r-9239-3",
+      "meeting": "release-9239",
+      "dataset": "MeetAI-Stress",
+      "category": "temporal",
+      "answer_digest": "33df72afd708a2cc4befc00e0bf92e848d772ef60ea54c821e3a6636a931682a",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 38,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.0012434079999366077
+      ],
+      "warm_s": [
+        7.673500022065127e-05,
+        5.14069997734623e-05,
+        4.3635000110953115e-05,
+        4.060099990965682e-05,
+        3.739600015251199e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.001084919999811973,
+        "total_s": 0.0012140839999119635
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "813",
+        "1027"
+      ]
+    },
+    {
+      "id": "r-9239-4",
+      "meeting": "release-9239",
+      "dataset": "MeetAI-Stress",
+      "category": "multi-hop",
+      "answer_digest": "15ed04ddd762d9562c3220d9c3ee7406f080de6dcf45053ab91eb045db44c3c8",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "llm_calls": 0,
+      "context_tokens": 33,
+      "evidence_recall": 1.0,
+      "cold_repeats_s": [
+        0.0010908580002251256
+      ],
+      "warm_s": [
+        6.440699962695362e-05,
+        4.289500020604464e-05,
+        3.694599990922143e-05,
+        3.285000002506422e-05,
+        3.042599973923643e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.0009685850000096252,
+        "total_s": 0.0010676939996301371
+      },
+      "route": "explicit_evidence",
+      "evidence_ids": [
+        "248",
+        "610"
+      ]
+    },
+    {
+      "id": "r-9239-5",
+      "meeting": "release-9239",
+      "dataset": "MeetAI-Stress",
+      "category": "unanswerable",
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "gold_units": 0,
+      "claim_lines": 0,
+      "abstained": true,
+      "llm_calls": 1,
+      "context_tokens": 889,
+      "evidence_recall": null,
+      "cold_repeats_s": [
+        14.223989446999894
+      ],
+      "warm_s": [
+        0.00021272999993016128,
+        4.919399998470908e-05,
+        3.821700011030771e-05,
+        3.635500024756766e-05,
+        3.389099993000855e-05
+      ],
+      "stage_s": {
+        "retrieval_s": 0.007355518999702326,
+        "rerank_s": 0.05879382800003441,
+        "assembly_s": 0.015465501000107906,
+        "generation_s": 14.140772231000028,
+        "validation_s": 0.00020793300018340233,
+        "total_s": 14.223962256999584
+      },
+      "route": "standard_open_answer",
+      "evidence_ids": [
+        "420",
+        "421",
+        "422",
+        "423",
+        "424",
+        "425",
+        "426",
+        "427",
+        "428",
+        "429",
+        "430",
+        "431",
+        "432",
+        "433",
+        "812",
+        "813",
+        "814",
+        "815",
+        "816",
+        "817",
+        "818",
+        "819",
+        "820",
+        "821",
+        "822",
+        "823",
+        "824",
+        "825",
+        "1019",
+        "1020",
+        "1021",
+        "1022",
+        "1023",
+        "1024",
+        "1025",
+        "1026",
+        "1027",
+        "1028",
+        "1029",
+        "1030",
+        "1031"
+      ]
+    }
+  ],
+  "ingestion": {
+    "Bed016": {
+      "tokens": 12966,
+      "seconds": 2.075334474999636,
+      "cache_hit": false,
+      "turns": 724,
+      "chunks": 118,
+      "graph_cache_hit": false,
+      "blocks": 20,
+      "links": 590,
+      "source": "0af0f03926f22e9babae851bca3c52bc20ca46ea4cdcde21bdb5621f0c1db80a"
+    },
+    "Bro019": {
+      "tokens": 19906,
+      "seconds": 2.7650827939996816,
+      "cache_hit": false,
+      "turns": 804,
+      "chunks": 172,
+      "graph_cache_hit": false,
+      "blocks": 29,
+      "links": 860,
+      "source": "b1ad3338cb4ffad6eecafe0c75fd273cb7e24798e109159923afcfa30856966d"
+    },
+    "TS3004a": {
+      "tokens": 6217,
+      "seconds": 1.0197643390001758,
+      "cache_hit": false,
+      "turns": 435,
+      "chunks": 57,
+      "graph_cache_hit": false,
+      "blocks": 10,
+      "links": 285,
+      "source": "fbe38df6c959a13c28dc8815220e0a0e4b624ea07345cbc6cc32f5ba5cdaabe1"
+    },
+    "education_4": {
+      "tokens": 19284,
+      "seconds": 2.8434006520001276,
+      "cache_hit": false,
+      "turns": 229,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 30,
+      "links": 835,
+      "source": "7e72bb6cf56e4aefff06b2dc567ebc324a979fc1cfc84622f5d4c5eac09784e5"
+    },
+    "release-4071": {
+      "tokens": 5027,
+      "seconds": 0.5935638850000942,
+      "cache_hit": false,
+      "turns": 317,
+      "chunks": 44,
+      "graph_cache_hit": false,
+      "blocks": 8,
+      "links": 220,
+      "source": "d89300506580c9c8a79e953678431cb140e99e44f3484a1ee70b6100bff28023"
+    },
+    "release-9239": {
+      "tokens": 18292,
+      "seconds": 1.8617109119995803,
+      "cache_hit": false,
+      "turns": 1129,
+      "chunks": 163,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 815,
+      "source": "275dd9af102b73c21170282bab3874c44f54e497355fdf0c52ad9d969397c2eb"
+    }
+  },
+  "peak_rss_mib": 5227.69140625
+}

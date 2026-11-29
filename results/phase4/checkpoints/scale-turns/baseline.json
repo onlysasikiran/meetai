@@ -1,0 +1,186 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.9057486719999872,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-turns.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 899,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1009,
+        "completion_tokens": 35,
+        "total_tokens": 1044
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.01777035300000307,
+        "rerank_s": 0.05279562199999077,
+        "assembly_s": 0.010511704999998983,
+        "generation_s": 50.57851187700001,
+        "validation_s": 0.0014303559999859772,
+        "total_s": 50.66322537399998
+      },
+      "cold_repeats_s": [
+        50.663231462
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "797",
+        "798",
+        "799",
+        "800",
+        "801",
+        "802",
+        "803",
+        "804",
+        "805",
+        "806",
+        "18192",
+        "18193",
+        "18194",
+        "18195",
+        "18196",
+        "18197",
+        "18198",
+        "18199",
+        "18200",
+        "18201",
+        "19192",
+        "19193",
+        "19194",
+        "19195",
+        "19196",
+        "19197",
+        "19198",
+        "19199",
+        "19200",
+        "19201"
+      ],
+      "answer_digest": "3f58e9a6d76c8f06ab8dcc1bc131885acb51870f25fe30c4f9861337dd7524d6",
+      "claims": [
+        {
+          "text": "Isha is the current delivery owner for Aster . The current deadline for Aster is June 18",
+          "cites": [
+            "19200",
+            "18200"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-turns.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 893,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1002,
+        "completion_tokens": 10,
+        "total_tokens": 1012
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.015080444000005855,
+        "rerank_s": 0.056411370999995825,
+        "assembly_s": 0.010571898999984342,
+        "generation_s": 47.384507875000025,
+        "validation_s": 0.001102271999968707,
+        "total_s": 47.469865355000024
+      },
+      "cold_repeats_s": [
+        47.469873339999964
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "797",
+        "798",
+        "799",
+        "800",
+        "801",
+        "802",
+        "803",
+        "804",
+        "805",
+        "806",
+        "10795",
+        "10796",
+        "10797",
+        "10798",
+        "10799",
+        "10800",
+        "10801",
+        "10802",
+        "10803",
+        "10804",
+        "19192",
+        "19193",
+        "19194",
+        "19195",
+        "19196",
+        "19197",
+        "19198",
+        "19199",
+        "19200",
+        "19201"
+      ],
+      "answer_digest": "660f228df347f8e4349054acd99f0f1430aed07d1a7f3f3e751b28db54f1c4cf",
+      "claims": [
+        {
+          "text": "Maple clearance",
+          "cites": [
+            "10800"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-turns.txt": {
+      "tokens": 503752,
+      "seconds": 42.392707978000004,
+      "cache_hit": false,
+      "turns": 20000,
+      "chunks": 4166,
+      "source_sha256": "9f021d3eeed1168850f63bfa5e3f7ebaed4d694af41c1387a8969cb0441ee430",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5684.2109375
+}

@@ -1,0 +1,97 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 3.019708541,
+  "queries": [
+    {
+      "id": "qt-Bmr006-1",
+      "meeting": "Bmr006",
+      "dataset": "QMSum",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 4,
+      "claim_lines": 3,
+      "abstained": false,
+      "context_tokens": 784,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 946,
+        "completion_tokens": 114,
+        "total_tokens": 1060
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.007241166999989446,
+        "rerank_s": 0.1021331090000075,
+        "assembly_s": 0.00870744099999854,
+        "generation_s": 50.877207041999995,
+        "validation_s": 0.14213556400000016,
+        "total_s": 51.15236753799999
+      },
+      "cold_repeats_s": [
+        51.15237206399999
+      ],
+      "warm_s": [
+        9.043299999689225e-05,
+        4.846200002361911e-05,
+        3.5271999990982295e-05,
+        3.2959000009213923e-05,
+        3.124599999182465e-05
+      ],
+      "route": "fact",
+      "ids": [
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16.1",
+        "438.2",
+        "439",
+        "440",
+        "441",
+        "442",
+        "462",
+        "463",
+        "464",
+        "465",
+        "466",
+        "467",
+        "468",
+        "469",
+        "470"
+      ],
+      "answer_digest": "eb2c29d881dede1bbf2ae2f24b7e86bdb29ff3804de8ec2581bb912436238df5"
+    }
+  ],
+  "ingestion": {
+    "Bmr006": {
+      "tokens": 33790,
+      "seconds": 5.442783609000003,
+      "cache_hit": false,
+      "turns": 1368,
+      "chunks": 302,
+      "graph_cache_hit": false,
+      "blocks": 51,
+      "links": 1510,
+      "source_sha256": "1859c01ef535e3670ba83f62bf5bc2dc14a5ecdd12b243a8047f58e03e56fa51",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5246.8046875
+}

@@ -1,0 +1,101 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.766900074000006,
+  "queries": [
+    {
+      "id": "qm4-Bmr014",
+      "meeting": "Bmr014",
+      "dataset": "QMSum",
+      "split": "fresh",
+      "category": "topic-summary",
+      "gold_units": 3,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 923,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1030,
+        "completion_tokens": 120,
+        "total_tokens": 1150
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.00802898599999935,
+        "rerank_s": 0.18345081900000082,
+        "assembly_s": 0.013464795000004415,
+        "generation_s": 64.116616147,
+        "validation_s": 0.000512353999994275,
+        "total_s": 64.33388466599999
+      },
+      "cold_repeats_s": [
+        64.33389175900001
+      ],
+      "warm_s": [
+        8.533899998042216e-05,
+        5.217699998638636e-05,
+        4.21290000076624e-05,
+        3.908200000068973e-05,
+        3.7880999997241815e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "125",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "377",
+        "378",
+        "379",
+        "380",
+        "381",
+        "382",
+        "383"
+      ],
+      "answer_digest": "1192b45bcf37785d828df295baaebfbe5e4067058542a2a556e20c6e7e249ab0"
+    }
+  ],
+  "ingestion": {
+    "Bmr014": {
+      "tokens": 18026,
+      "seconds": 4.9553104420000125,
+      "cache_hit": false,
+      "turns": 725,
+      "chunks": 160,
+      "source_sha256": "eeb05c9ea53e1685b1bc9beb74b6cc373e5f72a63d69c51c7a54a3589909c354",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4999.23046875
+}

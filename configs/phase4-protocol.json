@@ -1,0 +1,18 @@
+{
+  "comparison": "Frozen standard RAG versus MeetAI final. Same pinned models, source text, tokenizer, 1024 evidence tokens, 4096 context, 120 output tokens. The algorithm and answer prompt may differ.",
+  "development": "Original six Phase 1 development meetings only for candidate retrieval selection. Keep standard 12-candidate parent retrieval for open QA. Scoped tasks use phase 3 linking and direct evidence for explicit single-project facts.",
+  "fresh": {
+    "ELITR-Bench": "Official English test2 meetings 004–008, first three question IDs numerically per meeting",
+    "QMSum": "Official test Bed008, Bmr014, Bro004, ES2011a, IS1003a. First specific query per meeting.",
+    "MeetAI-Stress": "Three new fixed scenarios. Seeds 314159, 273211, 90733, five questions each."
+  },
+  "prior": "All 19 Phase 3 QA questions. Report as public regression workload, separate from the fresh roster.",
+  "scale": "Repeat Phase 3 5K to 500K source token tiers, independent 20,000 speaker turns, and 20K text-layer PDF / Markdown / TXT parity.",
+  "timing": "One independent cold answer per system and question, followed by five cache replays per question. Pair both systems on each host. Counterbalance order by batch hash. Use up to six threads, capped by visible CPU count.",
+  "review": "Evaluate factual-unit F1, evidence-group recall, source unsupported claims and exact citation support using output fingerprints. Blind the reviewer to system. Score against the source when an upstream summary differs from its transcript.",
+  "upstream_adjudications": {
+    "el4-005-3": "The transcript establishes a decision against the special-session route, not the precise mechanism of rejection. Accept equivalent status.",
+    "qm4-ES2011a": "The source calls the industrial designer's drawing a cat at T53 and the financial goal profit at T85 and T87. Use the primary transcript.",
+    "qm4-Bmr014": "The source proposes adding headsets if more comfortable. A definitive purchase or quantity of headsets requires its own support."
+  }
+}

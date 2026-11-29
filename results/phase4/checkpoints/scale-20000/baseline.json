@@ -1,0 +1,499 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.9481181649999968,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 859,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 44,
+        "total_tokens": 1013
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.006114824999997381,
+        "rerank_s": 0.05928008799999418,
+        "assembly_s": 0.011123928000003502,
+        "generation_s": 49.521954882,
+        "validation_s": 0.0004381230000092273,
+        "total_s": 49.601378334
+      },
+      "cold_repeats_s": [
+        49.60138412800001
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "771",
+        "772",
+        "773",
+        "774",
+        "775",
+        "776",
+        "777",
+        "778",
+        "779",
+        "780"
+      ],
+      "answer_digest": "27fa6cb5a44f7fbbe3ce66009d4afb71c278991ffcfaed1dfae7c6e13877f290",
+      "claims": [
+        {
+          "text": "Approved handover: Omar now owns delivery of Aster, replacing Isha.  The agreed delivery deadline for Aster has moved from April 6 to June 18",
+          "cites": [
+            "613",
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 866,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 975,
+        "completion_tokens": 15,
+        "total_tokens": 990
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.006313666000011153,
+        "rerank_s": 0.057328709999978855,
+        "assembly_s": 0.011132816000014145,
+        "generation_s": 46.458885901,
+        "validation_s": 0.0001389090000145643,
+        "total_s": 46.535994079999995
+      },
+      "cold_repeats_s": [
+        46.53599966500002
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "450",
+        "451",
+        "452",
+        "453",
+        "454",
+        "455",
+        "456",
+        "457",
+        "458",
+        "459",
+        "460",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "811",
+        "812",
+        "813",
+        "814",
+        "815",
+        "816",
+        "817",
+        "818",
+        "819",
+        "820",
+        "821"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claims": [],
+      "gold": [
+        "Maple"
+      ]
+    },
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.md",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 859,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 44,
+        "total_tokens": 1013
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.005978824000010263,
+        "rerank_s": 0.0593808199999728,
+        "assembly_s": 0.011106599000015649,
+        "generation_s": 49.721914147999996,
+        "validation_s": 0.00017345800000612144,
+        "total_s": 49.80382974600002
+      },
+      "cold_repeats_s": [
+        49.80383927400001
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "771",
+        "772",
+        "773",
+        "774",
+        "775",
+        "776",
+        "777",
+        "778",
+        "779",
+        "780"
+      ],
+      "answer_digest": "27fa6cb5a44f7fbbe3ce66009d4afb71c278991ffcfaed1dfae7c6e13877f290",
+      "claims": [
+        {
+          "text": "Approved handover: Omar now owns delivery of Aster, replacing Isha.  The agreed delivery deadline for Aster has moved from April 6 to June 18",
+          "cites": [
+            "613",
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.md",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 866,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 975,
+        "completion_tokens": 15,
+        "total_tokens": 990
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.00576483799997618,
+        "rerank_s": 0.05988342400002011,
+        "assembly_s": 0.011086122999984127,
+        "generation_s": 46.404652967000004,
+        "validation_s": 0.0001707000000124026,
+        "total_s": 46.48671170700001
+      },
+      "cold_repeats_s": [
+        46.48671716599998
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "450",
+        "451",
+        "452",
+        "453",
+        "454",
+        "455",
+        "456",
+        "457",
+        "458",
+        "459",
+        "460",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "811",
+        "812",
+        "813",
+        "814",
+        "815",
+        "816",
+        "817",
+        "818",
+        "819",
+        "820",
+        "821"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claims": [],
+      "gold": [
+        "Maple"
+      ]
+    },
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.pdf",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 859,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 44,
+        "total_tokens": 1013
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0057987980000007155,
+        "rerank_s": 0.05616207299999587,
+        "assembly_s": 0.011159236000025885,
+        "generation_s": 49.69221071199996,
+        "validation_s": 0.00013336399996433101,
+        "total_s": 49.76954712300005
+      },
+      "cold_repeats_s": [
+        49.76955950299998
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "25",
+        "26",
+        "27",
+        "28",
+        "29",
+        "30",
+        "31",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "771",
+        "772",
+        "773",
+        "774",
+        "775",
+        "776",
+        "777",
+        "778",
+        "779",
+        "780"
+      ],
+      "answer_digest": "27fa6cb5a44f7fbbe3ce66009d4afb71c278991ffcfaed1dfae7c6e13877f290",
+      "claims": [
+        {
+          "text": "Approved handover: Omar now owns delivery of Aster, replacing Isha.  The agreed delivery deadline for Aster has moved from April 6 to June 18",
+          "cites": [
+            "613",
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.pdf",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 866,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 975,
+        "completion_tokens": 15,
+        "total_tokens": 990
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.005880767999997261,
+        "rerank_s": 0.05868482799996855,
+        "assembly_s": 0.011123081999983242,
+        "generation_s": 46.46480055000001,
+        "validation_s": 0.00014247000001432752,
+        "total_s": 46.54401144799999
+      },
+      "cold_repeats_s": [
+        46.544018901000015
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "450",
+        "451",
+        "452",
+        "453",
+        "454",
+        "455",
+        "456",
+        "457",
+        "458",
+        "459",
+        "460",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620",
+        "811",
+        "812",
+        "813",
+        "814",
+        "815",
+        "816",
+        "817",
+        "818",
+        "819",
+        "820",
+        "821"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "claims": [],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-20000.txt": {
+      "tokens": 20019,
+      "seconds": 1.8222565149999923,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "source_sha256": "e21ff7dd2ee47c834e7615df0663b5590bc86197df81e0063fdb79f0c6d68e8f",
+      "dataset": "Scale"
+    },
+    "scale-20000.md": {
+      "tokens": 20019,
+      "seconds": 1.7072067020000077,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "source_sha256": "d0901ff048bf1b1e1e925cec553946fae5c91bdd0f69b032bbb709d1d16c1d4c",
+      "dataset": "Scale"
+    },
+    "scale-20000.pdf": {
+      "tokens": 20019,
+      "seconds": 1.7525024600000165,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "source_sha256": "cd623a143419141d1522761838fad4bb9a7acf33574a73dbc3b967dc6f367f79",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4986.36328125
+}

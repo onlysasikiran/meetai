@@ -1,0 +1,22 @@
+{
+  "raw/Bed008.json": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bed008.json",
+    "sha256": "d05c8b6dbc35244a277147f85778bb02b7ad7eae0f03700ac68d084d296fc84a"
+  },
+  "raw/Bmr014.json": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bmr014.json",
+    "sha256": "d0e8d99b8a2568beaaedae741c4ac5453a6bcb22f23386e50659690dcc916bd6"
+  },
+  "raw/Bro004.json": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bro004.json",
+    "sha256": "f8a8c92c0574f4d4ed4596b68d94ca236f2ae09bccb283ead925ef3512f64890"
+  },
+  "raw/ES2011a.json": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/ES2011a.json",
+    "sha256": "1e2ae7b9d3a7e9cf2e6c1dcd62de5c4f4050d7366c5e6a7605bfaf5d790ff35c"
+  },
+  "raw/IS1003a.json": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/IS1003a.json",
+    "sha256": "94241cde8ed5e0eda79881f1df343baf331119b540b846436d1d5a16ebf0d4ff"
+  }
+}

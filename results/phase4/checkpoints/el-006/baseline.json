@@ -1,0 +1,249 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.000874142999997,
+  "queries": [
+    {
+      "id": "el4-006-1",
+      "meeting": "el-006",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "attendance",
+      "gold_units": 9,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 855,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 966,
+        "completion_tokens": 1,
+        "total_tokens": 967
+      },
+      "evidence_recall": 0.2222222222222222,
+      "stage_s": {
+        "retrieval_s": 0.004895770000004518,
+        "rerank_s": 0.05964912999999683,
+        "assembly_s": 0.008995949999999198,
+        "generation_s": 32.264623279000006,
+        "validation_s": 0.0003825109999979759,
+        "total_s": 32.349805835
+      },
+      "cold_repeats_s": [
+        32.349816311000005
+      ],
+      "warm_s": [
+        0.00011186000000407148,
+        3.438200000971392e-05,
+        2.263499999344276e-05,
+        2.0661999997173552e-05,
+        2.0160999994800477e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "553",
+        "554",
+        "555",
+        "556",
+        "557",
+        "558",
+        "559",
+        "560",
+        "561",
+        "562",
+        "563",
+        "564",
+        "565",
+        "566",
+        "567",
+        "568"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "el4-006-2",
+      "meeting": "el-006",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "simple",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 539,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 656,
+        "completion_tokens": 27,
+        "total_tokens": 683
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0064539140000050566,
+        "rerank_s": 0.06580931299998838,
+        "assembly_s": 0.006162470999996117,
+        "generation_s": 23.857828920000003,
+        "validation_s": 0.00013051800000596359,
+        "total_s": 23.93890022100001
+      },
+      "cold_repeats_s": [
+        23.938916426000006
+      ],
+      "warm_s": [
+        0.00015764900000192483,
+        3.695600000241939e-05,
+        2.7221999999937907e-05,
+        2.6208999997834326e-05,
+        2.6841000007493676e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "51",
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "256",
+        "257",
+        "258",
+        "259",
+        "260",
+        "261",
+        "262",
+        "263",
+        "264",
+        "265",
+        "266"
+      ],
+      "answer_digest": "e7c578c761df4e1d868c007726429971fe437d0b817e02b25cae1d8a58ea358d"
+    },
+    {
+      "id": "el4-006-3",
+      "meeting": "el-006",
+      "dataset": "ELITR-Bench",
+      "split": "fresh",
+      "category": "simple",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 894,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1001,
+        "completion_tokens": 8,
+        "total_tokens": 1009
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.005559981999994079,
+        "rerank_s": 0.05744090299999982,
+        "assembly_s": 0.01175097099999789,
+        "generation_s": 34.18925036300001,
+        "validation_s": 0.00011273100000153136,
+        "total_s": 34.26687779800001
+      },
+      "cold_repeats_s": [
+        34.266884058
+      ],
+      "warm_s": [
+        8.456800000544717e-05,
+        3.6606000008987394e-05,
+        2.805199997624186e-05,
+        2.6389999987941337e-05,
+        2.7872000003981157e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "314",
+        "315",
+        "316",
+        "317",
+        "318",
+        "319",
+        "320",
+        "321",
+        "322",
+        "323",
+        "324",
+        "325",
+        "326",
+        "327",
+        "328",
+        "329",
+        "330",
+        "608",
+        "609",
+        "610",
+        "611",
+        "612",
+        "613",
+        "614",
+        "615",
+        "616",
+        "617",
+        "618",
+        "619",
+        "620"
+      ],
+      "answer_digest": "af3e57a13d3e4f747027575f1474050fa62e1699b8492db2ba372291b8311c35"
+    }
+  ],
+  "ingestion": {
+    "el-006": {
+      "tokens": 11586,
+      "seconds": 1.0999384799999987,
+      "cache_hit": false,
+      "turns": 714,
+      "chunks": 103,
+      "source_sha256": "1da5ffad4dce80cb267e316484ef9a0fc8e94d6fc7b085cba4bd278673dcde26",
+      "dataset": "ELITR-Bench"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4971.44921875
+}

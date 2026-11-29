@@ -1,0 +1,15 @@
+{
+  "batch": "Bmr014",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "meetai",
+    "baseline"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "5c0bee7a153aa85e54ae7dc0a325610860e04de73c6f6ffe9112d03643f59579",
+    "meetai.json": "78e37f8fcc645293ede8fbe2da24fe67701609a9258a65e7dfb679baf787bae6",
+    "review.cms": "aa594d71cce8054b53efaf01877a26ced72960f26e04c91fd810b6ff09ad4e40"
+  }
+}

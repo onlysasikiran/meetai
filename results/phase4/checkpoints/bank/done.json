@@ -1,0 +1,14 @@
+{
+  "batch": "bank",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "e99f449b8e3f9ae195ebcfb218fff7e3a7f5fe3b5efc16b11be8320fd18874af",
+    "meetai.json": "0fa6f992f056b37867afe9ed03878a5dde696591e3878ae3fca4d739c997aa32"
+  }
+}

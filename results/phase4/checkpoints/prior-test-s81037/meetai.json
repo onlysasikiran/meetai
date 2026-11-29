@@ -1,0 +1,259 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.395392998999995,
+  "queries": [
+    {
+      "id": "s81037-initial",
+      "meeting": "test-s81037",
+      "dataset": "MeetAI-Stress",
+      "split": "prior",
+      "category": "simple",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 24,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.007866988999992941,
+        "total_s": 0.0180125720000035
+      },
+      "cold_repeats_s": [
+        0.01801568300000156
+      ],
+      "warm_s": [
+        5.45089999945958e-05,
+        3.355399999804831e-05,
+        4.100900000025831e-05,
+        2.3425999998494262e-05,
+        1.922699999568067e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "11"
+      ],
+      "answer_digest": "992d8cd959d585d0e3bc0cc5d61b6c76d494309ce72377e57046f317b9233570"
+    },
+    {
+      "id": "s81037-transfer",
+      "meeting": "test-s81037",
+      "dataset": "MeetAI-Stress",
+      "split": "prior",
+      "category": "temporal",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 22,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0008266700000092442,
+        "total_s": 0.001330046000006746
+      },
+      "cold_repeats_s": [
+        0.0013332649999995283
+      ],
+      "warm_s": [
+        4.338200000120196e-05,
+        2.256999999872278e-05,
+        1.949699999670429e-05,
+        1.881100000389324e-05,
+        1.8370999995909187e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "207"
+      ],
+      "answer_digest": "9d4eb6aae3fb7fd2a22513e0a8164ddb006189ea3e2433964db357acafebb4e8"
+    },
+    {
+      "id": "s81037-final",
+      "meeting": "test-s81037",
+      "dataset": "MeetAI-Stress",
+      "split": "prior",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 47,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0009710920000003398,
+        "total_s": 0.0014424959999956855
+      },
+      "cold_repeats_s": [
+        0.0014447710000098368
+      ],
+      "warm_s": [
+        5.256800000097428e-05,
+        2.63929999988477e-05,
+        2.1570000001247536e-05,
+        2.0268999989525582e-05,
+        1.9140999995670427e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "207",
+        "261"
+      ],
+      "answer_digest": "302886ab4f8124f31431645f5383ccb6261a984a2bd563ab7f9ac650a51e5bb6"
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "test-s81037",
+      "dataset": "MeetAI-Stress",
+      "split": "prior",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 34,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0008884860000080153,
+        "total_s": 0.001347592000001896
+      },
+      "cold_repeats_s": [
+        0.0013496500000087508
+      ],
+      "warm_s": [
+        4.5962000001509296e-05,
+        2.3936999994589314e-05,
+        2.041800000540661e-05,
+        1.9145999999636842e-05,
+        1.8302000000858243e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "46",
+        "155"
+      ],
+      "answer_digest": "f3439ee1b195eb4afe39f1ff9a5a254edf64fc2d35521b359c9bea367a54b065"
+    },
+    {
+      "id": "s81037-absent",
+      "meeting": "test-s81037",
+      "dataset": "MeetAI-Stress",
+      "split": "prior",
+      "category": "unanswerable",
+      "gold_units": 0,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 841,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1000,
+        "completion_tokens": 1,
+        "total_tokens": 1001
+      },
+      "evidence_recall": null,
+      "stage_s": {
+        "retrieval_s": 0.004362767999992911,
+        "rerank_s": 0.060778893000005496,
+        "assembly_s": 0.011770583000000556,
+        "generation_s": 44.761760511000006,
+        "validation_s": 0.0008379089999834832,
+        "total_s": 44.842925290999986
+      },
+      "cold_repeats_s": [
+        44.84293085800002
+      ],
+      "warm_s": [
+        8.750800000711934e-05,
+        3.442199999881268e-05,
+        2.717399999596637e-05,
+        2.4569999993673264e-05,
+        8.643200001756668e-05
+      ],
+      "route": "fact",
+      "ids": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "199",
+        "200",
+        "201",
+        "202",
+        "203",
+        "204",
+        "205",
+        "206",
+        "207",
+        "208",
+        "259",
+        "260",
+        "261",
+        "262",
+        "263",
+        "264",
+        "265",
+        "266",
+        "267",
+        "268"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "ingestion": {
+    "test-s81037": {
+      "tokens": 6629,
+      "seconds": 0.6125455709999983,
+      "cache_hit": false,
+      "turns": 287,
+      "chunks": 54,
+      "graph_cache_hit": false,
+      "blocks": 9,
+      "links": 270,
+      "source_sha256": "ab24ce1836ce4b637bd248e7dd000ca1046d1cec2b86676ffb43db1321a43742",
+      "dataset": "MeetAI-Stress"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5125.2421875
+}

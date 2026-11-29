@@ -1,0 +1,15 @@
+{
+  "batch": "fresh-273211",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "meetai",
+    "baseline"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "38927d45051e754b74f992d920ef31266bd4ccb1f0db8abba95c356a98485e2b",
+    "meetai.json": "006bb1e1db492ef3f363b74c44edd4d236ec09458ba8b188847c49ef86bc01d8",
+    "review.cms": "bd07badf3bf813eaa64c73ff4d77b8dd57371861a11de48f47b5cd02425f8242"
+  }
+}

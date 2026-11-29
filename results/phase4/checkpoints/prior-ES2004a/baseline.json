@@ -1,0 +1,107 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.8580665759999988,
+  "queries": [
+    {
+      "id": "qt-ES2004a-1",
+      "meeting": "ES2004a",
+      "dataset": "QMSum",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 6,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 906,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1019,
+        "completion_tokens": 120,
+        "total_tokens": 1139
+      },
+      "evidence_recall": 0.3333333333333333,
+      "stage_s": {
+        "retrieval_s": 0.004708262999997714,
+        "rerank_s": 0.07688506300002018,
+        "assembly_s": 0.011845112000003155,
+        "generation_s": 59.353389720999985,
+        "validation_s": 0.00038809699998409997,
+        "total_s": 59.45008212900001
+      },
+      "cold_repeats_s": [
+        59.450090596999985
+      ],
+      "warm_s": [
+        8.551600001283077e-05,
+        3.651700001228164e-05,
+        2.5843999992503086e-05,
+        2.3521000002801884e-05,
+        2.3277000025245798e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "15.1",
+        "15.2",
+        "16",
+        "223",
+        "224",
+        "225",
+        "226",
+        "227",
+        "228",
+        "229",
+        "230",
+        "231",
+        "232",
+        "233",
+        "234",
+        "235",
+        "301",
+        "302",
+        "303",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308",
+        "309",
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317"
+      ],
+      "answer_digest": "a988709f1ff328a78aba0d7d578efce4d806de49e046f50b961e185049b7bb9a"
+    }
+  ],
+  "ingestion": {
+    "ES2004a": {
+      "tokens": 4994,
+      "seconds": 0.6125830870000186,
+      "cache_hit": false,
+      "turns": 320,
+      "chunks": 45,
+      "source_sha256": "52f7b39b7540b6f8576955170f4fe20b939cf55317f871349d293f16bef3c926",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4948.875
+}

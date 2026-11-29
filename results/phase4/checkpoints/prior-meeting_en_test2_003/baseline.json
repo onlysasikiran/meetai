@@ -1,0 +1,193 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.916097248,
+  "queries": [
+    {
+      "id": "et-003-1",
+      "meeting": "meeting_en_test2_003",
+      "dataset": "ELITR-Bench",
+      "split": "prior",
+      "category": "simple",
+      "gold_units": 4,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 893,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 999,
+        "completion_tokens": 120,
+        "total_tokens": 1119
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.007759348999996973,
+        "rerank_s": 0.15677477199999856,
+        "assembly_s": 0.020685544999999195,
+        "generation_s": 63.484407722,
+        "validation_s": 0.0004886669999990545,
+        "total_s": 63.673803338000006
+      },
+      "cold_repeats_s": [
+        63.673809129
+      ],
+      "warm_s": [
+        0.00010744099999726586,
+        7.139400000255591e-05,
+        8.03399999966814e-05,
+        6.160499999907643e-05,
+        5.722800000285133e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "319",
+        "320",
+        "321",
+        "322",
+        "323",
+        "324",
+        "325",
+        "326",
+        "327",
+        "328",
+        "329",
+        "330",
+        "331",
+        "332",
+        "333",
+        "334",
+        "335",
+        "336",
+        "337",
+        "338",
+        "339",
+        "340",
+        "341",
+        "342",
+        "343",
+        "344",
+        "345",
+        "346",
+        "347",
+        "348",
+        "349",
+        "350",
+        "369",
+        "370",
+        "371",
+        "372",
+        "373",
+        "374",
+        "375",
+        "376",
+        "377",
+        "378",
+        "379",
+        "380",
+        "381"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "et-003-2",
+      "meeting": "meeting_en_test2_003",
+      "dataset": "ELITR-Bench",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 855,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 964,
+        "completion_tokens": 50,
+        "total_tokens": 1014
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.010389975999999024,
+        "rerank_s": 0.16589362900000992,
+        "assembly_s": 0.01654836699999862,
+        "generation_s": 53.07782648499999,
+        "validation_s": 0.00012467400000559792,
+        "total_s": 53.274031212
+      },
+      "cold_repeats_s": [
+        53.27404027
+      ],
+      "warm_s": [
+        0.00012158800001316195,
+        6.793800000082229e-05,
+        5.975199999852521e-05,
+        5.373100000838349e-05,
+        5.463200000122015e-05
+      ],
+      "route": "standard",
+      "ids": [
+        "337",
+        "338",
+        "339",
+        "340",
+        "341",
+        "342",
+        "343",
+        "344",
+        "345",
+        "346",
+        "347",
+        "348",
+        "349",
+        "350",
+        "351",
+        "352",
+        "353",
+        "354",
+        "355",
+        "356",
+        "357",
+        "358",
+        "600",
+        "601",
+        "602",
+        "603",
+        "604",
+        "605",
+        "606",
+        "607",
+        "608",
+        "609",
+        "610",
+        "611"
+      ],
+      "answer_digest": "2ed74f35178c9251410dc65f0b616e0deb897dd348a551aa14f24009266cb949"
+    }
+  ],
+  "ingestion": {
+    "meeting_en_test2_003": {
+      "tokens": 13895,
+      "seconds": 3.716275285000002,
+      "cache_hit": false,
+      "turns": 657,
+      "chunks": 123,
+      "source_sha256": "bb04077575d43ee026c67b10ade06b17aa72f9a9e5e66d8578a00917e3d7e641",
+      "dataset": "ELITR-Bench"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4963.00390625
+}
