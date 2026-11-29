@@ -1,0 +1,15 @@
+{
+  "batch": "prior-Bmr006",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "62a2f927149152bb3cf74abc6e8442949caf2fa8c33b9125ec81b718e517f96c",
+    "meetai.json": "7363344b39bbef9a572052000327596c6e06dc169b39d9383338bf3d87c00f3a",
+    "review.cms": "931a5a95bbfb46e63284d6d0880d35b47a1825046b72b0b368dd295bfeb71754"
+  }
+}
