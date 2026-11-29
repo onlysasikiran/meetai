@@ -20,6 +20,17 @@ def answer(index, question, models, cfg, cache=None, use_answer_cache=True):
             result["timings"] = {"total_s": perf_counter() - started}
             result["llm_calls"] = 0
             return result
+    if cfg.get("topic_context"):
+        from .topic_qa import is_topic
+        from .topic_qa import predict as predict_topic
+
+        if is_topic(question):
+            result = predict_topic(index, question, models, cfg)
+            result["timings"]["total_s"] = perf_counter() - started
+            if cache and use_answer_cache:
+                with cache.db:
+                    cache.db.execute("INSERT OR REPLACE INTO answers VALUES(?,?)", (key, json.dumps(result)))
+            return result
     if cfg.get("evidence_qa"):
         from .evidence_qa import predict
 

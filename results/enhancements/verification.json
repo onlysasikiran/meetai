@@ -1,0 +1,43 @@
+{
+  "checked_source_tree": "d003666deeb648c8d495727005fa6db93fc38772",
+  "archive_excluded_in_checkout": true,
+  "pytest": {
+    "passed": 48,
+    "failed": 0,
+    "wall_s": 120.97,
+    "warning": "Starlette TestClient reports a deprecation for its httpx adapter."
+  },
+  "model_backed_interface": {
+    "checked_formats": [
+      "txt",
+      "md",
+      "pdf"
+    ],
+    "summary_claims": 3,
+    "structured_minutes": 4,
+    "exact_cache_replays": 3,
+    "streamlit_loaded": true,
+    "cli_pdf_claim": {
+      "text": "Priya is the current launch owner",
+      "cites": [
+        "3"
+      ]
+    }
+  },
+  "benchmark_rescore_sha256": "c2d9c55a9fb963ea5412afd89f5a2e24d9fae83af1e446f17f4af537f5140323",
+  "dashboard": {
+    "matches_committed_measurements": true,
+    "browser_viewports": [
+      "1440×1024",
+      "390×844"
+    ],
+    "network_independent": true,
+    "real_question_rows": 20,
+    "scale_question_rows": 36
+  },
+  "installation_scripts_syntax_checked": [
+    "scripts/setup.sh",
+    "scripts/start.sh"
+  ],
+  "docker": "The Phase 4 Docker acceptance passed in GitHub Actions; this follow-up rechecked the local app and CLI."
+}

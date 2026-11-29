@@ -1,0 +1,52 @@
+{
+  "Bro027": {
+    "1": {
+      "facts": ["neural net doubled deletions", "mixed results with gains on some tasks", "further testing needed"],
+      "evidence": [[[679],[681]],[[730,732,736],[733,736]],[[819]]]
+    },
+    "3": {
+      "facts": ["distant microphone evaluation was noisiest", "examples of interfering background sounds", "neural net effect varies with the noise and feature setup"],
+      "evidence": [[[701]],[[714,715,716],[722,724]],[[702,705],[730,732,736]]]
+    }
+  },
+  "IS1003c": {
+    "1": {
+      "facts": ["three controller concepts", "simple but powerful Google option", "recognizable and attractive fancy option", "voice and gesture in intelligent option", "manager skeptical of intelligent concept", "combine Google and fancy options", "include some vocal commands"],
+      "evidence": [[[21]],[[21]],[[21,25]],[[53],[105]],[[249]],[[249],[551,554]],[[573]]]
+    },
+    "4": {
+      "facts": ["wood as an alternative to plastic", "LCD buttons for visibility in dark", "solar and ordinary batteries", "low-level chip sufficient"],
+      "evidence": [[[389],[417,419],[423]],[[391,394]],[[397,399],[487,488]],[[431,432],[497]]]
+    }
+  },
+  "TS3004c": {
+    "1": {
+      "facts": ["marketing reported remote control market research", "fancy look and feel valued", "technology innovation", "spongy material", "colored or changeable fronts"],
+      "evidence": [[[45]],[[45],[88]],[[47],[94]],[[59],[92]],[[88],[92]]]
+    },
+    "3": {
+      "facts": ["suggested speech recognition", "technology department studied and recommended speech", "follow up with technology department"],
+      "evidence": [[[104,106]],[[104,106]],[[111]]]
+    }
+  },
+  "covid_9": {
+    "1": {
+      "facts": ["gratitude for communities and workers", "recognition of students coping with change", "support for rural residents or vulnerable groups", "recognition of Black Lives and non-binary participants"],
+      "evidence": [[[18],[22],[46]],[[26],[32],[34]],[[20],[40]],[[42]]]
+    },
+    "4": {
+      "facts": ["question about adequate funding for the audits", "prime minister said funding and staffing increased", "questioner disputed the response"],
+      "evidence": [[[52]],[[53]],[[54],[56]]]
+    }
+  },
+  "education_13": {
+    "1": {
+      "facts": ["criminal law provides assault protection including child-specific offenses", "law should evolve to reflect social norms", "discussion moved to legal clarity and prosecution discretion"],
+      "evidence": [[[6]],[[8]],[[9,10],[14,16]]]
+    },
+    "2": {
+      "facts": ["removing the defense would make the framework clearer", "prosecution still has gray areas"],
+      "evidence": [[[9,10]],[[10],[12,14],[16]]]
+    }
+  }
+}

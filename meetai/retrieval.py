@@ -57,6 +57,7 @@ class Index:
         timed = cfg.get("system") == "meetai"
         key = digest(
             raw
+            + b"source-turns-v3"
             + (b"timestamp-parser-v1" if timed else b"")
             + repr(
                 (path.suffix.lower(), cfg["chunk_tokens"], cfg["asset_id"], cfg["pipeline_version"])
@@ -164,4 +165,15 @@ class Index:
 
     def complete_turns(self, ids):
         ids = set(ids)
-        return [turn for turn, parts in self.turn_parts.items() if parts <= ids]
+        # Only turns represented by delivered fragments can be complete. Avoid
+        # traversing the full meeting on every request.
+        turns = {
+            int(prefix)
+            for ref in ids
+            if (prefix := ref.partition(".")[0]).isascii() and prefix.isdecimal()
+        }
+        return [
+            turn
+            for turn in sorted(turns)
+            if self.turn_parts.get(turn, set()) and self.turn_parts[turn] <= ids
+        ]

@@ -1,0 +1,7 @@
+{
+  "previous_protocol": "d00e5474808cfd6274e55cb9c683867bea7ba7273a7359ec43cf0640ca073a99",
+  "remeasure": [
+    "covid_9"
+  ],
+  "reason": "Capitalized public hearing labels include commas and labels longer than 64 characters. The previous parser combined two or more lines into a turn."
+}

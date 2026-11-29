@@ -1,0 +1,76 @@
+{
+  "previous_commit": "56ca2df08de20daa122b08a535875fb20ee36d52",
+  "description": "One synthetic Chair utterance, pinned Qwen tokenizer, 144 content tokens per fragment. Each profile verified reconstruction. Fragment boundaries can differ.",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "cpus": 9,
+    "system": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "runs": [
+    {
+      "old": {
+        "source_tokens": 4901,
+        "turns": 1,
+        "fragments": 35,
+        "wall_s": 0.6787303759999759,
+        "cpu_s": 0.678695776,
+        "fragment_digest": "cd321de5e25d304ecc4261346231400e1c54407c1608b2575db96d5727ed89e2"
+      },
+      "new": {
+        "source_tokens": 4901,
+        "turns": 1,
+        "fragments": 35,
+        "wall_s": 0.28856470700003456,
+        "cpu_s": 0.2834288340000001,
+        "fragment_digest": "b406dd7a032fb5eb15e1550c8c6bf58cd622a958d509b46e9863476ef49b39d7"
+      },
+      "speedup": 2.3520907426835627
+    },
+    {
+      "old": {
+        "source_tokens": 11816,
+        "turns": 1,
+        "fragments": 83,
+        "wall_s": 2.9801478690000067,
+        "cpu_s": 2.977365504,
+        "fragment_digest": "185c7844caea0c194ae4ac43a2d3e9069679e699483f7dcce451c9fcc47ab218"
+      },
+      "new": {
+        "source_tokens": 11816,
+        "turns": 1,
+        "fragments": 83,
+        "wall_s": 0.6907359969999902,
+        "cpu_s": 0.690004942,
+        "fragment_digest": "ec8a5af4a2ac196108fe624a8039743d02c885aa2caf49938edac3b68f286807"
+      },
+      "speedup": 4.314452818361005
+    },
+    {
+      "old": {
+        "source_tokens": 29840,
+        "turns": 1,
+        "fragments": 209,
+        "wall_s": 15.526844094000012,
+        "cpu_s": 15.515657194,
+        "fragment_digest": "1dcf7817d9813a5a05b3789eb3146950cbff88d546fed62e9efd2ac5a2c6d5ed"
+      },
+      "new": {
+        "source_tokens": 29840,
+        "turns": 1,
+        "fragments": 209,
+        "wall_s": 1.8778951889999576,
+        "cpu_s": 1.8546897729999998,
+        "fragment_digest": "b2daa5ef8464c4b55add22788acbc7e873ae43bab5750f547853719777dc4751"
+      },
+      "speedup": 8.268216556999956
+    }
+  ]
+}
