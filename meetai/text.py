@@ -61,24 +61,39 @@ def read_turns(path, *, timestamps=False):
 
 def split_turns(turns, tokens, limit):
     """Split exceptional turns without losing text or original turn identity."""
+    if limit < 1:
+        raise ValueError("Fragment budget must be positive")
     lines = []
     for turn, (speaker, text, *stamp) in enumerate(turns, 1):
-        remaining = text
+        start, stop = 0, len(text)
         parts = []
-        while len(tokens(remaining)) > limit:
-            low, high = 1, len(remaining)
-            while low + 1 < high:
-                mid = (low + high) // 2
-                if len(tokens(remaining[:mid])) <= limit:
-                    low = mid
-                else:
-                    high = mid
-            space = remaining.rfind(" ", 0, low + 1)
-            cut = space if space > low // 2 else low
-            parts.append(remaining[:cut].strip())
-            remaining = remaining[cut:].lstrip()
-        if remaining:
-            parts.append(remaining)
+        while start < stop:
+            low = start
+            high = min(stop, start + 4 * limit)
+            # Bound tokenization to the approximate next fragment. A single transcript
+            # line can be much larger than the evidence budget.
+            while len(tokens(text[start:high])) <= limit:
+                if high == stop:
+                    break
+                low = high
+                high = min(stop, start + 2 * (high - start))
+            else:
+                while low + 1 < high:
+                    mid = (low + high) // 2
+                    if len(tokens(text[start:mid])) <= limit:
+                        low = mid
+                    else:
+                        high = mid
+                low = max(start + 1, low)
+                space = text.rfind(" ", start, low + 1)
+                end = space if space - start > (low - start) // 2 else low
+                parts.append(text[start:end].strip())
+                start = end
+                while start < stop and text[start].isspace():
+                    start += 1
+                continue
+            parts.append(text[start:])
+            break
         for part, body in enumerate(parts, 1):
             code = str(turn) if len(parts) == 1 else f"{turn}.{part}"
             lines.append(Line(code, turn, speaker, body, stamp[0] if stamp else None))
