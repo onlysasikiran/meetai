@@ -36,14 +36,15 @@
     ],
     "tested_offline": true,
     "paired_questions": 42,
-    "generated_html_sha256": "07164b9ea852a4fa74726e66a504213d708a8f45832631f287541839e6e0fc6d"
+    "generated_html_sha256": "3d6f37fdcc53b64569858e3585382d489c69878dc50413c99b2fea10415afc4f",
+    "winner_highlights": "Verified both system winners, neutral ties and table cells in an offline browser at both viewports."
   },
   "video": {
     "codec_name": "h264",
     "width": 1440,
     "height": 900,
-    "duration": "73.500000",
-    "size": "1933058",
-    "sha256": "ee095ef614e8c478f15a7987e02c73eaaf483de6912151a5a71ced9738701f70"
+    "duration": "90.750000",
+    "size": "2295199",
+    "sha256": "b96b088b8af80d492c980dfcee3a886e346723565eca6d7e9cab416978b8aef6"
   }
 }
