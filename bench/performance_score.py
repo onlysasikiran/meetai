@@ -159,16 +159,31 @@ def main():
         **read(OUT / "reviews.json"),
     }
     scale_labels = read(OUT / "scale-reviews.json")
-    results = {}
+    results, host_by_scope = {}, {}
+    capacity = read(OUT / "hardware.json")
     for scope in ROSTERS:
         pair = [read(OUT / f"{scope}-{system}.json") for system in SYSTEMS]
         validate_pair(*pair, scope)
+        recorded = pair[0]["hardware"]
+        machine = capacity["workloads"][scope]
+        same_host_profile = (
+            machine["cpu"],
+            machine["logical_cpus_visible"],
+            machine["threads"],
+        ) == (recorded["cpu"], recorded["cpus"], recorded["threads"])
+        host_by_scope[scope] = {
+            **recorded,
+            **capacity["inference"],
+            "host_ram_mib": machine["host_ram_kib"] / 1024
+            if same_host_profile
+            else None,
+        }
         results[scope] = {
             run["system"]: score_run(run, reviews, scale_labels) for run in pair
         }
     write(
         OUT / "scores.json",
-        {"hardware": pair[0]["hardware"], "protocol": pair[0]["inputs"], **results},
+        {"hardware": host_by_scope, "protocol": pair[0]["inputs"], **results},
     )
 
 
