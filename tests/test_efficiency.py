@@ -24,3 +24,28 @@ def test_complete_turns_checks_all_fragments_and_returns_source_order():
     index.turn_parts = {1: {"1"}, 2: {"2.1", "2.2"}, 20_000: {"20000"}}
     assert index.complete_turns(["20000", "2.1", "1", "bad", "2.1"]) == [1, 20_000]
     assert index.complete_turns(["2.2", "2.1", "800"]) == [2]
+
+
+def test_topic_context_extends_evidence_within_the_same_limit(tmp_path):
+    from test_linked import ModelsDouble, build
+
+    from meetai.interface import answer_request, system_settings
+    from meetai.topic_qa import select_topic_evidence
+
+    cfg = dict(system_settings("meetai"), chunk_tokens=25, budget=125)
+    models = ModelsDouble()
+    body = "\n".join(
+        f"Lee: Discussed launch schedule and revised testing slot {i} for this project."
+        for i in range(28)
+    )
+    idx = build(tmp_path / "launch.txt", body, cfg, models)
+    question = "Summarize the discussion about the launch schedule."
+    ranked, _ = idx.rank(question, models, cfg)
+    _, prior = idx.pack(ranked, cfg, models)
+    context, ids, _, added = select_topic_evidence(idx, question, models, cfg)
+    assert added > 0 and set(prior) < set(ids)
+    assert len(models.tokens(context)) <= cfg["budget"]
+    assert ids == sorted(ids, key=lambda ref: idx.by_id[ref])
+    output = answer_request(idx, question, models, cfg)
+    assert output["trace"]["route"] == "topic_context"
+    assert output["ids"] == ids and output["llm_calls"] == 1
