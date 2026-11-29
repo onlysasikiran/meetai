@@ -10,7 +10,7 @@
   color-scheme: light;
   --ink: #112b2c; --muted: #48615d; --line: #d9e5de;
   --surface: #f0f5ef; --paper: #fff;
-  --standard: #365a71; --meetai: #08705d;
+  --standard: #365a71; --meetai: #08705d; --winner: #b71c1c;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -48,7 +48,8 @@ dl { padding: 3px 14px; margin: 0; }
 .metric-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #eaf0ec; font-size: 13.5px; }
 .metric-row:last-child { border-bottom: 0; }
 dt { color: #37524f; }
-dd { margin: 0; font-weight: 720; text-align: end; font-variant-numeric: tabular-nums; }
+dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.metric-winner { color: var(--winner); font-weight: 800; }
 .highlights { gap: 10px; margin-bottom: 28px; }
 .highlight { background: #e1f1e7; border: 1px solid #c6e2d4; border-radius: 9px; padding: 11px 14px; }
 .highlight dt { font-weight: 710; font-size: 13px; }
@@ -99,6 +100,7 @@ footer a { display: inline-block; margin: 4px 14px 0 0; }
   <dl class="highlights" aria-label="Key results">$highlights</dl>
   <section id="hardware">
     <h2>Benchmark hardware</h2>
+    <p class="hint"><strong class="metric-winner">Bold red</strong> marks the better value in each pair. Higher quality and throughput win. Lower latency, errors and resource costs win. Ties and workload sizes stay neutral.</p>
     <p class="caption">CPU-only inference. Qwen offloaded zero layers to GPU. ONNX encoders used CPUExecutionProvider. Reported RAM usage is resident memory of the benchmark process.</p>
     $hardware
   </section>
@@ -118,7 +120,7 @@ footer a { display: inline-block; margin: 4px 14px 0 0; }
     <h2>Query to cited result</h2>
     <p class="caption">The timer starts with a loaded model and built index. Fresh requests miss the answer cache. Exact replay uses the stored validated answer. Times include creating the public answer and attaching source citations.</p>
     $query
-    <p class="note">P95 is the nearest-rank percentile. Exact replays run five times per question. RAM is measured in the process and includes model pages. Mean equivalent cores is CPU-s divided by wall seconds. Multiply by 100 to express CPU utilization with one core as 100%.</p>
+    <p class="note">P95 is the nearest-rank percentile. Exact replays run five times per question. RAM is measured in the process and includes model pages. Mean equivalent cores is CPU-s divided by wall seconds. Evidence size and mean CPU cores describe how each run worked.</p>
   </section>
   <section id="scale">
     <h2>Scale and file formats</h2>
