@@ -1,0 +1,162 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.4009814639999973,
+  "queries": [
+    {
+      "id": "et-001-1",
+      "meeting": "meeting_en_test2_001",
+      "dataset": "ELITR-Bench",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 2,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 890,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1048,
+        "completion_tokens": 74,
+        "total_tokens": 1122
+      },
+      "evidence_recall": 0.0,
+      "stage_s": {
+        "retrieval_s": 0.005291154000005349,
+        "rerank_s": 0.05894371399999443,
+        "assembly_s": 0.014281624999995302,
+        "generation_s": 56.81553004000001,
+        "validation_s": 0.0008604859999934433,
+        "total_s": 56.90804845599999
+      },
+      "cold_repeats_s": [
+        56.90805545499998
+      ],
+      "warm_s": [
+        0.00011703600000601,
+        4.331200000251556e-05,
+        2.8717000020606065e-05,
+        2.7750999976206003e-05,
+        2.5161999985812145e-05
+      ],
+      "route": "fact",
+      "ids": [
+        "55",
+        "56",
+        "57",
+        "58",
+        "59",
+        "60",
+        "61",
+        "62",
+        "63",
+        "64",
+        "65",
+        "66",
+        "67",
+        "68",
+        "69",
+        "70",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "160",
+        "161",
+        "162",
+        "163",
+        "164",
+        "165",
+        "166",
+        "259",
+        "260",
+        "261",
+        "262",
+        "263",
+        "264",
+        "265",
+        "266",
+        "267",
+        "268",
+        "269",
+        "270",
+        "271",
+        "272"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "id": "et-001-2",
+      "meeting": "meeting_en_test2_001",
+      "dataset": "ELITR-Bench",
+      "split": "prior",
+      "category": "simple",
+      "gold_units": 3,
+      "claim_lines": 3,
+      "abstained": false,
+      "context_tokens": 33,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0008388799999750063,
+        "total_s": 0.0013858709999965413
+      },
+      "cold_repeats_s": [
+        0.0013902200000188714
+      ],
+      "warm_s": [
+        5.4293999994570186e-05,
+        2.7907999992748955e-05,
+        2.1946999993360805e-05,
+        2.0432000013670404e-05,
+        1.999100001626175e-05
+      ],
+      "route": "explicit_evidence",
+      "ids": [
+        "1",
+        "3",
+        "17"
+      ],
+      "answer_digest": "330b7e1fe6a1ca6363dda236803abdf5852f84ccf503d3144a41e74ecfe95b34"
+    }
+  ],
+  "ingestion": {
+    "meeting_en_test2_001": {
+      "tokens": 4376,
+      "seconds": 0.9673328620000063,
+      "cache_hit": false,
+      "turns": 321,
+      "chunks": 40,
+      "graph_cache_hit": false,
+      "blocks": 7,
+      "links": 200,
+      "source_sha256": "08dd26a00d9fdd8b848963ce9ba833015b136f2a8575e7379156e76776807211",
+      "dataset": "ELITR-Bench"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5153.625
+}
