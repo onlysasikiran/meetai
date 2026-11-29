@@ -1,0 +1,28 @@
+{
+  "memory_source": "Linux /proc/meminfo MemTotal in the hosted executor",
+  "inference": {
+    "gpu": "None",
+    "llama_cpp_gpu_layers": 0,
+    "onnx_provider": "CPUExecutionProvider"
+  },
+  "workloads": {
+    "followup": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus_visible": 9,
+      "threads": 6,
+      "host_ram_kib": 10206472
+    },
+    "topics": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logical_cpus_visible": 9,
+      "threads": 6,
+      "host_ram_kib": 10206472
+    },
+    "scale": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "logical_cpus_visible": 9,
+      "threads": 6,
+      "host_ram_kib": 10206472
+    }
+  }
+}
