@@ -11,6 +11,7 @@ The replay uses the three published question rosters with the latest code and pi
 Each timed process saves after every completed transcript. The recorded QA fingerprint links each reviewed prediction to the result. Raw corpus-derived answer text stays in the encrypted review archive. The public controlled-fixture rows include actual answers and citations.
 
 - [Scored results](scores.json), with hardware attached to each cohort
+- [Verification results](verification.json)
 - [Topic prompt development trial](topic-pilot.json)
 - [Reviewed scale outcomes](scale-reviews.json)
 - [New digest-linked reviews](reviews.json) and encrypted packets for the [14-question run](followup-review.cms), [standard topic run](topics-baseline-review.cms) and [MeetAI topic run](topics-meetai-review.cms)
