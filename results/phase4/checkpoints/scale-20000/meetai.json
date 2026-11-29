@@ -1,0 +1,343 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.3327484590000154,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 47,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.008065347000012935,
+        "total_s": 0.014674443999979303
+      },
+      "cold_repeats_s": [
+        0.014678122000020721
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "613",
+        "775"
+      ],
+      "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+      "claims": [
+        {
+          "text": "Owner: Omar",
+          "cites": [
+            "613"
+          ]
+        },
+        {
+          "text": "Deadline: June 18",
+          "cites": [
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 35,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0010771560000080171,
+        "total_s": 0.00158873999998832
+      },
+      "cold_repeats_s": [
+        0.0015924010000389899
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "136",
+        "460"
+      ],
+      "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+      "claims": [
+        {
+          "text": "Release gate: Maple",
+          "cites": [
+            "136",
+            "460"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    },
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.md",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 47,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.001185161999956108,
+        "total_s": 0.001858998999978212
+      },
+      "cold_repeats_s": [
+        0.001863434000028974
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "613",
+        "775"
+      ],
+      "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+      "claims": [
+        {
+          "text": "Owner: Omar",
+          "cites": [
+            "613"
+          ]
+        },
+        {
+          "text": "Deadline: June 18",
+          "cites": [
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.md",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 35,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0009179489999837642,
+        "total_s": 0.0014097400000423477
+      },
+      "cold_repeats_s": [
+        0.0014126089999990654
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "136",
+        "460"
+      ],
+      "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+      "claims": [
+        {
+          "text": "Release gate: Maple",
+          "cites": [
+            "136",
+            "460"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    },
+    {
+      "id": "s81037-final",
+      "meeting": "scale-20000.pdf",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 47,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.0011955159999956777,
+        "total_s": 0.0017964670000196747
+      },
+      "cold_repeats_s": [
+        0.0018019809999714198
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "613",
+        "775"
+      ],
+      "answer_digest": "6180614dc25ed961ce9021d820b11ca2a187c9e4f1304f1f25a6a3c9afd38fc0",
+      "claims": [
+        {
+          "text": "Owner: Omar",
+          "cites": [
+            "613"
+          ]
+        },
+        {
+          "text": "Deadline: June 18",
+          "cites": [
+            "775"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-20000.pdf",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 35,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.000981669999987389,
+        "total_s": 0.0018073139999614796
+      },
+      "cold_repeats_s": [
+        0.0018103679999512678
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "136",
+        "460"
+      ],
+      "answer_digest": "6ccb6fb5ae3afea731bdec6655274969264efee53f702694b9d27c11f0858473",
+      "claims": [
+        {
+          "text": "Release gate: Maple",
+          "cites": [
+            "136",
+            "460"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-20000.txt": {
+      "tokens": 20019,
+      "seconds": 1.729612391000046,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835,
+      "source_sha256": "e21ff7dd2ee47c834e7615df0663b5590bc86197df81e0063fdb79f0c6d68e8f",
+      "dataset": "Scale"
+    },
+    "scale-20000.md": {
+      "tokens": 20019,
+      "seconds": 1.6878989030000184,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835,
+      "source_sha256": "d0901ff048bf1b1e1e925cec553946fae5c91bdd0f69b032bbb709d1d16c1d4c",
+      "dataset": "Scale"
+    },
+    "scale-20000.pdf": {
+      "tokens": 20019,
+      "seconds": 1.7683695169999964,
+      "cache_hit": false,
+      "turns": 852,
+      "chunks": 167,
+      "graph_cache_hit": false,
+      "blocks": 28,
+      "links": 835,
+      "source_sha256": "cd623a143419141d1522761838fad4bb9a7acf33574a73dbc3b967dc6f367f79",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5110.51171875
+}
