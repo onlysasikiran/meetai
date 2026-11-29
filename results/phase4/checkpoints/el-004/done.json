@@ -1,0 +1,15 @@
+{
+  "batch": "el-004",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "50dd3cc07325349ae8a8ebf4486efc6e1ff1476030b584b19be3f566cd77a609",
+    "meetai.json": "1c2e9a6c04f0b70e350051dd2a11bed0474f7b2b140d935748d756a22ad1d8dd",
+    "review.cms": "911600d495fa005d8e622c9c4e24f8447a2756174a616644264e816dae1938e4"
+  }
+}
