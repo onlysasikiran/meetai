@@ -1,0 +1,41 @@
+{
+  "baseline": {
+    "scale-5000.txt": {
+      "s81037-final": {
+        "digest": "b0b7a7a224d7c8f5a8818a4661367a663ad4bf6677d0a60fe16071255f583140",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "e7d7c2808b275f759b426d18382694524380349147c1007b07d0e5e6ba0d61e0",
+        "outcome": "correct",
+        "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
+      }
+    },
+    "scale-20000.txt": {
+      "s81037-final": {
+        "digest": "7523c29de88691b3f62b0541b9b4caf95006e8e30932ea536b4317217f0d02af",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outcome": "abstained",
+        "reason": "The answer returns no claim for a supported gate."
+      }
+    },
+    "scale-20000.md": {
+      "s81037-final": {
+        "digest": "7523c29de88691b3f62b0541b9b4caf95006e8e30932ea536b4317217f0d02af",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outcome": "abstained",
+        "reason": "The answer returns no claim for a supported gate."
+      }
+    }
+  },
+  "meetai": {}
+}
