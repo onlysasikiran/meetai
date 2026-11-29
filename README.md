@@ -1,6 +1,10 @@
 # MeetAI
 
-MeetAI answers questions about English meeting transcripts, summarizes decisions and extracts actions and deadlines. It accepts TXT, Markdown and text-layer PDFs, cites the original speaker turns and runs locally on CPU.
+**Problem.** Meeting decisions change as people talk. Standard retrieval can surface the first proposed owner or deadline and miss the later decision. MeetAI follows the speaker turns, links project aliases and cites the turns that establish the current answer. It also summarizes meetings and extracts action items from TXT, Markdown and text-layer PDF.
+
+**How it scales.** MeetAI indexes each transcript in SQLite, retrieves at most 1,024 evidence tokens for a QA request and reuses unchanged embedding batches after edits. The largest measured input had **20,000 turns and 503,752 source tokens** on a CPU-only host. Scaling across meetings would use separate meeting indexes and background ingestion workers. Concurrent-user throughput remains unmeasured. [Scale results](#results-by-transcript-turns)
+
+[Install and run](#install-and-run) · [Benchmark datasets](#benchmark-datasets) · [Watch the dashboard](#watch-the-dashboard)
 
 ## Standard RAG and MeetAI components
 
@@ -13,6 +17,17 @@ MeetAI answers questions about English meeting transcripts, summarizes decisions
 | Meeting outputs | Cited QA and summaries | Cited QA, summaries and structured minutes with separately supported owners and deadlines |
 
 Both use the same Qwen, BGE and MiniLM weights and the same QA evidence cap. [Standard RAG config](configs/baseline.json) · [MeetAI config](configs/meetai-current.json)
+
+## Benchmark datasets
+
+| Source | What MeetAI tested | Exact inputs |
+| --- | --- | --- |
+| [QMSum](https://github.com/Yale-LILY/QMSum) | Latest replay. Four selected real questions in the mixed follow-up and ten separate topic questions from five meetings. | [Follow-up manifest](configs/phase4-release-assets.json) · [Topic manifest](configs/topic-audit-assets.json) |
+| [MeetAI-Stress](bench/phase4_data.py) | Latest replay. Ten generated decision questions in the mixed follow-up and 18 controlled questions across nine scale and format inputs. Includes changed owners and deadlines, distant aliases and TXT, Markdown and PDF parity. | [Follow-up cases](configs/phase4-release-gold.json) · [Scale generator](bench/phase3_scale.py) · [Scale runs](results/performance/README.md) |
+| [ELITR-Bench](https://github.com/utter-project/ELITR-Bench) and [ELITR Minuting Corpus](https://hdl.handle.net/11234/1-4692) | Earlier phases. Selected human meeting questions and the source turns for checking answer correctness and evidence. | [Earlier rosters](<unneccessary files/BENCHMARK.md#what-is-being-measured>) |
+| [MeetingBank](https://huggingface.co/datasets/huuuyeah/meetingbank) | Earlier phases. Real city-council agenda segments for ingestion, memory and a summary check. | [Earlier rosters](<unneccessary files/BENCHMARK.md#what-is-being-measured>) · [Dataset project](https://meetingbank.github.io/) |
+
+The replay compares both systems on the same 42 questions. Counts describe the selected workloads. [Dataset terms and assessment protocol](DOCUMENTATION.md#datasets) · [Measurements and reproduction](results/performance/README.md)
 
 ## What makes MeetAI faster
 
