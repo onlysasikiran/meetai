@@ -57,7 +57,7 @@ class Index:
         timed = cfg.get("system") == "meetai"
         key = digest(
             raw
-            + b"bounded-fragments-v2"
+            + b"source-turns-v3"
             + (b"timestamp-parser-v1" if timed else b"")
             + repr(
                 (path.suffix.lower(), cfg["chunk_tokens"], cfg["asset_id"], cfg["pipeline_version"])

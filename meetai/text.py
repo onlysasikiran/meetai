@@ -2,7 +2,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-LABEL = re.compile(r"^(?:[-*]\s+)?(?:\*\*)?([\w \[\]()./'-]{1,64})(?:\*\*)?:(?:\*\*)?\s*(.*)$")
+LABEL = re.compile(r"^(?:[-*]\s+)?(?:\*\*)?([\w \[\]()./,'’–—&+-]{1,112})(?:\*\*)?:(?:\*\*)?\s*(.*)$")
 TIME = r"\d{1,2}:\d{2}(?::\d{2})?(?:[.,]\d{1,3})?"
 STAMPED = re.compile(r"^(?:[-*]\s+)?(?:\[(" + TIME + r")\]|(" + TIME + r"))\s+(.+)$")
 CITE = re.compile(r"\[T(\d+(?:\.\d+)?)\]")
