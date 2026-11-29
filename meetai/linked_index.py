@@ -7,7 +7,7 @@ from math import log
 
 import numpy as np
 
-from .retrieval import Index, digest, words
+from .retrieval import Index, digest, source_key, words
 
 STOP = set(
     """
@@ -53,11 +53,11 @@ def unit(vector):
 
 class LinkedIndex(Index):
     @classmethod
-    def build(cls, path, models, cfg, cache=None):
+    def build(cls, path, models, cfg, cache=None, *, previous=None):
         from time import perf_counter
 
         start = perf_counter()
-        index = super().build(path, models, cfg, cache)
+        base_key = source_key(path, cfg)
         graph_options = {
             k: cfg[k]
             for k in (
@@ -69,7 +69,13 @@ class LinkedIndex(Index):
                 "link_degree",
             )
         }
-        index.key = digest(json.dumps([index.key, graph_options], sort_keys=True).encode())
+        key = digest(json.dumps([base_key, graph_options], sort_keys=True).encode())
+        if previous is not None and previous.key == key:
+            return previous.reopen(start)
+        index = super().build(
+            path, models, cfg, cache, previous=previous, _source_key=base_key
+        )
+        index.key = key
         row = None
         if cache:
             cache.db.execute(
@@ -99,7 +105,6 @@ class LinkedIndex(Index):
         index.block_vectors = np.asarray(
             [unit(index.vectors[lo:hi].mean(axis=0)) for lo, hi in index.blocks]
         )
-        index.by_id = {line.id: i for i, line in enumerate(index.lines)}
         index.entities = set(data["entities"])
         index.ingest.update(
             graph_cache_hit=bool(row),

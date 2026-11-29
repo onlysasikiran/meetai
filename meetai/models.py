@@ -12,6 +12,8 @@ from .text import CITE, escape
 
 
 class Encoder:
+    batch_size = 8
+
     def __init__(self, root, threads):
         options = ort.SessionOptions()
         options.intra_op_num_threads = threads
@@ -27,8 +29,8 @@ class Encoder:
 
     def run(self, inputs, pair=False, all_labels=False):
         outputs = []
-        for start in range(0, len(inputs), 8):
-            enc = self.tok.encode_batch(inputs[start : start + 8])
+        for start in range(0, len(inputs), self.batch_size):
+            enc = self.tok.encode_batch(inputs[start : start + self.batch_size])
             feed = {
                 name: np.asarray([getattr(x, attr) for x in enc], dtype=np.int64)
                 for name, attr in (
