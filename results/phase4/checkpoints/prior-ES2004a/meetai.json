@@ -1,0 +1,110 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.375847311000001,
+  "queries": [
+    {
+      "id": "qt-ES2004a-1",
+      "meeting": "ES2004a",
+      "dataset": "QMSum",
+      "split": "prior",
+      "category": "topic-summary",
+      "gold_units": 6,
+      "claim_lines": 0,
+      "abstained": true,
+      "context_tokens": 906,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1069,
+        "completion_tokens": 64,
+        "total_tokens": 1133
+      },
+      "evidence_recall": 0.3333333333333333,
+      "stage_s": {
+        "retrieval_s": 0.0050118629999929,
+        "rerank_s": 0.07868697199998564,
+        "assembly_s": 0.011982649000003676,
+        "generation_s": 55.750962593000025,
+        "validation_s": 0.0008239549999871087,
+        "total_s": 55.86148482699997
+      },
+      "cold_repeats_s": [
+        55.86149702899999
+      ],
+      "warm_s": [
+        0.00011050900002373965,
+        3.9558999958444474e-05,
+        2.8845000031196832e-05,
+        2.4986000028093258e-05,
+        2.627399999255431e-05
+      ],
+      "route": "topic",
+      "ids": [
+        "15.1",
+        "15.2",
+        "16",
+        "223",
+        "224",
+        "225",
+        "226",
+        "227",
+        "228",
+        "229",
+        "230",
+        "231",
+        "232",
+        "233",
+        "234",
+        "235",
+        "301",
+        "302",
+        "303",
+        "304",
+        "305",
+        "306",
+        "307",
+        "308",
+        "309",
+        "310",
+        "311",
+        "312",
+        "313",
+        "314",
+        "315",
+        "316",
+        "317"
+      ],
+      "answer_digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "ingestion": {
+    "ES2004a": {
+      "tokens": 4994,
+      "seconds": 0.6226094609999961,
+      "cache_hit": false,
+      "turns": 320,
+      "chunks": 45,
+      "graph_cache_hit": false,
+      "blocks": 8,
+      "links": 225,
+      "source_sha256": "52f7b39b7540b6f8576955170f4fe20b939cf55317f871349d293f16bef3c926",
+      "dataset": "QMSum"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5157.48828125
+}
