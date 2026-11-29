@@ -1,0 +1,191 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.8519494280000046,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-50000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 902,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1012,
+        "completion_tokens": 25,
+        "total_tokens": 1037
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.004931320000004291,
+        "rerank_s": 0.04496819999999957,
+        "assembly_s": 0.008220715000000212,
+        "generation_s": 33.635367094,
+        "validation_s": 0.0004580540000063138,
+        "total_s": 33.696686214
+      },
+      "cold_repeats_s": [
+        33.696693505999995
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "1490",
+        "1491",
+        "1492",
+        "1493",
+        "1494",
+        "1495",
+        "1496",
+        "1497",
+        "1498",
+        "1499",
+        "1880",
+        "1881",
+        "1882",
+        "1883",
+        "1884",
+        "1885",
+        "1886",
+        "1887",
+        "1888",
+        "1889"
+      ],
+      "answer_digest": "2f19ec354f6dc36a1ab5e3c81d13e9beedc258194d767b9332685443d6a5b3e9",
+      "claims": [
+        {
+          "text": "Current delivery owner: Omar . Deadline: June 18",
+          "cites": [
+            "1490",
+            "1884"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-50000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 898,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1007,
+        "completion_tokens": 14,
+        "total_tokens": 1021
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.005687399999999343,
+        "rerank_s": 0.04218010400001049,
+        "assembly_s": 0.008293746000006763,
+        "generation_s": 32.794192378999995,
+        "validation_s": 0.00018327800000861316,
+        "total_s": 32.85374830000001
+      },
+      "cold_repeats_s": [
+        32.853758626
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "73",
+        "74",
+        "75",
+        "76",
+        "77",
+        "78",
+        "79",
+        "80",
+        "81",
+        "82",
+        "83",
+        "84",
+        "327",
+        "328",
+        "329",
+        "330",
+        "331",
+        "332",
+        "333",
+        "334",
+        "335",
+        "336",
+        "337",
+        "1110",
+        "1111",
+        "1112",
+        "1113",
+        "1114",
+        "1115",
+        "1116",
+        "1117",
+        "1118",
+        "1119"
+      ],
+      "answer_digest": "c5c9e17b38fae4b620cbea151a657ef6eeacb87088331fc812b45222494a3772",
+      "claims": [
+        {
+          "text": "Maple clearance for Quartz before release",
+          "cites": [
+            "1118"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-50000.txt": {
+      "tokens": 50017,
+      "seconds": 3.2157109680000033,
+      "cache_hit": false,
+      "turns": 2070,
+      "chunks": 411,
+      "source_sha256": "d120f99369ceece9556f36eb29a7d3c1ea13a1193c80acc895b041f3a24841f0",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 4999.75
+}

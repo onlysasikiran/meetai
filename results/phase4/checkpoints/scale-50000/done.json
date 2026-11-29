@@ -1,0 +1,14 @@
+{
+  "batch": "scale-50000",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "c0e11a2bd61720a97f016b6e4d1ebdedd2edee8652aa92c42d67776bd31bbac1",
+    "meetai.json": "3eb2f40a43078d5e6efdfecc0930a104e9b7a2ffbb437985ee5e8daf6684431a"
+  }
+}
