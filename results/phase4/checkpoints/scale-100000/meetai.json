@@ -1,0 +1,131 @@
+{
+  "system": "meetai",
+  "config": "29e1d0c6b6a259c581ae0fb9b5364dc3ca55cd675ed62051ea24365c0ae29ae9",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 2.4720118330000105,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-100000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 2,
+      "abstained": false,
+      "context_tokens": 49,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.008228667999986783,
+        "total_s": 0.015369220999986055
+      },
+      "cold_repeats_s": [
+        0.015373645000011038
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "2944",
+        "3721"
+      ],
+      "answer_digest": "2d65591fa17167786a328e6613c159a4caecd88a99c9535e653de68dc77331d8",
+      "claims": [
+        {
+          "text": "Owner: Omar",
+          "cites": [
+            "2944"
+          ]
+        },
+        {
+          "text": "Deadline: June 18",
+          "cites": [
+            "3721"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-100000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 36,
+      "llm_calls": 0,
+      "usage": {
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "total_tokens": 0
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.001195023999997602,
+        "total_s": 0.001920413000021881
+      },
+      "cold_repeats_s": [
+        0.0019241050000005089
+      ],
+      "warm_s": [],
+      "route": "explicit_evidence",
+      "ids": [
+        "654",
+        "2208"
+      ],
+      "answer_digest": "b5a6d71e1a34416d1e0b4d9ecd12e35a381c4b0d6c243cdfcef918ac64bc93bb",
+      "claims": [
+        {
+          "text": "Release gate: Maple",
+          "cites": [
+            "654",
+            "2208"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-100000.txt": {
+      "tokens": 100012,
+      "seconds": 8.402338401000009,
+      "cache_hit": false,
+      "turns": 4089,
+      "chunks": 815,
+      "graph_cache_hit": false,
+      "blocks": 136,
+      "links": 4075,
+      "source_sha256": "8021ce3c0e8993275655ad6bebdf85e6d754f1e8c394ec33641503185c9d7fe8",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5225.7578125
+}
