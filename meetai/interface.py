@@ -9,12 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def system_settings(system):
-    name = "meetai-release" if system == "meetai" else "baseline"
+    name = "meetai-current" if system == "meetai" else "baseline"
     return json.loads((ROOT / "configs" / (name + ".json")).read_text())
 
 
 def answer_request(index, question, models, cfg, cache=None, use_answer_cache=True):
     """Use meeting-specific handling only on requests where it adds source evidence."""
+    if cfg.get("topic_context"):
+        from .topic_qa import is_topic
+
+        if is_topic(question):
+            return answer(index, question, models, cfg, cache, use_answer_cache)
     if cfg.get("preserve_open_answers"):
         from .evidence_qa import ATTENDANCE, claimed_fields, explicit
 
