@@ -56,12 +56,13 @@ def row(title, value):
     return f'<div class="metric-row"><dt>{escape(title)}</dt><dd>{escape(str(value))}</dd></div>'
 
 
-def block(title, pairs):
+def block(title, pairs, host=None):
     cards = []
     for key, name, metrics in zip(SYSTEMS, NAMES, pairs, strict=True):
         rows = "".join(row(label, v) for label, v in metrics)
         cards.append(f'<div class="column {key}"><h4>{name}</h4><dl>{rows}</dl></div>')
-    return f'<div class="block"><h3>{escape(title)}</h3><div class="comparison">{"".join(cards)}</div></div>'
+    note = f'<p class="hardware">{escape(host_note(host))}</p>' if host else ""
+    return f'<div class="block"><h3>{escape(title)}</h3>{note}<div class="comparison">{"".join(cards)}</div></div>'
 
 
 def table(label, columns, rows):
@@ -78,6 +79,15 @@ def table(label, columns, rows):
 
 def pair(data, scope, field):
     return [data[scope][s][field] for s in SYSTEMS]
+
+
+def host_note(host):
+    ram = host["host_ram_mib"]
+    memory = f" · {gib(ram)} total host RAM" if ram is not None else ""
+    return (
+        f"{host['cpu']} · {host['cpus']} visible logical CPUs · "
+        f"{host['threads']} model threads{memory} · GPU offload {host['llama_cpp_gpu_layers']} layers"
+    )
 
 
 def indexed_metrics(row, reopened=False):
@@ -159,7 +169,7 @@ def quality_sections(score):
                 ]
             )
             rows.append(metrics)
-        sections.append(block(title, rows))
+        sections.append(block(title, rows, score["hardware"][scope]))
     return "".join(sections)
 
 
@@ -271,7 +281,7 @@ def query_sections(score):
                     ),
                 )
             )
-        results.append(block(title, groups))
+        results.append(block(title, groups, score["hardware"][scope]))
     return "".join(results)
 
 
@@ -464,7 +474,12 @@ def render():
     return Template(
         (ROOT / "scripts/dashboard_template.html").read_text(encoding="utf-8")
     ).substitute(
-        hardware=escape(f"{hardware['cpu']} · {hardware['threads']} threads"),
+        hardware=table(
+            "Hardware by cohort",
+            ("Cohort", "CPU and capacity"),
+            [(COHORTS[scope], host_note(hardware[scope])) for scope in COHORTS],
+        ),
+        scale_hardware=escape(host_note(hardware["scale"])),
         highlights="".join(
             f'<div class="highlight"><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>'
             for k, v in highlights

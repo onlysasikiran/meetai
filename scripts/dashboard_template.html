@@ -35,6 +35,8 @@ h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.12; letter-spacing: -.0
 h3 { font-size: 17px; letter-spacing: -.018em; }
 .caption, .note { color: var(--muted); margin-top: 7px; max-width: 100ch; }
 .note { font-size: 13px; }
+.hardware { margin-top: 3px; color: var(--muted); font-size: 12px; }
+#hardware table { min-width: 490px; }
 .comparison, .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .comparison { margin-top: 11px; }
 .block + .block { margin-top: 20px; }
@@ -90,11 +92,16 @@ footer a { display: inline-block; margin: 4px 14px 0 0; }
       </nav>
     </div>
     <h1>Performance dashboard</h1>
-    <p>$hardware. Both systems saw the same source transcripts and questions with the same Qwen, BGE and MiniLM weights and thread cap.</p>
+    <p>Standard RAG and MeetAI on identical transcripts and questions with the same Qwen, BGE and MiniLM weights. Each comparison pair ran on the same CPU host.</p>
   </div>
 </header>
 <main class="container">
   <dl class="highlights" aria-label="Key results">$highlights</dl>
+  <section id="hardware">
+    <h2>Benchmark hardware</h2>
+    <p class="caption">CPU-only inference. Qwen offloaded zero layers to GPU. ONNX encoders used CPUExecutionProvider. Reported RAM usage is resident memory of the benchmark process.</p>
+    $hardware
+  </section>
   <section id="quality">
     <h2>Answer quality</h2>
     <p class="caption">The 14-question follow-up includes four real topic questions and ten controlled questions. The separate real-topic cohort contains ten questions from five meetings. Correct abstention counts as a correct answer when a question has no supported answer.</p>
@@ -103,6 +110,7 @@ footer a { display: inline-block; margin: 4px 14px 0 0; }
   <section id="ingestion">
     <h2>First ingestion and reingestion</h2>
     <p class="caption">The largest original input contains 503,752 tokens and 20,000 turns. Both systems loaded the model before this timing. A turn is one source utterance before it is split into fragments.</p>
+    <p class="hardware">$scale_hardware</p>
     $ingestion
     <p class="note">Turns/s and tokens/s divide the source size by the measured index build time. For unchanged reingestion, the figures describe reopening an existing index and no turns are re-embedded. CPU-s sums work across all threads.</p>
   </section>
@@ -115,12 +123,13 @@ footer a { display: inline-block; margin: 4px 14px 0 0; }
   <section id="scale">
     <h2>Scale and file formats</h2>
     <p class="caption">At 20,019 tokens, TXT, Markdown and text-layer PDF reproduced each system’s own answers and evidence IDs. The scale suite asks the same two decision questions at each size.</p>
+    <p class="hardware">$scale_hardware</p>
     $scale
     $case_details
   </section>
   <section id="history">
     <h2>Earlier checkpoint results</h2>
-    <p class="caption">These results came from the previous host. Compare systems within a run when comparing latencies.</p>
+    <p class="caption">The earlier release and topic replays used an AMD EPYC 9V74 with six configured model threads and CPU-only inference. Earlier phase hardware is recorded alongside its raw measurements.</p>
     $history
   </section>
 </main>
