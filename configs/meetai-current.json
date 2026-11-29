@@ -30,5 +30,6 @@
   "qa_pack": "parent",
   "qa_contradiction": 0.65,
   "preserve_open_answers": true,
-  "topic_context": true
+  "topic_context": true,
+  "reuse_embeddings": true
 }

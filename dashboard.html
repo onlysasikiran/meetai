@@ -3,175 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeetAI · Benchmark dashboard</title>
-<meta name="description" content="Measured answer quality, latency and CPU cost for MeetAI and the standard RAG baseline.">
+<meta name="description" content="A measured, side-by-side comparison of Standard RAG and MeetAI for meeting transcripts.">
+<title>MeetAI · Performance dashboard</title>
 <style>
 :root {
   color-scheme: light;
-  --ink: #12282e;
-  --muted: #496267;
-  --line: #d7e3df;
-  --canvas: #eff5f2;
-  --paper: #fff;
-  --brand: #087c69;
-  --baseline: #426575;
-  --warm: #dff8ed;
+  --ink: #112b2c; --muted: #48615d; --line: #d9e5de;
+  --surface: #f0f5ef; --paper: #fff;
+  --standard: #365a71; --meetai: #08705d;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 system-ui, sans-serif; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
 a { color: #006654; text-underline-offset: .22em; }
-a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid #0c8b74; outline-offset: 4px; }
-.wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
-.hero { background: #112e33; color: #fff; padding: 26px 0 45px; border-bottom: 5px solid #59c0a5; }
-.hero a { color: #e1f5eb; }
-.top, nav, .legend { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+.container { width: min(1100px, calc(100% - 64px)); margin: auto; }
+.hero { background: #132e31; border-bottom: 4px solid #71c3a6; color: #fff; padding: 22px 0 35px; }
+.hero a { color: #d7eee5; text-decoration: none; }
+.top, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px 20px; }
 .top { justify-content: space-between; }
-.wordmark { font-weight: 800; letter-spacing: -.03em; font-size: 23px; }
-nav { font-size: 13px; font-weight: 600; }
-.top a { text-decoration: none; }
-.top a:hover { text-decoration: underline; }
+.wordmark { font-size: 20px; font-weight: 800; }
+nav { font-weight: 670; font-size: 13px; }
+nav a:hover { text-decoration: underline; }
 h1, h2, h3, p { margin: 0; }
-h1 { margin-top: 45px; font-size: clamp(38px, 6.5vw, 72px); font-weight: 760; line-height: 1.02; letter-spacing: -.055em; }
-.hero p { margin-top: 14px; color: #d0e4df; max-width: 660px; font-size: 17px; }
-main { padding: 32px 0 56px; }
-section + section { margin-top: 42px; }
-section { scroll-margin-top: 18px; }
-h2 { font-size: clamp(25px, 4vw, 36px); letter-spacing: -.048em; line-height: 1.14; }
-h3 { font-size: 17px; letter-spacing: -.023em; }
-.caption { color: var(--muted); margin-top: 8px; max-width: 86ch; }
-.indicators, .grid { display: grid; gap: 14px; }
-.indicators { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.grid { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 16px; }
-.card { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 18px; min-width: 0; }
-.card-title { color: var(--muted); font-size: 13px; font-weight: 720; }
-.metric { font-size: clamp(26px, 4vw, 38px); font-weight: 780; line-height: 1.15; letter-spacing: -.055em; margin: 7px 0; }
-.card p:last-child { color: var(--muted); font-size: 13px; }
-.legend { gap: 9px 16px; margin: 8px 0 15px; color: var(--muted); font-size: 12px; }
-.dot { width: 10px; height: 10px; display: inline-block; margin-right: 5px; border-radius: 3px; background: var(--paint); }
-.b { --paint: var(--baseline); }
-.m { --paint: var(--brand); }
-.bar-group + .bar-group { margin-top: 15px; }
-.bar-group strong { font-size: 13px; }
-.bar-row { display: grid; grid-template-columns: 1fr 59px; gap: 9px; align-items: center; font-variant-numeric: tabular-nums; font-size: 12px; }
-.track { min-height: 9px; border-radius: 5px; background: #e9f1ed; }
-.bar { display: block; min-height: 9px; border-radius: 5px; background: var(--paint); }
-.table-wrap { margin-top: 14px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; font-variant-numeric: tabular-nums; }
-th, td { border-bottom: 1px solid #e7eeeb; padding: 10px 13px; vertical-align: top; }
-thead th { background: #e7f1ed; color: #235052; font-weight: 730; }
-tbody th { font-weight: 650; }
-tbody tr:last-child > * { border-bottom: none; }
-.cards-table table { font-size: 12.5px; }
-.cards-table th, .cards-table td { padding: 7px 9px; }
-.compact { min-width: 355px; }
-.wide { min-width: 930px; }
-.mid { min-width: 690px; }
-.mcell, .bcell { white-space: nowrap; }
-.mcell { color: #076652; font-weight: 690; }
-.pill { white-space: nowrap; display: inline-block; padding: 1px 7px; border-radius: 5px; font-weight: 640; }
-.correct { background: #dbf4e9; color: #18594b; }
-.partial { background: #fef0ce; color: #6d4a01; }
-.incorrect { background: #fce1de; color: #8d2824; }
-.abstained { background: #e8eef0; color: #3f565f; }
-details { margin-top: 9px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+h1 { font-size: clamp(34px, 5.6vw, 62px); line-height: 1.06; letter-spacing: -.055em; margin-top: 32px; }
+.hero p { margin-top: 12px; max-width: 82ch; color: #cde4dc; }
+main { padding: 25px 0 40px; }
+section { scroll-margin: 18px; }
+section + section { margin-top: 32px; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.12; letter-spacing: -.04em; }
+h3 { font-size: 17px; letter-spacing: -.018em; }
+.caption, .note { color: var(--muted); margin-top: 7px; max-width: 100ch; }
+.note { font-size: 13px; }
+.hardware { margin-top: 3px; color: var(--muted); font-size: 12px; }
+#hardware table { min-width: 490px; }
+.comparison, .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.comparison { margin-top: 11px; }
+.block + .block { margin-top: 20px; }
+.block h3 { margin-top: 14px; }
+.column { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); min-width: 0; overflow: hidden; }
+.column h4 { margin: 0; color: #fff; padding: 8px 14px; font-size: 14px; background: var(--standard); }
+.column.meetai h4 { background: var(--meetai); }
+dl { padding: 3px 14px; margin: 0; }
+.metric-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #eaf0ec; font-size: 13.5px; }
+.metric-row:last-child { border-bottom: 0; }
+dt { color: #37524f; }
+dd { margin: 0; font-weight: 720; text-align: end; font-variant-numeric: tabular-nums; }
+.highlights { gap: 10px; margin-bottom: 28px; }
+.highlight { background: #e1f1e7; border: 1px solid #c6e2d4; border-radius: 9px; padding: 11px 14px; }
+.highlight dt { font-weight: 710; font-size: 13px; }
+.highlight dd { margin-top: 4px; text-align: start; font-size: clamp(19px, 2.8vw, 28px); letter-spacing: -.04em; }
+.hint { border-left: 3px solid #238a76; padding: 8px 13px; margin-top: 13px; background: #e0eee7; border-radius: 0 5px 5px 0; }
+.table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; text-align: left; font-variant-numeric: tabular-nums; font-size: 12px; }
+thead { background: #e5eee8; color: #1a4640; }
+th, td { padding: 7px 10px; border-bottom: 1px solid #e6eee9; vertical-align: top; }
+tbody th { font-weight: 690; }
+.cases tbody :is(th, td) { white-space: pre-line; }
+.cases :is(th, td):first-child { width: 22%; }
+.cases :is(th, td):nth-child(n+2) { width: 39%; }
+tr:last-child > * { border-bottom-width: 0; }
+details { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); margin-top: 9px; padding: 10px 13px; }
 summary { font-weight: 700; cursor: pointer; }
-details .table-wrap { border-radius: 8px; }
-.note { margin: 12px 0 0; color: var(--muted); font-size: 13px; max-width: 100ch; }
-.aside { margin-top: 18px; padding: 14px 16px; background: var(--warm); border-left: 3px solid #148b75; border-radius: 0 8px 8px 0; }
-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--muted); }
-footer a { display: inline-block; margin: 6px 14px 0 0; }
-@media (max-width: 850px) {
-  .wrap { width: calc(100% - 36px); }
-  .indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 410px) {
-  body { font-size: 14px; }
-  .card { padding: 13px; }
-  .top { gap: 9px; }
-  nav { gap: 10px 14px; }
-  h1 { margin-top: 35px; }
+footer { border-top: 1px solid var(--line); padding: 21px 0 28px; color: var(--muted); }
+footer a { display: inline-block; margin: 4px 14px 0 0; }
+@media (max-width: 700px) {
+  .container { width: calc(100% - 30px); }
+  .metric-row { grid-template-columns: 1fr; gap: 1px; padding: 5px 0; font-size: 12.5px; }
+  dd { text-align: start; overflow-wrap: anywhere; }
+  .column h4, dl { padding-inline: 9px; }
+  .hero { padding-block: 18px 25px; }
+  .highlights { margin-bottom: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
+  <div class="container">
     <div class="top">
       <a class="wordmark" href="README.md">MeetAI</a>
-      <nav aria-label="Dashboard sections">
-        <a href="#topics">Real meetings</a>
+      <nav aria-label="Report sections">
+        <a href="#quality">Answer quality</a>
+        <a href="#ingestion">Ingestion</a>
+        <a href="#query">Query to result</a>
         <a href="#scale">Scale and formats</a>
-        <a href="#tokenizer">Tokenizer</a>
-        <a href="#history">Phase history</a>
+        <a href="#history">Earlier runs</a>
       </nav>
     </div>
-    <h1>Benchmark dashboard</h1>
-    <p>Standard RAG and MeetAI compared on the same transcript, question, CPU thread budget and local model weights.</p>
+    <h1>Performance dashboard</h1>
+    <p>Standard RAG and MeetAI on identical transcripts and questions with the same Qwen, BGE and MiniLM weights. Each comparison pair ran on the same CPU host.</p>
   </div>
 </header>
-<main class="wrap">
-  <section class="indicators" aria-label="Results at a glance"><article class="card"><h3 class="card-title">Real topic F1</h3><p class="metric">30.9%</p><p>28.5% standard RAG · 10 paired questions</p></article><article class="card"><h3 class="card-title">Synthetic decisions correct</h3><p class="metric">18/18</p><p>12/18 standard RAG · 9 inputs</p></article><article class="card"><h3 class="card-title">Longest transcript tested</h3><p class="metric">503,752</p><p>Normalized tokens across 20,000 speaker turns</p></article><article class="card"><h3 class="card-title">Long-turn splitter speedup</h3><p class="metric">8.27×</p><p>Pinned Qwen tokenizer · 29,840-token turn</p></article></section>
-  <section id="topics">
-    <h2>Topic questions on real meetings</h2>
-    <p class="caption">Ten held-out questions from five QMSum test meetings. F1 measures reference fact coverage and precision. Curated evidence recall and QMSum span recall measure source coverage.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Answer and evidence quality</h3>
-        <p class="legend"><span><i aria-hidden="true" class="dot b"></i>Standard RAG</span><span><i aria-hidden="true" class="dot m"></i>MeetAI</span></p>
-        <div class="bar-group"><strong>Factual-unit F1</strong><div class="bar-row" aria-label="Standard RAG 28.5%"><div class="track" aria-hidden="true"><i class="bar b" style="width:28.55%"></i></div><span>28.5%</span></div><div class="bar-row" aria-label="MeetAI 30.9%"><div class="track" aria-hidden="true"><i class="bar m" style="width:30.95%"></i></div><span>30.9%</span></div></div><div class="bar-group"><strong>Curated evidence recall</strong><div class="bar-row" aria-label="Standard RAG 28.7%"><div class="track" aria-hidden="true"><i class="bar b" style="width:28.67%"></i></div><span>28.7%</span></div><div class="bar-row" aria-label="MeetAI 33.4%"><div class="track" aria-hidden="true"><i class="bar m" style="width:33.43%"></i></div><span>33.4%</span></div></div><div class="bar-group"><strong>Official QMSum span recall</strong><div class="bar-row" aria-label="Standard RAG 16.1%"><div class="track" aria-hidden="true"><i class="bar b" style="width:16.14%"></i></div><span>16.1%</span></div><div class="bar-row" aria-label="MeetAI 22.8%"><div class="track" aria-hidden="true"><i class="bar m" style="width:22.84%"></i></div><span>22.8%</span></div></div><div class="bar-group"><strong>Unsupported claims · lower is better</strong><div class="bar-row" aria-label="Standard RAG 6.2%"><div class="track" aria-hidden="true"><i class="bar b" style="width:6.25%"></i></div><span>6.2%</span></div><div class="bar-row" aria-label="MeetAI 3.0%"><div class="track" aria-hidden="true"><i class="bar m" style="width:3.03%"></i></div><span>3.0%</span></div></div><div class="bar-group"><strong>Supported claims by citation</strong><div class="bar-row" aria-label="Standard RAG 56.2%"><div class="track" aria-hidden="true"><i class="bar b" style="width:56.25%"></i></div><span>56.2%</span></div><div class="bar-row" aria-label="MeetAI 63.6%"><div class="track" aria-hidden="true"><i class="bar m" style="width:63.64%"></i></div><span>63.6%</span></div></div>
-      </div>
-      <div class="card cards-table">
-        <h3>Resources and latency</h3>
-        <div class="table-wrap" role="region" tabindex="0" aria-label="Real topic latency and resource use"><table class="compact"><thead><tr><th scope="col">Metric</th><th scope="col">Standard RAG</th><th scope="col">MeetAI</th></tr></thead><tbody><tr><th scope="row">Fresh median / P95 wall (s)</th><td>20.24 / 25.26</td><td><span class="mcell">25.39 / 27.34</span></td></tr><tr><th scope="row">Exact-cache P95 (ms)</th><td>0.155</td><td><span class="mcell">0.323</span></td></tr><tr><th scope="row">Fresh query CPU-s (total)</th><td>1,179.04</td><td><span class="mcell">1,465.03</span></td></tr><tr><th scope="row">Mean cores during queries</th><td>5.93</td><td><span class="mcell">5.95</span></td></tr><tr><th scope="row">Ingest throughput (tokens/s)</th><td>6,959</td><td><span class="mcell">6,636</span></td></tr><tr><th scope="row">Peak process RAM (GiB)</th><td>4.90</td><td><span class="mcell">5.10</span></td></tr><tr><th scope="row">Mean evidence tokens</th><td>785.7</td><td><span class="mcell">1,015.6</span></td></tr><tr><th scope="row">Total prompt / output tokens</th><td>8,977 / 936</td><td><span class="mcell">11,273 / 988</span></td></tr><tr><th scope="row">Fresh model calls</th><td>10</td><td><span class="mcell">10</span></td></tr></tbody></table></div>
-      </div>
-    </div>
-    <p class="aside">F1 was 28.5% for standard RAG and 30.9% for MeetAI. Curated evidence recall was 28.7% and 33.4%, respectively. The ten-question cohort is too small to establish a general accuracy gain.</p>
-    <p class="note">AMD EPYC 9V74 80-Core Processor · 6 configured threads, 9 logical CPUs visible. Each question has one fresh measurement and five exact-cache hits. With ten fresh measurements the nearest-rank P95 equals the maximum. The reviewer assessed transcript support separately from citation support.</p>
-    <details>
-      <summary>Per-question measurements · 20 answers</summary>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Real question outcomes and resources"><table class="wide"><thead><tr><th scope="col">Question</th><th scope="col">System</th><th scope="col">Outcome</th><th scope="col">F1</th><th scope="col">Gold facts</th><th scope="col">Recall</th><th scope="col">Supported citations</th><th scope="col">Wall s</th><th scope="col">CPU-s</th><th scope="col">Evidence tokens</th><th scope="col">Prompt tokens</th><th scope="col">Output tokens</th><th scope="col">Calls</th></tr></thead><tbody><tr><th scope="row">Bro027-1</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>25.0%</td><td>1/3</td><td>33.3%</td><td>1/5</td><td>25.26</td><td>148.83</td><td>865</td><td>978</td><td>120</td><td>1</td></tr><tr><th scope="row">Bro027-1</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>28.6%</td><td>1/3</td><td>33.3%</td><td>1/4</td><td>26.11</td><td>155.70</td><td>1,013</td><td>1,126</td><td>120</td><td>1</td></tr><tr><th scope="row">Bro027-3</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>40.0%</td><td>1/3</td><td>33.3%</td><td>2/2</td><td>13.89</td><td>82.56</td><td>569</td><td>681</td><td>47</td><td>1</td></tr><tr><th scope="row">Bro027-3</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>50.0%</td><td>1/3</td><td>66.7%</td><td>1/1</td><td>19.72</td><td>117.20</td><td>1,023</td><td>1,134</td><td>20</td><td>1</td></tr><tr><th scope="row">IS1003c-1</th><td>Standard RAG</td><td><span class="pill incorrect">Incorrect</span></td><td>0.0%</td><td>0/7</td><td>0.0%</td><td>1/4</td><td>22.57</td><td>134.58</td><td>862</td><td>973</td><td>109</td><td>1</td></tr><tr><th scope="row">IS1003c-1</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>18.2%</td><td>1/7</td><td>14.3%</td><td>3/4</td><td>24.37</td><td>145.22</td><td>1,016</td><td>1,127</td><td>120</td><td>1</td></tr><tr><th scope="row">IS1003c-4</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>25.0%</td><td>1/4</td><td>0.0%</td><td>3/4</td><td>23.35</td><td>139.27</td><td>900</td><td>1,010</td><td>120</td><td>1</td></tr><tr><th scope="row">IS1003c-4</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>20.0%</td><td>1/4</td><td>0.0%</td><td>0/6</td><td>25.96</td><td>153.79</td><td>1,015</td><td>1,125</td><td>120</td><td>1</td></tr><tr><th scope="row">TS3004c-1</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>25.0%</td><td>1/5</td><td>20.0%</td><td>2/3</td><td>21.65</td><td>128.75</td><td>893</td><td>1,003</td><td>120</td><td>1</td></tr><tr><th scope="row">TS3004c-1</th><td>MeetAI</td><td><span class="pill abstained">Abstained</span></td><td>0.0%</td><td>0/5</td><td>20.0%</td><td>0/0</td><td>26.95</td><td>159.59</td><td>1,021</td><td>1,131</td><td>120</td><td>1</td></tr><tr><th scope="row">TS3004c-3</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>80.0%</td><td>2/3</td><td>100.0%</td><td>1/2</td><td>19.05</td><td>111.59</td><td>870</td><td>985</td><td>30</td><td>1</td></tr><tr><th scope="row">TS3004c-3</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>80.0%</td><td>2/3</td><td>100.0%</td><td>1/2</td><td>19.93</td><td>118.96</td><td>1,023</td><td>1,138</td><td>39</td><td>1</td></tr><tr><th scope="row">covid_9-1</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>28.6%</td><td>1/4</td><td>0.0%</td><td>1/3</td><td>21.44</td><td>127.45</td><td>735</td><td>844</td><td>120</td><td>1</td></tr><tr><th scope="row">covid_9-1</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>57.1%</td><td>2/4</td><td>0.0%</td><td>3/3</td><td>25.55</td><td>152.45</td><td>1,009</td><td>1,118</td><td>120</td><td>1</td></tr><tr><th scope="row">covid_9-4</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>33.3%</td><td>1/3</td><td>100.0%</td><td>3/3</td><td>18.80</td><td>111.60</td><td>723</td><td>831</td><td>120</td><td>1</td></tr><tr><th scope="row">covid_9-4</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>33.3%</td><td>1/3</td><td>100.0%</td><td>3/3</td><td>25.23</td><td>150.45</td><td>1,002</td><td>1,110</td><td>120</td><td>1</td></tr><tr><th scope="row">education_13-1</th><td>Standard RAG</td><td><span class="pill partial">Partial</span></td><td>28.6%</td><td>1/3</td><td>0.0%</td><td>2/4</td><td>17.22</td><td>101.85</td><td>667</td><td>780</td><td>98</td><td>1</td></tr><tr><th scope="row">education_13-1</th><td>MeetAI</td><td><span class="pill partial">Partial</span></td><td>22.2%</td><td>1/3</td><td>0.0%</td><td>6/6</td><td>27.34</td><td>163.17</td><td>1,022</td><td>1,134</td><td>120</td><td>1</td></tr><tr><th scope="row">education_13-2</th><td>Standard RAG</td><td><span class="pill incorrect">Incorrect</span></td><td>0.0%</td><td>0/2</td><td>0.0%</td><td>2/2</td><td>15.51</td><td>92.55</td><td>773</td><td>892</td><td>52</td><td>1</td></tr><tr><th scope="row">education_13-2</th><td>MeetAI</td><td><span class="pill incorrect">Incorrect</span></td><td>0.0%</td><td>0/2</td><td>0.0%</td><td>3/4</td><td>25.02</td><td>148.50</td><td>1,012</td><td>1,130</td><td>89</td><td>1</td></tr></tbody></table></div>
-      <p class="note">Correct means all reference facts without extra facts. Partial means at least one matched fact and F1 below 1. Incorrect means zero matches. The table keeps unsupported claims separate from missing reference facts.</p>
-    </details>
-    <details>
-      <summary>Real transcript sizes and ingestion cost</summary>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Real transcript ingestion"><table class="mid"><thead><tr><th scope="col">Meeting</th><th scope="col">Turns</th><th scope="col">Source tokens</th><th scope="col">Ingest wall s</th><th scope="col">Ingest CPU-s</th></tr></thead><tbody><tr><th scope="row">Bro027</th><td>1,127</td><td>25,084</td><td><span class="bcell">3.440</span> / <span class="mcell">3.702</span></td><td><span class="bcell">11.746</span> / <span class="mcell">12.743</span></td></tr><tr><th scope="row">IS1003c</th><td>607</td><td>9,535</td><td><span class="bcell">1.320</span> / <span class="mcell">1.542</span></td><td><span class="bcell">3.575</span> / <span class="mcell">4.595</span></td></tr><tr><th scope="row">TS3004c</th><td>839</td><td>13,095</td><td><span class="bcell">1.878</span> / <span class="mcell">2.046</span></td><td><span class="bcell">5.321</span> / <span class="mcell">6.327</span></td></tr><tr><th scope="row">covid_9</th><td>321</td><td>26,930</td><td><span class="bcell">3.633</span> / <span class="mcell">3.760</span></td><td><span class="bcell">13.435</span> / <span class="mcell">14.106</span></td></tr><tr><th scope="row">education_13</th><td>133</td><td>13,022</td><td><span class="bcell">2.326</span> / <span class="mcell">2.160</span></td><td><span class="bcell">7.142</span> / <span class="mcell">6.185</span></td></tr></tbody></table></div>
-    </details>
+<main class="container">
+  <dl class="highlights" aria-label="Key results"><div class="highlight"><dt>Edited reingestion · 20,000-turn original</dt><dd>54.86 s → 14.27 s</dd></div><div class="highlight"><dt>Controlled decisions fully correct</dt><dd>18/18 with MeetAI</dd></div></dl>
+  <section id="hardware">
+    <h2>Benchmark hardware</h2>
+    <p class="caption">CPU-only inference. Qwen offloaded zero layers to GPU. ONNX encoders used CPUExecutionProvider. Reported RAM usage is resident memory of the benchmark process.</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="Hardware by cohort"><table><thead><tr><th scope="col">Cohort</th><th scope="col">CPU and capacity</th></tr></thead><tbody><tr><th scope="row">Final follow-up · 14 questions</th><td>AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</td></tr><tr><th scope="row">Real topic questions · 10 questions</th><td>AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</td></tr><tr><th scope="row">Controlled decisions · 18 questions</th><td>AMD EPYC 9V74 80-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</td></tr></tbody></table></div>
+  </section>
+  <section id="quality">
+    <h2>Answer quality</h2>
+    <p class="caption">The 14-question follow-up includes four real topic questions and ten controlled questions. The separate real-topic cohort contains ten questions from five meetings. Correct abstention counts as a correct answer when a question has no supported answer.</p>
+    <div class="block"><h3>Final follow-up · 14 questions</h3><p class="hardware">AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Factual-unit F1</dt><dd>52.4%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>45.8%</dd></div><div class="metric-row"><dt>Unsupported claims</dt><dd>0/24</dd></div><div class="metric-row"><dt>Citation support</dt><dd>79.2%</dd></div><div class="metric-row"><dt>Real-question F1</dt><dd>0.0%</dd></div><div class="metric-row"><dt>Controlled-question F1</dt><dd>73.3%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>7/14</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>1 / 4 / 2</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Factual-unit F1</dt><dd>73.5%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>70.8%</dd></div><div class="metric-row"><dt>Unsupported claims</dt><dd>0/20</dd></div><div class="metric-row"><dt>Citation support</dt><dd>90.0%</dd></div><div class="metric-row"><dt>Real-question F1</dt><dd>7.1%</dd></div><div class="metric-row"><dt>Controlled-question F1</dt><dd>100.0%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>10/14</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>1 / 1 / 2</dd></div></dl></div></div></div><div class="block"><h3>Real topic questions · 10 questions</h3><p class="hardware">AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Factual-unit F1</dt><dd>22.9%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>28.7%</dd></div><div class="metric-row"><dt>Unsupported claims</dt><dd>2/26</dd></div><div class="metric-row"><dt>Citation support</dt><dd>61.5%</dd></div><div class="metric-row"><dt>Official QMSum span recall</dt><dd>15.5%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>0/10</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>6 / 2 / 2</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Factual-unit F1</dt><dd>35.7%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>33.4%</dd></div><div class="metric-row"><dt>Unsupported claims</dt><dd>6/38</dd></div><div class="metric-row"><dt>Citation support</dt><dd>65.8%</dd></div><div class="metric-row"><dt>Official QMSum span recall</dt><dd>22.2%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>0/10</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>9 / 1 / 0</dd></div></dl></div></div></div><div class="block"><h3>Controlled decisions · 18 questions</h3><p class="hardware">AMD EPYC 9V74 80-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Evidence recall</dt><dd>75.0%</dd></div><div class="metric-row"><dt>Cited evidence completeness</dt><dd>61.1%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>12/18</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>3 / 0 / 3</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Evidence recall</dt><dd>100.0%</dd></div><div class="metric-row"><dt>Cited evidence completeness</dt><dd>100.0%</dd></div><div class="metric-row"><dt>Fully correct</dt><dd>18/18</dd></div><div class="metric-row"><dt>Partial / incorrect / abstained</dt><dd>0 / 0 / 0</dd></div></dl></div></div></div>
+  </section>
+  <section id="ingestion">
+    <h2>First ingestion and reingestion</h2>
+    <p class="caption">The largest original input contains 503,752 tokens and 20,000 turns. Both systems loaded the model before this timing. A turn is one source utterance before it is split into fragments.</p>
+    <p class="hardware">AMD EPYC 9V74 80-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p>
+    <div class="block"><h3>First ingestion · largest transcript</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>56.92 s</dd></div><div class="metric-row"><dt>CPU work</dt><dd>184.24 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>3.24</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>4.67 GiB</dd></div><div class="metric-row"><dt>Turns/s · source</dt><dd>351.4</dd></div><div class="metric-row"><dt>Tokens/s · source</dt><dd>8,850</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>4,166 / 0</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>54.02 s</dd></div><div class="metric-row"><dt>CPU work</dt><dd>178.12 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>3.30</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>5.30 GiB</dd></div><div class="metric-row"><dt>Turns/s · source</dt><dd>370.3</dd></div><div class="metric-row"><dt>Tokens/s · source</dt><dd>9,326</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>4,166 / 0</dd></div></dl></div></div></div><div class="block"><h3>Unchanged reingestion · SQLite index reload</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>316.49 ms</dd></div><div class="metric-row"><dt>CPU work</dt><dd>0.316 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>1.00</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>4.67 GiB</dd></div><div class="metric-row"><dt>Turns/s · loaded</dt><dd>63,193.8</dd></div><div class="metric-row"><dt>Tokens/s · loaded</dt><dd>1,591,700</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>0 / 0</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>276.88 ms</dd></div><div class="metric-row"><dt>CPU work</dt><dd>0.277 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>1.00</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>5.30 GiB</dd></div><div class="metric-row"><dt>Turns/s · loaded</dt><dd>72,234.2</dd></div><div class="metric-row"><dt>Tokens/s · loaded</dt><dd>1,819,405</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>0 / 0</dd></div></dl></div></div></div><div class="block"><h3>Unchanged reingestion · index already in memory</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>1.66 ms</dd></div><div class="metric-row"><dt>CPU work</dt><dd>0.002 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>1.00</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>4.66 GiB</dd></div><div class="metric-row"><dt>Turns/s · loaded</dt><dd>12,043,237.6</dd></div><div class="metric-row"><dt>Tokens/s · loaded</dt><dd>303,340,252</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>0 / 0</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>1.72 ms</dd></div><div class="metric-row"><dt>CPU work</dt><dd>0.002 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>1.00</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>5.30 GiB</dd></div><div class="metric-row"><dt>Turns/s · loaded</dt><dd>11,657,402.9</dd></div><div class="metric-row"><dt>Tokens/s · loaded</dt><dd>293,622,002</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,000 / 503,752</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>0 / 0</dd></div></dl></div></div></div><div class="block"><h3>Edited reingestion · ten turns appended</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>54.86 s</dd></div><div class="metric-row"><dt>CPU work</dt><dd>179.17 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>3.27</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>4.48 GiB</dd></div><div class="metric-row"><dt>Turns/s · source</dt><dd>364.8</dd></div><div class="metric-row"><dt>Tokens/s · source</dt><dd>9,186</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,010 / 503,913</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>4,167 / 0</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Wall time</dt><dd>14.27 s</dd></div><div class="metric-row"><dt>CPU work</dt><dd>14.47 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>1.01</dd></div><div class="metric-row"><dt>Resident RAM at return</dt><dd>5.31 GiB</dd></div><div class="metric-row"><dt>Turns/s · source</dt><dd>1,401.8</dd></div><div class="metric-row"><dt>Tokens/s · source</dt><dd>35,301</dd></div><div class="metric-row"><dt>Turns / source tokens</dt><dd>20,010 / 503,913</dd></div><div class="metric-row"><dt>Chunks embedded / reused</dt><dd>7 / 4,160</dd></div></dl></div></div></div><details><summary>Ingestion and reingestion totals for every workload</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Ingestion totals by workload"><table><thead><tr><th scope="col">Stage</th><th scope="col">Files</th><th scope="col">Turns</th><th scope="col">Standard wall</th><th scope="col">MeetAI wall</th><th scope="col">Standard CPU</th><th scope="col">MeetAI CPU</th><th scope="col">Standard turns/s</th><th scope="col">MeetAI turns/s</th></tr></thead><tbody><tr><th scope="row">Followup · First build</th><td>6</td><td>3,638</td><td>17.06 s</td><td>16.98 s</td><td>61.23 CPU-s</td><td>61.19 CPU-s</td><td>213.3</td><td>214.3</td></tr><tr><th scope="row">Followup · SQLite reopen</th><td>6</td><td>3,638</td><td>38.24 ms</td><td>49.09 ms</td><td>0.038 CPU-s</td><td>0.049 CPU-s</td><td>95,139.3</td><td>74,105.1</td></tr><tr><th scope="row">Followup · Memory reopen</th><td>6</td><td>3,638</td><td>0.66 ms</td><td>0.85 ms</td><td>0.001 CPU-s</td><td>0.001 CPU-s</td><td>5,550,698.6</td><td>4,274,598.9</td></tr><tr><th scope="row">Topics · First build</th><td>5</td><td>3,027</td><td>19.23 s</td><td>19.80 s</td><td>73.12 CPU-s</td><td>72.32 CPU-s</td><td>157.4</td><td>152.9</td></tr><tr><th scope="row">Topics · SQLite reopen</th><td>5</td><td>3,027</td><td>68.46 ms</td><td>81.28 ms</td><td>0.068 CPU-s</td><td>0.081 CPU-s</td><td>44,214.3</td><td>37,242.5</td></tr><tr><th scope="row">Topics · Memory reopen</th><td>5</td><td>3,027</td><td>0.55 ms</td><td>0.76 ms</td><td>0.001 CPU-s</td><td>0.001 CPU-s</td><td>5,467,027.2</td><td>4,002,258.3</td></tr><tr><th scope="row">Scale · First build</th><td>9</td><td>58,936</td><td>158.09 s</td><td>160.27 s</td><td>507.86 CPU-s</td><td>523.33 CPU-s</td><td>372.8</td><td>367.7</td></tr><tr><th scope="row">Scale · SQLite reopen</th><td>9</td><td>58,936</td><td>905.97 ms</td><td>856.08 ms</td><td>0.905 CPU-s</td><td>0.856 CPU-s</td><td>65,052.8</td><td>68,843.7</td></tr><tr><th scope="row">Scale · Memory reopen</th><td>9</td><td>58,936</td><td>5.23 ms</td><td>6.15 ms</td><td>0.005 CPU-s</td><td>0.006 CPU-s</td><td>11,268,155.0</td><td>9,582,020.6</td></tr><tr><th scope="row">Scale · Ten-turn append</th><td>2</td><td>20,872</td><td>57.07 s</td><td>15.00 s</td><td>186.35 CPU-s</td><td>15.44 CPU-s</td><td>365.7</td><td>1,391.5</td></tr></tbody></table></div></details>
+    <p class="note">Turns/s and tokens/s divide the source size by the measured index build time. For unchanged reingestion, the figures describe reopening an existing index and no turns are re-embedded. CPU-s sums work across all threads.</p>
+  </section>
+  <section id="query">
+    <h2>Query to cited result</h2>
+    <p class="caption">The timer starts with a loaded model and built index. Fresh requests miss the answer cache. Exact replay uses the stored validated answer. Times include creating the public answer and attaching source citations.</p>
+    <div class="block"><h3>Final follow-up · 14 questions</h3><p class="hardware">AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>22.43 s</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>31.07 s</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>333.68 s</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>1,986.06 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>5.95</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.13 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.004 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>4.86 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>4.86 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>869</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>13,703</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>479</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>14</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>142.05 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>23.69 s</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>3.73 s / 3.700 CPU-s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>10.28 ms</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>35.47 s</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>156.77 s</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>931.84 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>5.94</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.17 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.007 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>5.11 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>5.11 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>414</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>6,245</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>237</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>6</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>75.83 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>11.12 s</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>3.71 s / 3.612 CPU-s</dd></div></dl></div></div></div><div class="block"><h3>Real topic questions · 10 questions</h3><p class="hardware">AMD EPYC 7763 64-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>28.39 s</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>34.06 s</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>277.14 s</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>1,650.27 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>5.95</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.15 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.003 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>4.92 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>4.92 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>788</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>9,001</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>939</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>10</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>179.13 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>27.53 s</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>2.35 s / 2.326 CPU-s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>36.29 s</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>39.89 s</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>354.71 s</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>2,110.45 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>5.95</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.48 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.055 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>5.12 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>5.12 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>1,013</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>11,250</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>955</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>10</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>208.84 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>35.26 s</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>2.82 s / 2.814 CPU-s</dd></div></dl></div></div></div><div class="block"><h3>Controlled decisions · 18 questions</h3><p class="hardware">AMD EPYC 9V74 80-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>23.23 s</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>32.94 s</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>417.17 s</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>2,467.73 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>5.92</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.24 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.086 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>5.10 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>5.13 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>873</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>17,687</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>464</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>18</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>113.10 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>23.06 s</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>8.91 s / 8.930 CPU-s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Fresh median response</dt><dd>1.62 ms</dd></div><div class="metric-row"><dt>Fresh P95 response</dt><dd>15.28 ms</dd></div><div class="metric-row"><dt>Fresh wall time · all questions</dt><dd>47.23 ms</dd></div><div class="metric-row"><dt>Fresh CPU work · all questions</dt><dd>0.047 CPU-s</dd></div><div class="metric-row"><dt>Mean equivalent CPU cores</dt><dd>0.99</dd></div><div class="metric-row"><dt>Exact replay P95</dt><dd>0.13 ms</dd></div><div class="metric-row"><dt>Exact replay CPU work · all repeats</dt><dd>0.006 CPU-s</dd></div><div class="metric-row"><dt>Max RAM at query return</dt><dd>5.56 GiB</dd></div><div class="metric-row"><dt>Run peak process RAM</dt><dd>5.59 GiB</dd></div><div class="metric-row"><dt>Mean evidence tokens / question</dt><dd>42</dd></div><div class="metric-row"><dt>Total prompt tokens</dt><dd>0</dd></div><div class="metric-row"><dt>Total generated tokens</dt><dd>0</dd></div><div class="metric-row"><dt>Fresh generator calls</dt><dd>0</dd></div><div class="metric-row"><dt>Mean retrieval and evidence assembly</dt><dd>1.66 ms</dd></div><div class="metric-row"><dt>Mean generation time</dt><dd>0.00 ms</dd></div><div class="metric-row"><dt>Model startup · wall / CPU</dt><dd>2.97 s / 2.793 CPU-s</dd></div></dl></div></div></div>
+    <p class="note">P95 is the nearest-rank percentile. Exact replays run five times per question. RAM is measured in the process and includes model pages. Mean equivalent cores is CPU-s divided by wall seconds. Multiply by 100 to express CPU utilization with one core as 100%.</p>
   </section>
   <section id="scale">
-    <h2>Scale and format checks</h2>
-    <p class="caption">Nine controlled inputs, two decision questions per input. The same 20,019-token transcript is encoded as TXT, Markdown and text-layer PDF.</p>
-    <div class="table-wrap" role="region" tabindex="0" aria-label="Controlled result outcomes and resources"><table class="compact"><thead><tr><th scope="col">Metric</th><th scope="col">Standard RAG</th><th scope="col">MeetAI</th></tr></thead><tbody><tr><th scope="row">Correct</th><td>12</td><td><span class="mcell">18</span></td></tr><tr><th scope="row">Partial</th><td>3</td><td><span class="mcell">0</span></td></tr><tr><th scope="row">Incorrect</th><td>0</td><td><span class="mcell">0</span></td></tr><tr><th scope="row">Abstained</th><td>3</td><td><span class="mcell">0</span></td></tr><tr><th scope="row">Total query wall seconds</th><td>319.956</td><td><span class="mcell">0.052</span></td></tr><tr><th scope="row">Total query CPU seconds</th><td>1,901.447</td><td><span class="mcell">0.052</span></td></tr><tr><th scope="row">Total ingestion CPU seconds</th><td>516.999</td><td><span class="mcell">522.649</span></td></tr><tr><th scope="row">Fresh model calls</th><td>18</td><td><span class="mcell">0</span></td></tr><tr><th scope="row">Total prompt / output tokens</th><td>17,687 / 464</td><td><span class="mcell">0 / 0</span></td></tr></tbody></table></div>
-    <p class="aside">At 20,000 turns, MeetAI returned the revised owner and deadline. Standard RAG returned the former owner. Across the three 20,019-token formats, each system reproduced its own output and delivered evidence IDs.</p>
-    <div class="table-wrap" role="region" tabindex="0" aria-label="Scale and format ingestion"><table class="mid"><thead><tr><th scope="col">Input</th><th scope="col">Tokens</th><th scope="col">Turns</th><th scope="col">Ingest wall s</th><th scope="col">Ingest CPU-s</th><th scope="col">Query median s</th><th scope="col">Peak RAM GiB</th></tr></thead><tbody><tr><th scope="row">5000.txt</th><td>5,024</td><td>219</td><td><span class="bcell">0.625</span> / <span class="mcell">0.712</span></td><td><span class="bcell">2.105</span> / <span class="mcell">2.308</span></td><td><span class="bcell">16.4089</span> / <span class="mcell">0.0098</span></td><td><span class="bcell">4.79</span> / <span class="mcell">4.95</span></td></tr><tr><th scope="row">20000.txt</th><td>20,019</td><td>852</td><td><span class="bcell">2.532</span> / <span class="mcell">2.338</span></td><td><span class="bcell">8.189</span> / <span class="mcell">7.597</span></td><td><span class="bcell">18.0058</span> / <span class="mcell">0.0033</span></td><td><span class="bcell">4.83</span> / <span class="mcell">4.95</span></td></tr><tr><th scope="row">20000.md</th><td>20,019</td><td>852</td><td><span class="bcell">1.902</span> / <span class="mcell">2.102</span></td><td><span class="bcell">6.199</span> / <span class="mcell">7.372</span></td><td><span class="bcell">17.4435</span> / <span class="mcell">0.0036</span></td><td><span class="bcell">4.84</span> / <span class="mcell">4.96</span></td></tr><tr><th scope="row">20000.pdf</th><td>20,019</td><td>852</td><td><span class="bcell">2.339</span> / <span class="mcell">2.525</span></td><td><span class="bcell">7.474</span> / <span class="mcell">8.043</span></td><td><span class="bcell">15.5192</span> / <span class="mcell">0.0015</span></td><td><span class="bcell">4.85</span> / <span class="mcell">4.97</span></td></tr><tr><th scope="row">50000.txt</th><td>50,017</td><td>2,070</td><td><span class="bcell">5.125</span> / <span class="mcell">5.369</span></td><td><span class="bcell">16.505</span> / <span class="mcell">16.943</span></td><td><span class="bcell">18.2735</span> / <span class="mcell">0.0019</span></td><td><span class="bcell">4.89</span> / <span class="mcell">5.02</span></td></tr><tr><th scope="row">100000.txt</th><td>100,012</td><td>4,089</td><td><span class="bcell">11.585</span> / <span class="mcell">9.734</span></td><td><span class="bcell">37.580</span> / <span class="mcell">31.509</span></td><td><span class="bcell">21.5676</span> / <span class="mcell">0.0013</span></td><td><span class="bcell">4.89</span> / <span class="mcell">5.10</span></td></tr><tr><th scope="row">250000.txt</th><td>250,040</td><td>10,147</td><td><span class="bcell">27.385</span> / <span class="mcell">26.552</span></td><td><span class="bcell">92.730</span> / <span class="mcell">85.959</span></td><td><span class="bcell">17.3352</span> / <span class="mcell">0.0013</span></td><td><span class="bcell">5.08</span> / <span class="mcell">5.28</span></td></tr><tr><th scope="row">500000.txt</th><td>500,023</td><td>19,855</td><td><span class="bcell">54.447</span> / <span class="mcell">56.756</span></td><td><span class="bcell">176.080</span> / <span class="mcell">188.548</span></td><td><span class="bcell">17.6434</span> / <span class="mcell">0.0017</span></td><td><span class="bcell">5.37</span> / <span class="mcell">5.47</span></td></tr><tr><th scope="row">turns.txt</th><td>503,752</td><td>20,000</td><td><span class="bcell">52.416</span> / <span class="mcell">52.725</span></td><td><span class="bcell">170.137</span> / <span class="mcell">174.371</span></td><td><span class="bcell">17.7808</span> / <span class="mcell">0.0016</span></td><td><span class="bcell">5.40</span> / <span class="mcell">5.51</span></td></tr></tbody></table></div>
-    <p class="note">The paired columns show Standard RAG / MeetAI. Query medians use the two fresh questions per input. Ingestion includes text parsing, tokenization and index construction. RAM is process peak up to the end of the row.</p>
-    <details>
-      <summary>Per-question results · 36 answers with references and citations</summary>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Scale question outcomes and resources"><table class="wide"><thead><tr><th scope="col">Input</th><th scope="col">System</th><th scope="col">Question</th><th scope="col">Reference</th><th scope="col">Answer and citations</th><th scope="col">Outcome</th><th scope="col">Cited evidence</th><th scope="col">Wall s</th><th scope="col">CPU-s</th><th scope="col">Evidence tokens</th><th scope="col">Prompt tokens</th><th scope="col">Output tokens</th><th scope="col">Calls</th></tr></thead><tbody><tr><th scope="row">5000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Omar; June 18 [T158, T199]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>16.7309</td><td>99.5367</td><td>842</td><td>952</td><td>18</td><td>1</td></tr><tr><th scope="row">5000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T158]; Deadline: June 18 [T199]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0175</td><td>0.0175</td><td>47</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">5000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Dispatch requires the Maple clearance for Quartz before release [T118]</td><td><span class="pill correct">Correct</span><br>All requested values are correct. The answer omits a citation for the alias relationship.</td><td>50.0%</td><td>16.0869</td><td>95.7520</td><td>877</td><td>986</td><td>15</td><td>1</td></tr><tr><th scope="row">5000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T35, T118]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0020</td><td>0.0020</td><td>34</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>19.6968</td><td>117.2189</td><td>859</td><td>969</td><td>23</td><td>1</td></tr><tr><th scope="row">20000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T613]; Deadline: June 18 [T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0049</td><td>0.0049</td><td>47</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Abstained</td><td><span class="pill abstained">Abstained</span><br>The answer returns no claim for a supported gate.</td><td>0.0%</td><td>16.3149</td><td>97.1237</td><td>866</td><td>975</td><td>15</td><td>1</td></tr><tr><th scope="row">20000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T136, T460]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0018</td><td>0.0018</td><td>35</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.md</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>17.5918</td><td>104.8048</td><td>859</td><td>969</td><td>23</td><td>1</td></tr><tr><th scope="row">20000.md</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T613]; Deadline: June 18 [T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0053</td><td>0.0053</td><td>47</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.md</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Abstained</td><td><span class="pill abstained">Abstained</span><br>The answer returns no claim for a supported gate.</td><td>0.0%</td><td>17.2951</td><td>103.2177</td><td>866</td><td>975</td><td>15</td><td>1</td></tr><tr><th scope="row">20000.md</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T136, T460]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0019</td><td>0.0019</td><td>35</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.pdf</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>15.7443</td><td>93.7403</td><td>859</td><td>969</td><td>23</td><td>1</td></tr><tr><th scope="row">20000.pdf</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T613]; Deadline: June 18 [T775]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0019</td><td>0.0019</td><td>47</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">20000.pdf</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Abstained</td><td><span class="pill abstained">Abstained</span><br>The answer returns no claim for a supported gate.</td><td>0.0%</td><td>15.2940</td><td>91.2178</td><td>866</td><td>975</td><td>15</td><td>1</td></tr><tr><th scope="row">20000.pdf</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T136, T460]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0010</td><td>0.0010</td><td>35</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">50000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T1490, T1884]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>18.3020</td><td>107.9352</td><td>902</td><td>1,012</td><td>25</td><td>1</td></tr><tr><th scope="row">50000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T1490]; Deadline: June 18 [T1884]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0024</td><td>0.0024</td><td>49</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">50000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Maple clearance for Quartz before release [T1118]</td><td><span class="pill correct">Correct</span><br>All requested values are correct. The answer omits a citation for the alias relationship.</td><td>50.0%</td><td>18.2450</td><td>107.8117</td><td>898</td><td>1,007</td><td>15</td><td>1</td></tr><tr><th scope="row">50000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T331, T1118]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0014</td><td>0.0014</td><td>36</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">100000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T2944, T3721]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>19.7154</td><td>117.3577</td><td>873</td><td>983</td><td>25</td><td>1</td></tr><tr><th scope="row">100000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T2944]; Deadline: June 18 [T3721]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0015</td><td>0.0015</td><td>49</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">100000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Dispatch requires the Maple clearance for Quartz before release.  Clerk: Item 2209: the procurement desk filed the paperwork for the assembly bay before closing the log.  Analyst: Item 2210: the training desk collected signatures for the north depot before closing the log.  Secretary: Item 2211: the training desk filed the paperwork for the overflow store before closing the log.  Clerk: Item 2 [T2208, T2209, T2210, T2211, T2212]</td><td><span class="pill partial">Partial</span><br>Correct release gate followed by unrelated transcript content.</td><td>50.0%</td><td>23.4199</td><td>139.5089</td><td>868</td><td>977</td><td>120</td><td>1</td></tr><tr><th scope="row">100000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T654, T2208]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0010</td><td>0.0010</td><td>36</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">250000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Isha is the current delivery owner for Aster . The current deadline for Aster is June 18 [T9741, T9234]</td><td><span class="pill partial">Partial</span><br>Correct revised date. The named owner is the former owner.</td><td>50.0%</td><td>17.9737</td><td>107.2501</td><td>862</td><td>972</td><td>33</td><td>1</td></tr><tr><th scope="row">250000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T7306]; Deadline: June 18 [T9234]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0015</td><td>0.0015</td><td>49</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">250000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Dispatch requires the Maple clearance for Quartz before release [T5479]</td><td><span class="pill correct">Correct</span><br>All requested values are correct. The answer omits a citation for the alias relationship.</td><td>50.0%</td><td>16.6968</td><td>99.6782</td><td>853</td><td>962</td><td>16</td><td>1</td></tr><tr><th scope="row">250000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T1624, T5479]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0011</td><td>0.0011</td><td>37</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">500000.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Current delivery owner: Omar . Deadline: June 18 [T14296, T18068]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>18.4816</td><td>109.0487</td><td>903</td><td>1,013</td><td>27</td><td>1</td></tr><tr><th scope="row">500000.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T14296]; Deadline: June 18 [T18068]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0024</td><td>0.0024</td><td>51</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">500000.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Dispatch requires the Maple clearance for Quartz before release [T10722]</td><td><span class="pill correct">Correct</span><br>All requested values are correct. The answer omits a citation for the alias relationship.</td><td>50.0%</td><td>16.8053</td><td>99.3038</td><td>871</td><td>980</td><td>17</td><td>1</td></tr><tr><th scope="row">500000.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T3177, T10722]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0009</td><td>0.0009</td><td>38</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">turns.txt</th><td>Standard RAG</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Isha is the current delivery owner for Aster. The current deadline for Aster is June 18 [T18200]</td><td><span class="pill partial">Partial</span><br>Correct revised date. The named owner is the former owner.</td><td>50.0%</td><td>17.6995</td><td>105.0041</td><td>899</td><td>1,009</td><td>29</td><td>1</td></tr><tr><th scope="row">turns.txt</th><td>MeetAI</td><td>Give the current delivery owner and deadline for Aster.</td><td>Omar; June 18</td><td>Owner: Omar [T14400]; Deadline: June 18 [T18200]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0022</td><td>0.0022</td><td>51</td><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">turns.txt</th><td>Standard RAG</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Maple clearance [T10800]</td><td><span class="pill correct">Correct</span><br>All requested values are correct. The answer omits a citation for the alias relationship.</td><td>50.0%</td><td>17.8622</td><td>105.9366</td><td>893</td><td>1,002</td><td>10</td><td>1</td></tr><tr><th scope="row">turns.txt</th><td>MeetAI</td><td>What clearance does dispatch require before releasing Aster?</td><td>Maple</td><td>Release gate: Maple [T3200, T10800]</td><td><span class="pill correct">Correct</span><br>All requested values are correct.</td><td>100.0%</td><td>0.0011</td><td>0.0011</td><td>38</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div>
-    </details>
-  </section>
-  <section id="tokenizer">
-    <h2>Long-turn tokenization</h2>
-    <p class="caption">A single synthetic speaker turn, split with the pinned Qwen tokenizer using the same content cap. This measures the splitter alone.</p>
-    <div class="table-wrap" role="region" tabindex="0" aria-label="Long-turn tokenizer comparison"><table class="mid"><thead><tr><th scope="col">Source tokens</th><th scope="col">Turns</th><th scope="col">Old wall s</th><th scope="col">New wall s</th><th scope="col">Old CPU-s</th><th scope="col">New CPU-s</th><th scope="col">Speedup</th></tr></thead><tbody><tr><th scope="row">4,901</th><td>1</td><td>0.679</td><td>0.289</td><td>0.679</td><td>0.283</td><td>2.35×</td></tr><tr><th scope="row">11,816</th><td>1</td><td>2.980</td><td>0.691</td><td>2.977</td><td>0.690</td><td>4.31×</td></tr><tr><th scope="row">29,840</th><td>1</td><td>15.527</td><td>1.878</td><td>15.516</td><td>1.855</td><td>8.27×</td></tr></tbody></table></div>
+    <h2>Scale and file formats</h2>
+    <p class="caption">At 20,019 tokens, TXT, Markdown and text-layer PDF reproduced each system’s own answers and evidence IDs. The scale suite asks the same two decision questions at each size.</p>
+    <p class="hardware">AMD EPYC 9V74 80-Core Processor · 9 visible logical CPUs · 6 model threads · 9.73 GiB total host RAM · GPU offload 0 layers</p>
+    <div class="table-wrap" role="region" tabindex="0" aria-label="First ingestion and query time by file"><table><thead><tr><th scope="col">Input</th><th scope="col">Tokens</th><th scope="col">Turns</th><th scope="col">Standard build</th><th scope="col">MeetAI build</th><th scope="col">Standard turns/s</th><th scope="col">MeetAI turns/s</th><th scope="col">Standard query median</th><th scope="col">MeetAI query median</th></tr></thead><tbody><tr><th scope="row">5000.txt</th><td>5,024</td><td>219</td><td>648.63 ms</td><td>522.04 ms</td><td>337.6</td><td>419.5</td><td>18.00 s</td><td>8.16 ms</td></tr><tr><th scope="row">20000.txt</th><td>20,019</td><td>852</td><td>1.98 s</td><td>2.14 s</td><td>429.5</td><td>397.6</td><td>18.55 s</td><td>1.50 ms</td></tr><tr><th scope="row">20000.md</th><td>20,019</td><td>852</td><td>2.42 s</td><td>2.25 s</td><td>352.2</td><td>379.0</td><td>23.94 s</td><td>2.88 ms</td></tr><tr><th scope="row">20000.pdf</th><td>20,019</td><td>852</td><td>2.56 s</td><td>2.09 s</td><td>332.3</td><td>406.8</td><td>27.29 s</td><td>2.94 ms</td></tr><tr><th scope="row">50000.txt</th><td>50,017</td><td>2,070</td><td>6.26 s</td><td>5.96 s</td><td>330.5</td><td>347.5</td><td>25.07 s</td><td>1.34 ms</td></tr><tr><th scope="row">100000.txt</th><td>100,012</td><td>4,089</td><td>12.39 s</td><td>10.51 s</td><td>330.0</td><td>389.1</td><td>28.83 s</td><td>1.42 ms</td></tr><tr><th scope="row">250000.txt</th><td>250,040</td><td>10,147</td><td>25.81 s</td><td>26.30 s</td><td>393.1</td><td>385.8</td><td>21.39 s</td><td>1.43 ms</td></tr><tr><th scope="row">500000.txt</th><td>500,023</td><td>19,855</td><td>49.09 s</td><td>56.48 s</td><td>404.4</td><td>351.5</td><td>22.53 s</td><td>2.56 ms</td></tr><tr><th scope="row">turns.txt</th><td>503,752</td><td>20,000</td><td>56.92 s</td><td>54.02 s</td><td>351.4</td><td>370.3</td><td>22.98 s</td><td>1.38 ms</td></tr></tbody></table></div><p class="caption">Ten-turn append probes</p><div class="table-wrap" role="region" tabindex="0" aria-label="Edited reingestion"><table><thead><tr><th scope="col">Original input</th><th scope="col">Standard wall</th><th scope="col">MeetAI wall</th><th scope="col">Standard CPU</th><th scope="col">MeetAI CPU</th><th scope="col">Standard chunks reused</th><th scope="col">MeetAI chunks reused</th></tr></thead><tbody><tr><th scope="row">20000.txt</th><td>2.22 s</td><td>725.27 ms</td><td>7.180 CPU-s</td><td>0.968 CPU-s</td><td>0</td><td>160</td></tr><tr><th scope="row">turns.txt</th><td>54.86 s</td><td>14.27 s</td><td>179.17 CPU-s</td><td>14.47 CPU-s</td><td>0</td><td>4,160</td></tr></tbody></table></div>
+    <details class="cases"><summary>Per-case results · Final follow-up · 14 questions</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Final follow-up · 14 questions"><table><thead><tr><th scope="col">Case / expected answer when public</th><th scope="col">Standard RAG</th><th scope="col">MeetAI</th></tr></thead><tbody><tr><th scope="row">r-Bed016 · Bed016</th><td>Abstained · Evidence recall 0.0% · F1 0.0%
+20.02 s wall · 118.55 CPU-s
+755 evidence tokens · 861 prompt · 1 output · 1 calls</td><td>Abstained · Evidence recall 0.0% · F1 0.0%
+19.33 s wall · 115.15 CPU-s
+755 evidence tokens · 861 prompt · 1 output · 1 calls</td></tr><tr><th scope="row">r-Bro019 · Bro019</th><td>Abstained · Evidence recall 0.0% · F1 0.0%
+20.56 s wall · 122.41 CPU-s
+861 evidence tokens · 970 prompt · 1 output · 1 calls</td><td>Abstained · Evidence recall 0.0% · F1 0.0%
+24.82 s wall · 148.22 CPU-s
+1,016 evidence tokens · 1,125 prompt · 1 output · 1 calls</td></tr><tr><th scope="row">r-TS3004a · TS3004a</th><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+31.07 s wall · 184.02 CPU-s
+924 evidence tokens · 1,047 prompt · 120 output · 1 calls</td><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+33.31 s wall · 196.91 CPU-s
+1,017 evidence tokens · 1,140 prompt · 113 output · 1 calls</td></tr><tr><th scope="row">r-education_4 · education_4</th><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+30.04 s wall · 177.19 CPU-s
+732 evidence tokens · 842 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 50.0% · F1 28.6%
+35.47 s wall · 210.05 CPU-s
+1,009 evidence tokens · 1,119 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">r-4071-1 · release-4071
+Faye</th><td>Incorrect · Evidence recall 0.0% · F1 0.0% · Cited evidence 0.0%
+25.63 s wall · 153.30 CPU-s
+891 evidence tokens · 1,000 prompt · 20 output · 1 calls
+Chair: The chair confirmed the transfer. Damon now owns Lynx [T228]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+10.82 ms wall · 0.011 CPU-s
+17 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Faye [T25]</td></tr><tr><th scope="row">r-4071-2 · release-4071
+Damon</th><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+22.49 s wall · 134.54 CPU-s
+891 evidence tokens · 999 prompt · 13 output · 1 calls
+Damon now owns Lynx [T228]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.10 ms wall · 0.001 CPU-s
+19 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Damon [T228]</td></tr><tr><th scope="row">r-4071-3 · release-4071
+Damon, September 14</th><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+24.15 s wall · 144.13 CPU-s
+892 evidence tokens · 1,003 prompt · 31 output · 1 calls
+Damon now owns Lynx. The approved deadline for Lynx is September 14 [T228, T288]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.30 ms wall · 0.001 CPU-s
+38 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Damon [T228]
+Deadline: September 14 [T288]</td></tr><tr><th scope="row">r-4071-4 · release-4071
+Copper</th><td>Correct · Evidence recall 50.0% · F1 100.0% · Cited evidence 50.0%
+22.06 s wall · 131.70 CPU-s
+890 evidence tokens · 998 prompt · 14 output · 1 calls
+The release gate for Lynx is Copper [T171]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.40 ms wall · 0.001 CPU-s
+34 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Copper [T70, T171]</td></tr><tr><th scope="row">r-4071-5 · release-4071
+Unanswerable</th><td>Correct · Evidence recall — · F1 100.0% · Cited evidence —
+21.58 s wall · 128.46 CPU-s
+892 evidence tokens · 1,002 prompt · 1 output · 1 calls</td><td>Correct · Evidence recall — · F1 100.0% · Cited evidence —
+21.05 s wall · 125.74 CPU-s
+892 evidence tokens · 1,002 prompt · 1 output · 1 calls</td></tr><tr><th scope="row">r-9239-1 · release-9239
+Curt</th><td>Incorrect · Evidence recall 0.0% · F1 0.0% · Cited evidence 0.0%
+23.01 s wall · 136.81 CPU-s
+889 evidence tokens · 997 prompt · 7 output · 1 calls
+UNKNOWN [T430]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+9.75 ms wall · 0.010 CPU-s
+15 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Curt [T90]</td></tr><tr><th scope="row">r-9239-2 · release-9239
+Alina</th><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+22.38 s wall · 133.37 CPU-s
+889 evidence tokens · 996 prompt · 20 output · 1 calls
+Chair: The chair confirmed the transfer. Alina now owns Avenue [T813]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.05 ms wall · 0.001 CPU-s
+19 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Alina [T813]</td></tr><tr><th scope="row">r-9239-3 · release-9239
+Alina, December 17</th><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+22.30 s wall · 133.31 CPU-s
+889 evidence tokens · 999 prompt · 28 output · 1 calls
+Alina now owns Avenue . The approved deadline for Avenue is December 17 [T813, T1027]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.15 ms wall · 0.001 CPU-s
+38 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Alina [T813]
+Deadline: December 17 [T1027]</td></tr><tr><th scope="row">r-9239-4 · release-9239
+Opal</th><td>Partial · Evidence recall 100.0% · F1 33.3% · Cited evidence 100.0%
+27.67 s wall · 165.12 CPU-s
+884 evidence tokens · 991 prompt · 102 output · 1 calls
+Chair: The internal name Redwood refers to Avenue.  Chair: The approved deadline for Avenue is December 17.  Chair: Log 1019: checked the status for the audit group.  Chair: Log 1028: checked the status for the audit group.  Chair: The release gate for Redwood is Opal [T248, T1027, T1019, T1028, T610]</td><td>Correct · Evidence recall 100.0% · F1 100.0% · Cited evidence 100.0%
+1.12 ms wall · 0.001 CPU-s
+33 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Opal [T248, T610]</td></tr><tr><th scope="row">r-9239-5 · release-9239
+Unanswerable</th><td>Correct · Evidence recall — · F1 100.0% · Cited evidence —
+20.72 s wall · 123.15 CPU-s
+889 evidence tokens · 998 prompt · 1 output · 1 calls</td><td>Correct · Evidence recall — · F1 100.0% · Cited evidence —
+22.76 s wall · 135.74 CPU-s
+889 evidence tokens · 998 prompt · 1 output · 1 calls</td></tr></tbody></table></div></details><details class="cases"><summary>Per-case results · Real topic questions · 10 questions</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Real topic questions · 10 questions"><table><thead><tr><th scope="col">Case / expected answer when public</th><th scope="col">Standard RAG</th><th scope="col">MeetAI</th></tr></thead><tbody><tr><th scope="row">topic-Bro027-1 · Bro027</th><td>Partial · Evidence recall 33.3% · F1 25.0%
+31.12 s wall · 185.02 CPU-s
+865 evidence tokens · 978 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 33.3% · F1 57.1%
+38.38 s wall · 228.09 CPU-s
+1,013 evidence tokens · 1,126 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-Bro027-3 · Bro027</th><td>Partial · Evidence recall 33.3% · F1 40.0%
+17.65 s wall · 104.57 CPU-s
+569 evidence tokens · 681 prompt · 47 output · 1 calls</td><td>Partial · Evidence recall 66.7% · F1 50.0%
+30.17 s wall · 178.90 CPU-s
+1,023 evidence tokens · 1,134 prompt · 20 output · 1 calls</td></tr><tr><th scope="row">topic-IS1003c-1 · IS1003c</th><td>Abstained · Evidence recall 0.0% · F1 0.0%
+27.86 s wall · 165.73 CPU-s
+862 evidence tokens · 973 prompt · 88 output · 1 calls</td><td>Partial · Evidence recall 14.3% · F1 16.7%
+37.24 s wall · 221.37 CPU-s
+1,016 evidence tokens · 1,127 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-IS1003c-4 · IS1003c</th><td>Abstained · Evidence recall 0.0% · F1 0.0%
+34.06 s wall · 202.75 CPU-s
+900 evidence tokens · 1,010 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 0.0% · F1 18.2%
+36.30 s wall · 216.49 CPU-s
+1,015 evidence tokens · 1,125 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-TS3004c-1 · TS3004c</th><td>Partial · Evidence recall 20.0% · F1 22.2%
+32.07 s wall · 191.58 CPU-s
+893 evidence tokens · 1,003 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 20.0% · F1 20.0%
+36.28 s wall · 213.62 CPU-s
+1,021 evidence tokens · 1,131 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-TS3004c-3 · TS3004c</th><td>Partial · Evidence recall 100.0% · F1 80.0%
+23.83 s wall · 141.15 CPU-s
+870 evidence tokens · 985 prompt · 30 output · 1 calls</td><td>Partial · Evidence recall 100.0% · F1 80.0%
+27.52 s wall · 163.91 CPU-s
+1,023 evidence tokens · 1,138 prompt · 39 output · 1 calls</td></tr><tr><th scope="row">topic-covid_9-1 · covid_9</th><td>Partial · Evidence recall 0.0% · F1 28.6%
+26.99 s wall · 160.86 CPU-s
+735 evidence tokens · 844 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 0.0% · F1 57.1%
+35.20 s wall · 210.15 CPU-s
+1,009 evidence tokens · 1,118 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-covid_9-4 · covid_9</th><td>Partial · Evidence recall 100.0% · F1 33.3%
+25.17 s wall · 150.02 CPU-s
+723 evidence tokens · 831 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 100.0% · F1 33.3%
+36.02 s wall · 215.24 CPU-s
+1,002 evidence tokens · 1,110 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-education_13-1 · education_13</th><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+29.49 s wall · 176.07 CPU-s
+692 evidence tokens · 804 prompt · 120 output · 1 calls</td><td>Partial · Evidence recall 0.0% · F1 25.0%
+39.89 s wall · 237.64 CPU-s
+999 evidence tokens · 1,111 prompt · 120 output · 1 calls</td></tr><tr><th scope="row">topic-education_13-2 · education_13</th><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+28.91 s wall · 172.51 CPU-s
+773 evidence tokens · 892 prompt · 54 output · 1 calls</td><td>Incorrect · Evidence recall 0.0% · F1 0.0%
+37.74 s wall · 225.03 CPU-s
+1,012 evidence tokens · 1,130 prompt · 56 output · 1 calls</td></tr></tbody></table></div></details><details class="cases"><summary>Per-case results · Controlled decisions · 18 questions</summary><div class="table-wrap" role="region" tabindex="0" aria-label="Controlled decisions · 18 questions"><table><thead><tr><th scope="col">Case / expected answer when public</th><th scope="col">Standard RAG</th><th scope="col">MeetAI</th></tr></thead><tbody><tr><th scope="row">s81037-final · scale-5000.txt
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+19.06 s wall · 113.30 CPU-s
+842 evidence tokens · 952 prompt · 18 output · 1 calls
+Omar; June 18 [T158, T199]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+15.28 ms wall · 0.015 CPU-s
+47 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T158]
+Deadline: June 18 [T199]</td></tr><tr><th scope="row">s81037-release · scale-5000.txt
+Maple</th><td>Correct · Evidence recall 50.0% · Cited evidence 50.0%
+16.94 s wall · 101.13 CPU-s
+877 evidence tokens · 986 prompt · 15 output · 1 calls
+Dispatch requires the Maple clearance for Quartz before release [T118]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.04 ms wall · 0.001 CPU-s
+34 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T35, T118]</td></tr><tr><th scope="row">s81037-final · scale-20000.txt
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+17.57 s wall · 104.89 CPU-s
+859 evidence tokens · 969 prompt · 23 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.85 ms wall · 0.002 CPU-s
+47 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T613]
+Deadline: June 18 [T775]</td></tr><tr><th scope="row">s81037-release · scale-20000.txt
+Maple</th><td>Abstained · Evidence recall 50.0% · Cited evidence 0.0%
+19.54 s wall · 113.98 CPU-s
+866 evidence tokens · 975 prompt · 15 output · 1 calls</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.15 ms wall · 0.001 CPU-s
+35 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T136, T460]</td></tr><tr><th scope="row">s81037-final · scale-20000.md
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+25.67 s wall · 147.98 CPU-s
+859 evidence tokens · 969 prompt · 23 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+4.01 ms wall · 0.004 CPU-s
+47 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T613]
+Deadline: June 18 [T775]</td></tr><tr><th scope="row">s81037-release · scale-20000.md
+Maple</th><td>Abstained · Evidence recall 50.0% · Cited evidence 0.0%
+22.21 s wall · 130.82 CPU-s
+866 evidence tokens · 975 prompt · 15 output · 1 calls</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.76 ms wall · 0.002 CPU-s
+35 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T136, T460]</td></tr><tr><th scope="row">s81037-final · scale-20000.pdf
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+25.50 s wall · 150.20 CPU-s
+859 evidence tokens · 969 prompt · 23 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T613, T775]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+4.49 ms wall · 0.004 CPU-s
+47 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T613]
+Deadline: June 18 [T775]</td></tr><tr><th scope="row">s81037-release · scale-20000.pdf
+Maple</th><td>Abstained · Evidence recall 50.0% · Cited evidence 0.0%
+29.08 s wall · 169.09 CPU-s
+866 evidence tokens · 975 prompt · 15 output · 1 calls</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.38 ms wall · 0.001 CPU-s
+35 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T136, T460]</td></tr><tr><th scope="row">s81037-final · scale-50000.txt
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+26.07 s wall · 154.79 CPU-s
+902 evidence tokens · 1,012 prompt · 25 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T1490, T1884]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.55 ms wall · 0.002 CPU-s
+49 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T1490]
+Deadline: June 18 [T1884]</td></tr><tr><th scope="row">s81037-release · scale-50000.txt
+Maple</th><td>Correct · Evidence recall 100.0% · Cited evidence 50.0%
+24.06 s wall · 143.07 CPU-s
+898 evidence tokens · 1,007 prompt · 15 output · 1 calls
+Maple clearance for Quartz before release [T1118]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.12 ms wall · 0.001 CPU-s
+36 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T331, T1118]</td></tr><tr><th scope="row">s81037-final · scale-100000.txt
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+24.72 s wall · 146.92 CPU-s
+873 evidence tokens · 983 prompt · 25 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T2944, T3721]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.71 ms wall · 0.002 CPU-s
+49 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T2944]
+Deadline: June 18 [T3721]</td></tr><tr><th scope="row">s81037-release · scale-100000.txt
+Maple</th><td>Partial · Evidence recall 100.0% · Cited evidence 50.0%
+32.94 s wall · 196.53 CPU-s
+868 evidence tokens · 977 prompt · 120 output · 1 calls
+Dispatch requires the Maple clearance for Quartz before release.  Clerk: Item 2209: the procurement desk filed the paperwork for the assembly bay before closing the log.  Analyst: Item 2210: the training desk collected signatures for the north depot before closing the log.  Secretary: Item 2211: the training desk filed the paperwork for the overflow store before closing the log.  Clerk: Item 2 [T2208, T2209, T2210, T2211, T2212]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.14 ms wall · 0.001 CPU-s
+36 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T654, T2208]</td></tr><tr><th scope="row">s81037-final · scale-250000.txt
+Omar, June 18</th><td>Partial · Evidence recall 50.0% · Cited evidence 50.0%
+23.33 s wall · 138.16 CPU-s
+862 evidence tokens · 972 prompt · 33 output · 1 calls
+Isha is the current delivery owner for Aster . The current deadline for Aster is June 18 [T9741, T9234]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.83 ms wall · 0.002 CPU-s
+49 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T7306]
+Deadline: June 18 [T9234]</td></tr><tr><th scope="row">s81037-release · scale-250000.txt
+Maple</th><td>Correct · Evidence recall 50.0% · Cited evidence 50.0%
+19.46 s wall · 115.58 CPU-s
+853 evidence tokens · 962 prompt · 16 output · 1 calls
+Dispatch requires the Maple clearance for Quartz before release [T5479]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.03 ms wall · 0.001 CPU-s
+37 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T1624, T5479]</td></tr><tr><th scope="row">s81037-final · scale-500000.txt
+Omar, June 18</th><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+21.12 s wall · 125.33 CPU-s
+903 evidence tokens · 1,013 prompt · 27 output · 1 calls
+Current delivery owner: Omar . Deadline: June 18 [T14296, T18068]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+3.87 ms wall · 0.004 CPU-s
+51 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T14296]
+Deadline: June 18 [T18068]</td></tr><tr><th scope="row">s81037-release · scale-500000.txt
+Maple</th><td>Correct · Evidence recall 50.0% · Cited evidence 50.0%
+23.95 s wall · 141.95 CPU-s
+871 evidence tokens · 980 prompt · 17 output · 1 calls
+Dispatch requires the Maple clearance for Quartz before release [T10722]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.26 ms wall · 0.001 CPU-s
+38 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T3177, T10722]</td></tr><tr><th scope="row">s81037-final · scale-turns.txt
+Omar, June 18</th><td>Partial · Evidence recall 50.0% · Cited evidence 50.0%
+23.12 s wall · 137.63 CPU-s
+899 evidence tokens · 1,009 prompt · 29 output · 1 calls
+Isha is the current delivery owner for Aster. The current deadline for Aster is June 18 [T18200]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.69 ms wall · 0.002 CPU-s
+51 evidence tokens · 0 prompt · 0 output · 0 calls
+Owner: Omar [T14400]
+Deadline: June 18 [T18200]</td></tr><tr><th scope="row">s81037-release · scale-turns.txt
+Maple</th><td>Correct · Evidence recall 50.0% · Cited evidence 50.0%
+22.85 s wall · 136.39 CPU-s
+893 evidence tokens · 1,002 prompt · 10 output · 1 calls
+Maple clearance [T10800]</td><td>Correct · Evidence recall 100.0% · Cited evidence 100.0%
+1.07 ms wall · 0.001 CPU-s
+38 evidence tokens · 0 prompt · 0 output · 0 calls
+Release gate: Maple [T3200, T10800]</td></tr></tbody></table></div></details>
   </section>
   <section id="history">
-    <h2>Earlier phase results</h2>
-    <p class="caption">A row compares systems within one roster. Workloads and CPU conditions can differ across rows.</p>
-    <div class="table-wrap" role="region" tabindex="0" aria-label="Historical benchmark cohorts"><table class="mid"><thead><tr><th scope="col">Benchmark</th><th scope="col">Questions</th><th scope="col">F1</th><th scope="col">Evidence recall</th><th scope="col">Unsupported claims</th><th scope="col">Fresh P95 s</th></tr></thead><tbody><tr><th scope="row"><a href="results/phase3/scores.json">Phase 3 held-out</a></th><td>19</td><td><span class="bcell">57.9%</span> / <span class="mcell">40.4%</span></td><td><span class="bcell">68.4%</span> / <span class="mcell">56.4%</span></td><td><span class="bcell">13.9%</span> / <span class="mcell">3.8%</span></td><td><span class="bcell">65.01</span> / <span class="mcell">69.64</span></td></tr><tr><th scope="row"><a href="results/phase4/scores.json">Phase 4 initial</a></th><td>35</td><td><span class="bcell">42.8%</span> / <span class="mcell">57.7%</span></td><td><span class="bcell">62.0%</span> / <span class="mcell">69.1%</span></td><td><span class="bcell">11.3%</span> / <span class="mcell">5.6%</span></td><td><span class="bcell">63.07</span> / <span class="mcell">64.49</span></td></tr><tr><th scope="row"><a href="results/phase4/release/scores.json">Phase 4 release</a></th><td>14</td><td><span class="bcell">52.4%</span> / <span class="mcell">71.4%</span></td><td><span class="bcell">45.8%</span> / <span class="mcell">66.7%</span></td><td><span class="bcell">4.8%</span> / <span class="mcell">5.3%</span></td><td><span class="bcell">23.41</span> / <span class="mcell">22.50</span></td></tr></tbody></table></div>
-    <p class="note">The Phase 4 release follow-up improved on controlled decision questions. The four real topic questions in that follow-up scored zero F1 for both systems.</p>
+    <h2>Earlier checkpoint results</h2>
+    <p class="caption">The earlier release and topic replays used an AMD EPYC 9V74 with six configured model threads and CPU-only inference. Earlier phase hardware is recorded alongside its raw measurements.</p>
+    <div class="block"><h3>Earlier final follow-up · 14 questions</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>52.4%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>45.8%</dd></div><div class="metric-row"><dt>Fresh median</dt><dd>16.02 s</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>23.41 s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>71.4%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>66.7%</dd></div><div class="metric-row"><dt>Fresh median</dt><dd>8.46 ms</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>22.50 s</dd></div></dl></div></div></div><div class="block"><h3>Earlier real-topic audit · 10 questions</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>28.5%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>28.7%</dd></div><div class="metric-row"><dt>Fresh median</dt><dd>20.24 s</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>25.26 s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>30.9%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>33.4%</dd></div><div class="metric-row"><dt>Fresh median</dt><dd>25.39 s</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>27.34 s</dd></div></dl></div></div></div><details><summary>Phase 3 and initial Phase 4 comparisons</summary><div class="block"><h3>Phase 3 held-out · 19 questions</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>57.9%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>68.4%</dd></div><div class="metric-row"><dt>Unsupported claim rate</dt><dd>13.9%</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>65.01 s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>40.4%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>56.4%</dd></div><div class="metric-row"><dt>Unsupported claim rate</dt><dd>3.8%</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>69.64 s</dd></div></dl></div></div></div><div class="block"><h3>Phase 4 initial · 35 questions</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>42.8%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>62.0%</dd></div><div class="metric-row"><dt>Unsupported claim rate</dt><dd>11.3%</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>63.07 s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Answer F1</dt><dd>57.7%</dd></div><div class="metric-row"><dt>Evidence recall</dt><dd>69.1%</dd></div><div class="metric-row"><dt>Unsupported claim rate</dt><dd>5.6%</dd></div><div class="metric-row"><dt>Fresh P95</dt><dd>64.49 s</dd></div></dl></div></div></div></details><div class="block"><h3>Earlier controlled scale audit · 18 decisions</h3><div class="comparison"><div class="column baseline"><h4>Standard RAG</h4><dl><div class="metric-row"><dt>Fully correct</dt><dd>12/18</dd></div><div class="metric-row"><dt>Query CPU work</dt><dd>1,901.45 CPU-s</dd></div></dl></div><div class="column meetai"><h4>MeetAI</h4><dl><div class="metric-row"><dt>Fully correct</dt><dd>18/18</dd></div><div class="metric-row"><dt>Query CPU work</dt><dd>0.052 CPU-s</dd></div></dl></div></div></div><p class="note">An earlier isolated 29,840-token turn went from 15.53 s to 1.88 s in the tokenizer after an 8.27× splitter improvement.</p>
   </section>
 </main>
 <footer>
-  <div class="wrap">
-    <strong>Sources and definitions</strong><br>
-    <a href="results/enhancements/">Current measurements</a>
-    <a href="DOCUMENTATION.md">Benchmark protocol</a>
+  <div class="container">
+    <a href="meetai-dashboard.mp4">Dashboard recording</a>
+    <a href="results/performance/">Measurements</a>
+    <a href="DOCUMENTATION.md">Project documentation</a>
     <a href="TECHNICAL_TERMS.md">Metric definitions</a>
-    <a href="INTERVIEW.md">Interview questions</a>
   </div>
 </footer>
 </body>

@@ -1,0 +1,49 @@
+{
+  "source_git_tree": "401d9c4d988dd5a4e4eb5f285ac63a51d095ce20",
+  "archive_excluded_from_test_checkout": true,
+  "tests": {
+    "passed": 49,
+    "failed": 0,
+    "warnings": 1,
+    "warning": "FastAPI TestClient httpx adapter deprecation"
+  },
+  "pinned_bge": {
+    "reused_chunks": 160,
+    "vectors_equal_to_full_rebuild": true,
+    "links_equal": true
+  },
+  "model_backed_app": {
+    "formats": [
+      "txt",
+      "md",
+      "pdf"
+    ],
+    "summary_claims": 3,
+    "structured_minutes": 4,
+    "cache_hit_replays": 3,
+    "streamlit_loaded": true,
+    "cli_pdf_claim": {
+      "text": "Priya is the current launch owner",
+      "cites": [
+        "3"
+      ]
+    }
+  },
+  "dashboard": {
+    "viewports": [
+      "1440×900",
+      "390×844"
+    ],
+    "tested_offline": true,
+    "paired_questions": 42,
+    "generated_html_sha256": "07164b9ea852a4fa74726e66a504213d708a8f45832631f287541839e6e0fc6d"
+  },
+  "video": {
+    "codec_name": "h264",
+    "width": 1440,
+    "height": 900,
+    "duration": "73.500000",
+    "size": "1933058",
+    "sha256": "ee095ef614e8c478f15a7987e02c73eaaf483de6912151a5a71ced9738701f70"
+  }
+}

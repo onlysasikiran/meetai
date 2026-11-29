@@ -25,6 +25,7 @@ class MeetingService:
     def __init__(self):
         self.lock = Lock()
         self.model = None
+        self.previous_index = None
 
     def analyze(self, path, operation, question, system, trace):
         cfg = system_settings(system)
@@ -36,7 +37,10 @@ class MeetingService:
             CACHE.parent.mkdir(parents=True, exist_ok=True)
             cache = Cache(CACHE)
             try:
-                index = Index.build(path, self.model, cfg, cache)
+                index = Index.build(
+                    path, self.model, cfg, cache, previous=self.previous_index
+                )
+                self.previous_index = index
                 if operation == "extract":
                     from .minutes import whole_meeting
 

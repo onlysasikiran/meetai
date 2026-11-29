@@ -37,6 +37,10 @@ def answer_request(index, question, models, cfg, cache=None, use_answer_cache=Tr
 def public_result(result, index, trace=False):
     cited = {ref for claim in result["claims"] for ref in claim["cites"]}
     public = {key: result[key] for key in ("claims", "abstained", "llm_calls")}
+    cited_lines = (
+        index.lines[index.by_id[ref]]
+        for ref in sorted(cited, key=index.by_id.__getitem__)
+    )
     public["evidence"] = {
         line.id: {
             "turn": line.turn,
@@ -44,8 +48,7 @@ def public_result(result, index, trace=False):
             "text": line.text,
             **({"timestamp": line.timestamp} if line.timestamp else {}),
         }
-        for line in index.lines
-        if line.id in cited
+        for line in cited_lines
     }
     if "items" in result:
         public["items"] = result["items"]
@@ -54,6 +57,7 @@ def public_result(result, index, trace=False):
         public["validation"] = result.get("validation", result.get("rejected", []))
         public["delivered_ids"] = result.get("ids", [])
         public["timings"] = result.get("timings", {})
+        public["ingestion"] = index.ingest
     if "cache_hit" in result:
         public["cache_hit"] = result["cache_hit"]
     return public

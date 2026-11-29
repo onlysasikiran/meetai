@@ -49,6 +49,15 @@ Use `--system baseline` to compare the standard RAG on a question.
 
 </details>
 
+## Benchmark hardware
+
+| Current replay | CPU | Visible logical CPUs / model threads | Total host RAM | GPU used |
+| --- | --- | ---: | ---: | --- |
+| Final follow-up and real topic questions | AMD EPYC 7763 | 9 / 6 | 9.73 GiB | None |
+| Large transcripts and format checks | AMD EPYC 9V74 | 9 / 6 | 9.73 GiB | None |
+
+Each Standard RAG and MeetAI pair ran on the same host. Both used CPU inference with zero Qwen layers offloaded to GPU. Process RAM and CPU time are in the [benchmark dashboard](dashboard.html).
+
 ## Repository structure
 
 | Path | Purpose |
@@ -59,4 +68,4 @@ Use `--system baseline` to compare the standard RAG on a question.
 | [bench/](bench/) and [results/](results/) | Evaluation scripts and saved measurements |
 | [unneccessary files/](<unneccessary files/>) | Historical reports that the app does not require |
 
-[Full documentation and datasets](DOCUMENTATION.md) · [Results dashboard](dashboard.html) · [Interview questions](INTERVIEW.md) · [Technical terms](TECHNICAL_TERMS.md)
+[Full documentation and datasets](DOCUMENTATION.md) · [Results dashboard](dashboard.html) · [Dashboard recording](meetai-dashboard.mp4) · [Interview questions](INTERVIEW.md) · [Technical terms](TECHNICAL_TERMS.md)

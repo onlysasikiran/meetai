@@ -1,0 +1,100 @@
+{
+  "cohort": "Four development questions from Bed004, ES2002a, Bed002 and Bmr005. No replay-roster cases.",
+  "decision": "Keep the released topic answer route. The candidate shortened median latency but copied dialogue and omitted reference points.",
+  "variants": {
+    "prior": {
+      "maximum_evidence_tokens": 1024,
+      "mean_evidence_recall": 0.5,
+      "median_wall_s": 28.557609699500006,
+      "cases": [
+        {
+          "id": "qm-Bed004-3",
+          "evidence_recall": 1.0,
+          "wall_s": 27.504169474000037,
+          "usage": {
+            "prompt_tokens": 1133,
+            "completion_tokens": 34,
+            "total_tokens": 1167
+          }
+        },
+        {
+          "id": "qm-ES2002a-5",
+          "evidence_recall": 1.0,
+          "wall_s": 24.44049355300001,
+          "usage": {
+            "prompt_tokens": 1136,
+            "completion_tokens": 15,
+            "total_tokens": 1151
+          }
+        },
+        {
+          "id": "qm-Bed002-3",
+          "evidence_recall": 0.0,
+          "wall_s": 29.611049924999975,
+          "usage": {
+            "prompt_tokens": 1055,
+            "completion_tokens": 120,
+            "total_tokens": 1175
+          }
+        },
+        {
+          "id": "qm-Bmr005-4",
+          "evidence_recall": 0.0,
+          "wall_s": 32.57777305299999,
+          "usage": {
+            "prompt_tokens": 1131,
+            "completion_tokens": 120,
+            "total_tokens": 1251
+          }
+        }
+      ]
+    },
+    "focused": {
+      "maximum_evidence_tokens": 880,
+      "mean_evidence_recall": 0.5,
+      "median_wall_s": 23.403823921499963,
+      "cases": [
+        {
+          "id": "qm-Bed004-3",
+          "evidence_recall": 1.0,
+          "wall_s": 22.952423762999956,
+          "usage": {
+            "prompt_tokens": 1002,
+            "completion_tokens": 18,
+            "total_tokens": 1020
+          }
+        },
+        {
+          "id": "qm-ES2002a-5",
+          "evidence_recall": 1.0,
+          "wall_s": 22.632121170000005,
+          "usage": {
+            "prompt_tokens": 1006,
+            "completion_tokens": 19,
+            "total_tokens": 1025
+          }
+        },
+        {
+          "id": "qm-Bed002-3",
+          "evidence_recall": 0.0,
+          "wall_s": 30.910470051999937,
+          "usage": {
+            "prompt_tokens": 995,
+            "completion_tokens": 120,
+            "total_tokens": 1115
+          }
+        },
+        {
+          "id": "qm-Bmr005-4",
+          "evidence_recall": 0.0,
+          "wall_s": 23.85522407999997,
+          "usage": {
+            "prompt_tokens": 998,
+            "completion_tokens": 29,
+            "total_tokens": 1027
+          }
+        }
+      ]
+    }
+  }
+}

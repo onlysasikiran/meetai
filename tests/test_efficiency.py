@@ -66,3 +66,55 @@ def test_public_hearing_speaker_labels_preserve_turn_ids(tmp_path):
         (people[0], "Can you clarify the cost?"),
         (people[1], "It is 5 million euros."),
     ]
+
+
+def test_reingestion_reuses_only_identical_encoder_batches(tmp_path):
+    import numpy as np
+    from test_linked import Encoder, ModelsDouble
+
+    from meetai.interface import system_settings
+    from meetai.retrieval import Cache
+
+    class RecordingEncoder(Encoder):
+        batch_size = 8
+
+        def __init__(self):
+            self.calls = []
+
+        def run(self, items, pair=False):
+            self.calls += items
+            return super().run(items, pair)
+
+    cfg = dict(system_settings("meetai"), chunk_tokens=11)
+    models = ModelsDouble()
+    models.dense = RecordingEncoder()
+    path = tmp_path / "meeting.txt"
+    path.write_text(
+        "\n".join(
+            f"Sam: Agenda item {i} was reported and discussed." for i in range(24)
+        )
+    )
+    cache = Cache(tmp_path / "indexes.sqlite")
+    try:
+        initial = Index.build(path, models, cfg, cache)
+        models.dense.calls.clear()
+        identical = Index.build(path, models, cfg, cache, previous=initial)
+        assert identical.ingest["mode"] == "memory" and not models.dense.calls
+        assert initial.ingest["mode"] == "build" and identical.lines is initial.lines
+        assert Index.build(path, models, cfg, cache).ingest["mode"] == "disk"
+
+        path.write_text(
+            path.read_text() + "\nSam: The next discussion will begin tomorrow."
+        )
+        update = Index.build(path, models, cfg, cache, previous=initial)
+        embedded = update.ingest["embedded_chunks"]
+        assert 0 < embedded == len(models.dense.calls) < len(update.chunks)
+        assert update.ingest["reused_embedding_chunks"] + embedded == len(update.chunks)
+        rebuilt = Index.build(path, models, cfg)
+        np.testing.assert_array_equal(update.vectors, rebuilt.vectors)
+        assert update.key == rebuilt.key and update.links == rebuilt.links
+        changed_asset = dict(cfg, asset_id="new-weights")
+        changed = Index.build(path, models, changed_asset, previous=initial)
+        assert not changed.ingest["reused_embedding_chunks"]
+    finally:
+        cache.close()

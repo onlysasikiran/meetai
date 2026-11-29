@@ -3,6 +3,7 @@ import json
 import re
 import sqlite3
 from collections import Counter
+from copy import copy
 from dataclasses import asdict
 from math import log
 from time import perf_counter
@@ -18,6 +19,43 @@ def digest(value):
 
 def words(text):
     return re.findall(r"\w+", text.casefold())
+
+
+def source_key(path, cfg):
+    key = hashlib.sha256(path.read_bytes())
+    key.update(b"source-turns-v3")
+    if cfg.get("system") == "meetai":
+        key.update(b"timestamp-parser-v1")
+    settings = (
+        path.suffix.lower(),
+        cfg["chunk_tokens"],
+        cfg["asset_id"],
+        cfg["pipeline_version"],
+    )
+    key.update(repr(settings).encode())
+    return key.hexdigest()
+
+
+def embed_passages(encoder, passages, previous):
+    if previous is None:
+        return encoder.run(passages), 0
+    size = encoder.batch_size
+    # The quantized model can depend on the other inputs and padding in a batch.
+    # Reuse only an identical encoder batch, with the same order and length.
+    cached = {
+        tuple(previous.passages[i : i + size]): previous.vectors[i : i + size]
+        for i in range(0, len(previous.passages), size)
+    }
+    vectors, reused = [], 0
+    for i in range(0, len(passages), size):
+        batch = passages[i : i + size]
+        existing = cached.get(tuple(batch))
+        if existing is None:
+            vectors.append(encoder.run(batch))
+        else:
+            vectors.append(existing)
+            reused += len(batch)
+    return np.concatenate(vectors), reused
 
 
 class Cache:
@@ -47,27 +85,22 @@ class Index:
                 self.postings.setdefault(word, []).append((idx, freq))
 
     @classmethod
-    def build(cls, path, models, cfg, cache=None):
+    def build(cls, path, models, cfg, cache=None, *, previous=None, _source_key=None):
         if cls is Index and cfg.get("system") == "meetai":
             from .linked_index import LinkedIndex
 
-            return LinkedIndex.build(path, models, cfg, cache)
+            return LinkedIndex.build(path, models, cfg, cache, previous=previous)
         start = perf_counter()
-        raw = path.read_bytes()
         timed = cfg.get("system") == "meetai"
-        key = digest(
-            raw
-            + b"source-turns-v3"
-            + (b"timestamp-parser-v1" if timed else b"")
-            + repr(
-                (path.suffix.lower(), cfg["chunk_tokens"], cfg["asset_id"], cfg["pipeline_version"])
-            ).encode()
-        )
+        key = _source_key or source_key(path, cfg)
+        if not timed and previous is not None and previous.key == key:
+            return previous.reopen(start)
         row = (
             cache.db.execute("SELECT meta,vectors FROM indexes WHERE key=?", (key,)).fetchone()
             if cache
             else None
         )
+        reused = 0
         if row:
             meta = json.loads(row[0])
             lines = [Line(**x) for x in meta["lines"]]
@@ -82,8 +115,20 @@ class Index:
             count = len(models.tokens("\n".join(f"{s}: {t}" for s, t, *_ in turns)))
             lines = split_turns(turns, models.tokens, max(24, cfg["chunk_tokens"] - 16))
             chunks = make_chunks(lines, models.tokens, cfg["chunk_tokens"])
-            passages = ["\n".join(f"{lines[i].speaker}: {lines[i].text}" for i in c) for c in chunks]
-            vec = models.dense.run(passages)
+            passages = [
+                "\n".join(f"{lines[i].speaker}: {lines[i].text}" for i in c)
+                for c in chunks
+            ]
+            previous_for_embeddings = (
+                previous
+                if cfg.get("reuse_embeddings")
+                and previous is not None
+                and previous.embedding_asset == cfg["asset_id"]
+                else None
+            )
+            vec, reused = embed_passages(
+                models.dense, passages, previous_for_embeddings
+            )
             index = cls(lines, chunks, vec)
             if cache:
                 meta = {"lines": [asdict(x) for x in lines], "chunks": chunks, "tokens": count}
@@ -93,6 +138,8 @@ class Index:
                         (key, json.dumps(meta), vec.astype(np.float32).tobytes()),
                     )
         index.key, index.tokens = key, count
+        index.embedding_asset = cfg["asset_id"]
+        index.by_id = {line.id: i for i, line in enumerate(index.lines)}
         index.turn_parts = {}
         for line in index.lines:
             index.turn_parts.setdefault(line.turn, set()).add(line.id)
@@ -100,9 +147,27 @@ class Index:
             "tokens": count,
             "seconds": perf_counter() - start,
             "cache_hit": bool(row),
+            "mode": "disk" if row else "build",
+            "reused_embedding_chunks": reused,
+            "embedded_chunks": 0 if row else len(index.chunks) - reused,
             "turns": len(index.turn_parts),
             "chunks": len(index.chunks),
         }
+        return index
+
+    def reopen(self, start):
+        """Reuse an immutable index without changing another request's timings."""
+        index = copy(self)
+        index.ingest = {
+            **self.ingest,
+            "seconds": perf_counter() - start,
+            "cache_hit": True,
+            "mode": "memory",
+            "reused_embedding_chunks": 0,
+            "embedded_chunks": 0,
+        }
+        if "graph_cache_hit" in index.ingest:
+            index.ingest["graph_cache_hit"] = True
         return index
 
     def rank(self, question, models, cfg, query_vector=None):
