@@ -1,0 +1,92 @@
+[
+  {
+    "id": "el4-004-2",
+    "evidence_tokens": 897,
+    "prompt_fingerprint": "21d47e37e6763ea198248030a56a996c8c8f3da900bfb8d1274970ee0603489c",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-004-3",
+    "evidence_tokens": 455,
+    "prompt_fingerprint": "16bd055a9c012c56b16eddeb301ea32e576810caf2bb88a83d6f231458960d34",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-005-2",
+    "evidence_tokens": 891,
+    "prompt_fingerprint": "4b15ef89c175d5cd350156542616f7c74673cf4b9b64924b36841c55cbf5d9dc",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-005-3",
+    "evidence_tokens": 918,
+    "prompt_fingerprint": "816540aa03dd9ce75ca1b84f600d11574b2a1099a8a2e889f4ae50aeb7c4d75d",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-006-2",
+    "evidence_tokens": 539,
+    "prompt_fingerprint": "abd6ece90710ac12eea7db9af7dcb1ff21527cf18fbbdb2bd3388e33c481afa4",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-006-3",
+    "evidence_tokens": 894,
+    "prompt_fingerprint": "a9982cb88f800bc0c8a969ae3b85c0116745b08a679b2be1a90dae6062a3ff90",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-007-2",
+    "evidence_tokens": 878,
+    "prompt_fingerprint": "1abed55b3a773ed79b284e8b7d3ee57b729f107258b6dc6a7cf406df46a4bbe2",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-007-3",
+    "evidence_tokens": 933,
+    "prompt_fingerprint": "b2b8309053b03f3ccdf3e87958abcf5f021f7bac7749f741158636fb5a59eaf6",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-008-2",
+    "evidence_tokens": 886,
+    "prompt_fingerprint": "16881f1890ff5134ee4bae021a55e4a5d6570bbb632cfbb9561605f40afeb812",
+    "matches_standard": true
+  },
+  {
+    "id": "el4-008-3",
+    "evidence_tokens": 888,
+    "prompt_fingerprint": "121929d4c09966f2d89f4c9c79f5cb9914a8918ca3d12164720df6411c3139aa",
+    "matches_standard": true
+  },
+  {
+    "id": "qm4-Bed008",
+    "evidence_tokens": 890,
+    "prompt_fingerprint": "dc3f618e3ceccbcf8d08612c364e537e3c78e31c4c849d8cf9b51527118a80ad",
+    "matches_standard": true
+  },
+  {
+    "id": "qm4-Bmr014",
+    "evidence_tokens": 923,
+    "prompt_fingerprint": "7253107ae9ce6d3465ea7026a8befd97ef75bc5cfaee81dead13ee42214b170f",
+    "matches_standard": true
+  },
+  {
+    "id": "qm4-Bro004",
+    "evidence_tokens": 799,
+    "prompt_fingerprint": "dec89fa1236f8595fb221606629dd217ab1986337ed068d7b3b811b15d2e780d",
+    "matches_standard": true
+  },
+  {
+    "id": "qm4-ES2011a",
+    "evidence_tokens": 888,
+    "prompt_fingerprint": "513392b3c9747d08e049a4002700cee1745017aedf32b768732bd09ced966e25",
+    "matches_standard": true
+  },
+  {
+    "id": "qm4-IS1003a",
+    "evidence_tokens": 798,
+    "prompt_fingerprint": "790d6c75c2bc7785c156c230928cb3aaf9f0f35f801e2e8a39a205f7127c60ea",
+    "matches_standard": true
+  }
+]
