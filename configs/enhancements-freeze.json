@@ -1,0 +1,18 @@
+{
+  "created": "2026-11-29T09:45:19.375616+00:00",
+  "inputs": {
+    "meetai/interface.py": "3824ad32bd3f5de9f9f0fcb648de2c0b64e1ba5af2de9ef7d045b930f00a0779",
+    "meetai/topic_qa.py": "b38b4f43fdce2187246f3c0d416a1a08f509928266c82c5a5426aa41aca41f82",
+    "meetai/text.py": "a8183ae0b79ed817a3a46864e47c54bd13625e1dbd46f2fd81023109a5884ccb",
+    "meetai/retrieval.py": "2a748def102e6988f514059f9057067cffc6ea916b33483886b512c28f0bbe03",
+    "meetai/pipeline.py": "a55acffaea30505b2840b29d2c708f0c18cf9cb196b20cb463e58eccaea7fdcd",
+    "meetai/models.py": "3851d11bd5569e69d7a5554fb7b833d756714293de63a7f10814669be6d89cad",
+    "configs/meetai-current.json": "c36548382bcd753ecc6262e00395da9b7fb3e0c99a7ba2a3136df43178a8a91a",
+    "configs/baseline.json": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+    "configs/topic-audit-gold.json": "9736ce345607271043fe6e05b9074f85f42da4f1d2ac3e9c5bcc4c12cadea17f",
+    "configs/topic-audit-assets.json": "ab63a3382d55e70325ed69e599b0671d2638323b7ec736020ed5bf9857d3703f",
+    "bench/enhancements.py": "ffbe22ac06fe414a78916b6d5686854dbddaad065900c8b35b19051014a08664",
+    "requirements.lock": "5a3121533af59321fea55676c46bc542cb840ad0e1fbc425213c1cbe496d3619"
+  },
+  "scope": "Ten topic questions across five previously unused QMSum official test meetings and nine scale/format runs. Every host pair uses the same source, model bytes, parser, retrieval budget and output cap."
+}

@@ -1,0 +1,22 @@
+{
+  "Bro027": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/Bro027.json",
+    "sha256": "ba636d2f05985723663e72aa6c8c85bf9f1e8e50fa03790146dbbebc2d1419af"
+  },
+  "IS1003c": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/IS1003c.json",
+    "sha256": "1a3c18ed141f731763614eb93b616daef627516c9584cca5c4e18acdc494e558"
+  },
+  "TS3004c": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/TS3004c.json",
+    "sha256": "4000d632f2d2956956c5ba8e5448bcc829781b33e4ab3f89f1db29dc524a384c"
+  },
+  "covid_9": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/covid_9.json",
+    "sha256": "270347ed6d3fab99e4981a04997244c4b617c1ba26cbbfe12a0b34998d7ea8de"
+  },
+  "education_13": {
+    "url": "https://raw.githubusercontent.com/Yale-LILY/QMSum/83d7768c1f2b4dfeb091385d3dc7e239b8e5bb7e/data/ALL/test/education_13.json",
+    "sha256": "ee8b8b44e0d438c4280a15165148a9c52e3e278390af3a72aef1feb8e776dc60"
+  }
+}
