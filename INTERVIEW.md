@@ -66,7 +66,7 @@ I index the transcript, then pass a bounded selection of original evidence on ea
 
 ### 15. What can you claim as the main result?
 
-The Phase 4 release scored 71.4% F1 versus 52.4% for standard RAG on 14 cases, driven by controlled decisions. Both scored 0% on the four real QMSum cases in that run. On a later ten-question real topic cohort, MeetAI scored 30.9% versus 28.5% and raised curated evidence recall from 28.7% to 33.4%. Median fresh latency rose from 20.24 s to 25.39 s. I describe those numbers as results for these cohorts. [Saved Phase 4 scores](results/phase4/release/scores.json)
+The Phase 4 release scored 71.4% F1 versus 52.4% for standard RAG on 14 cases, driven by controlled decisions. Both scored 0% on the four real QMSum cases in that run. On a later ten-question real topic cohort, MeetAI scored 30.9% versus 28.5% and raised curated evidence recall from 28.7% to 33.4%. Median fresh latency rose from 20.24 s to 25.39 s. I describe those numbers as results for these cohorts. [Saved Phase 4 scores](results/reference/phase4/release/scores.json)
 
 ## Intermediate
 
@@ -162,15 +162,15 @@ Each completed batch has machine details, input fingerprints and output checksum
 
 ### 1. Why did Phase 3 MeetAI lose to standard RAG?
 
-Its smaller evidence packets dropped relevant parent dialogue. Its strict validator also removed supported answers. The same MeetAI generations scored 40.4% with validation and 55.4% after disabling that validator. The baseline scored 57.9% on the same roster. [Phase 3 ablations](results/phase3/scores.json)
+Its smaller evidence packets dropped relevant parent dialogue. Its strict validator also removed supported answers. The same MeetAI generations scored 40.4% with validation and 55.4% after disabling that validator. The baseline scored 57.9% on the same roster. [Phase 3 ablations](results/reference/phase3/scores.json)
 
 ### 2. What did you do when the bigger Phase 4 candidate still lost on some real cases?
 
-It won on the combined fresh roster, but open real cases outside attendance fell from 36.1% to 21.4% F1. I restored the standard answer route for open requests in the shipped release and verified input parity. The later topic experiment preserves the standard evidence before adding anything. [Phase 4 measurements](results/phase4/scores.json)
+It won on the combined fresh roster, but open real cases outside attendance fell from 36.1% to 21.4% F1. I restored the standard answer route for open requests in the shipped release and verified input parity. The later topic experiment preserves the standard evidence before adding anything. [Phase 4 measurements](results/reference/phase4/scores.json)
 
 ### 3. What proves the new topic path is an improvement?
 
-Use the new QMSum run to discuss answer F1, source support, evidence-group recall, official span recall and latency together. The code guarantees that existing standard IDs survive under the same cap. Actual answer gains depend on whether the added turns are helpful. [Latest measurements](results/enhancements/scores.json)
+Use the new QMSum run to discuss answer F1, source support, evidence-group recall, official span recall and latency together. The code guarantees that existing standard IDs survive under the same cap. Actual answer gains depend on whether the added turns are helpful. [Latest measurements](results/reference/enhancements/scores.json)
 
 ### 4. What if more retrieved text makes the model worse?
 
