@@ -49,3 +49,20 @@ def test_topic_context_extends_evidence_within_the_same_limit(tmp_path):
     output = answer_request(idx, question, models, cfg)
     assert output["trace"]["route"] == "topic_context"
     assert output["ids"] == ids and output["llm_calls"] == 1
+
+
+def test_public_hearing_speaker_labels_preserve_turn_ids(tmp_path):
+    from meetai.text import read_turns
+
+    path = tmp_path / "hearing.txt"
+    people = [
+        "Ms. Jane Verne (City Office, Ind.)",
+        "Hon. Alex Bai (Minister of Transit, Infrastructure, Housing, Community and Economic Development)",
+    ]
+    path.write_text(
+        f"{people[0]}: Can you clarify the cost?\n{people[1]}: It is 5 million euros.\n"
+    )
+    assert read_turns(path) == [
+        (people[0], "Can you clarify the cost?"),
+        (people[1], "It is 5 million euros."),
+    ]
