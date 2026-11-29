@@ -65,6 +65,8 @@ The comparison covers 19 questions on eight meetings. Seventeen have gold eviden
 
 ## Resume or rescore Phase 3
 
+Use the original Phase 3 checkpoint for these commands. [Phase 3 release](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)
+
 The dedicated [checkpoint folder](results/phase3/checkpoints) contains the measurements from each completed batch. A restart checks its manifest before scheduling work. The [hosted workflow](.github/workflows/phase3.yml) publishes each finished batch to the benchmark branch. Its artifacts supply a second recovery path. Only newly generated or changed answers need fresh review. The private key is needed only to inspect the archived source material.
 
 ~~~bash
@@ -92,3 +94,17 @@ python -m bench.phase4 --pending
 ```
 
 To reproduce a batch, run setup and use `.venv/bin/python -m bench.phase4 --batch BATCH_NAME`. The command skips an intact batch. A new answer fingerprint requires an updated review. Source transcripts and unredacted model predictions stay in the encrypted review packet. Phase 3 scripts and inputs can be replayed from its original checkpoint commit. [Phase 4 checkpoints](results/phase4/checkpoints) · [Phase 3 checkpoint](https://github.com/onlysasikiran/meetai/tree/0c6a8b8165c247495085fa77a132fe81d28b3f6e)
+
+### Shipped release after the audit
+
+The initial candidate comparison above and its 29 pairs retain the original Phase 4 configuration. The final interface uses the same scoped route and the standard RAG prompt, evidence and answer parser for open questions. The audit intercepts both calls on the 15 open-question comparison cases. For the follow-up, use four new QMSum test meetings, Bed016, Bro019, TS3004a and education_4, plus two controlled scenarios. The frozen plan records the five questions per controlled meeting. Both systems ran separately and sequentially on one hosted AMD CPU with six threads. The comparison reports fresh misses and five exact replays per question. [Release freeze](configs/phase4-release-freeze.json) · [Release measurements](results/phase4/release)
+
+The audit and fresh condition can be replayed in an isolated checkout. Hydrate the four checked source files and install the same pinned models. The scorer requires reviews for newly generated answer fingerprints.
+
+```bash
+.venv/bin/python -m bench.phase4_release --hydrate
+.venv/bin/python -m bench.phase4_release --audit-open
+.venv/bin/python -m bench.phase4_release --system baseline
+.venv/bin/python -m bench.phase4_release --system meetai
+.venv/bin/python -m bench.phase4_release --score
+```

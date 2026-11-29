@@ -17,3 +17,9 @@
 The review covered ingestion and fragment IDs, sparse and dense ranking, alias and chronology logic, claim validation, structured output, cache identity, API input handling, setup, container configuration, measurement fairness, and result reproducibility. Runtime and benchmark verification ran in separate hosted jobs. The qualitative output review was performed with system labels removed. It was one Work review pass.
 
 Models, datasets and dependencies are pinned with sources in [SOURCES.md](SOURCES.md). The API and UI launch on loopback in the local script. Docker exposes the UI on loopback. The SQLite index and exact answers persist on the local machine or in the named cache volume. PDF support uses an existing text layer.
+
+## Release correction and verification
+
+The initial comparison improved overall F1, but its new open-question answer filter reduced F1 from 36.1% to 21.4% on the 15 real non-attendance questions. The shipped interface dispatches open questions through the frozen standard answer path. Explicit speaker and decision requests retain the independently measured MeetAI route. Ambiguous scoped requests can fall back to model-based linked retrieval. A targeted release audit rebuilt the evidence and intercepted both generator calls. All 15 open questions used identical prompts and evidence IDs. The release also ran end-to-end on four new QMSum meetings and two new controlled scenarios. [Exact parity](results/phase4/release/standard-path-audit.json) · [Release results](results/phase4/release/scores.json)
+
+The Docker build and model-backed container request passed in the hosted audit. Local verification exercised the shipped CLI/API routing again after the correction. [Hosted test evidence](results/phase4/checkpoints/audit)
