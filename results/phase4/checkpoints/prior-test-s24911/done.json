@@ -1,0 +1,15 @@
+{
+  "batch": "prior-test-s24911",
+  "protocol": "a96ec9b40262199f602134e50b0344f54628b3bcb9b37dd79b2db33b972a8f21",
+  "order": [
+    "baseline",
+    "meetai"
+  ],
+  "workflow": "46203604582",
+  "source_commit": "867b6592c191811647f8f1af73eda8e8ab3a2ccf",
+  "files": {
+    "baseline.json": "22dbba8fa20b48f40df2e869027e9a545796788e0e60692c882135feb6b3c421",
+    "meetai.json": "e68262b46a7deaac6a75524d6ac639ceb6f82bcb50df4e8823e66bef694534bf",
+    "review.cms": "621cec644797aee9dd345390a6813d3629736916aa8eebec5e153dbd200059a8"
+  }
+}
