@@ -3,12 +3,30 @@
 import json
 from pathlib import Path
 
+from .pipeline import answer
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def system_settings(system):
-    name = "meetai-final" if system == "meetai" else "baseline"
+    name = "meetai-release" if system == "meetai" else "baseline"
     return json.loads((ROOT / "configs" / (name + ".json")).read_text())
+
+
+def answer_request(index, question, models, cfg, cache=None, use_answer_cache=True):
+    """Use meeting-specific handling only on requests where it adds source evidence."""
+    if cfg.get("preserve_open_answers"):
+        from .evidence_qa import ATTENDANCE, claimed_fields, explicit
+
+        attendance = ATTENDANCE.fullmatch(question.strip(" ?."))
+        focused = bool(claimed_fields(question) and index.focus(question))
+        can_list_speakers = attendance and explicit(index, question, (), set())
+        if not (focused or can_list_speakers):
+            baseline = dict(cfg, system="baseline", evidence_qa=False)
+            result = answer(index, question, models, baseline, cache, use_answer_cache)
+            result["trace"] = {"route": "standard_open_answer", "budget": cfg["budget"]}
+            return result
+    return answer(index, question, models, cfg, cache, use_answer_cache)
 
 
 def public_result(result, index, trace=False):

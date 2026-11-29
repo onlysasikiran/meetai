@@ -9,9 +9,9 @@ from typing import Annotated, Literal
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from pypdf.errors import PdfReadError
 
-from .interface import ROOT, public_result, system_settings
+from .interface import ROOT, answer_request, public_result, system_settings
 from .models import Models
-from .pipeline import answer, summarize
+from .pipeline import summarize
 from .retrieval import Cache, Index
 
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -44,7 +44,7 @@ class MeetingService:
                 elif operation == "summary":
                     result = summarize(index, self.model, cfg)
                 else:
-                    result = answer(index, question, self.model, cfg, cache)
+                    result = answer_request(index, question, self.model, cfg, cache)
                 return public_result(result, index, trace)
             finally:
                 cache.close()

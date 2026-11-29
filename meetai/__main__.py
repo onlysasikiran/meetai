@@ -2,9 +2,9 @@ import argparse
 import json
 from pathlib import Path
 
-from .interface import public_result, system_settings
+from .interface import answer_request, public_result, system_settings
 from .models import Models
-from .pipeline import answer, summarize
+from .pipeline import summarize
 from .retrieval import Cache, Index
 
 
@@ -57,7 +57,7 @@ def main():
         elif args.summary:
             result = summarize(idx, models, cfg)
         else:
-            result = answer(idx, args.ask, models, cfg, cache)
+            result = answer_request(idx, args.ask, models, cfg, cache)
         print(
             json.dumps(
                 public_result(result, idx, args.trace), indent=2, ensure_ascii=False
