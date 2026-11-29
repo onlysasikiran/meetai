@@ -35,6 +35,66 @@
         "outcome": "abstained",
         "reason": "The answer returns no claim for a supported gate."
       }
+    },
+    "scale-20000.pdf": {
+      "s81037-final": {
+        "digest": "7523c29de88691b3f62b0541b9b4caf95006e8e30932ea536b4317217f0d02af",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "outcome": "abstained",
+        "reason": "The answer returns no claim for a supported gate."
+      }
+    },
+    "scale-50000.txt": {
+      "s81037-final": {
+        "digest": "2f19ec354f6dc36a1ab5e3c81d13e9beedc258194d767b9332685443d6a5b3e9",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "c5c9e17b38fae4b620cbea151a657ef6eeacb87088331fc812b45222494a3772",
+        "outcome": "correct",
+        "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
+      }
+    },
+    "scale-100000.txt": {
+      "s81037-final": {
+        "digest": "dd8061a6ffa4429d67496bc0a2b6cd1da6a57b1f7ab5288015d1c991200494b9",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "e23eeb21ffd5efe6da274f8cacd302a591f9714b40dd3b002fe25206dec5a4a9",
+        "outcome": "partial",
+        "reason": "Correct release gate followed by unrelated transcript content."
+      }
+    },
+    "scale-250000.txt": {
+      "s81037-final": {
+        "digest": "44f920d9c481b74eb42819add0b3379a4af90f6ed5f4ba166db47083fc9b6b9c",
+        "outcome": "partial",
+        "reason": "Correct revised date. The named owner is the former owner."
+      },
+      "s81037-release": {
+        "digest": "5d04e77a005a2020ff85fc3d2a3ee0fc5f5485d360c89b737234c6614f27d38c",
+        "outcome": "correct",
+        "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
+      }
+    },
+    "scale-500000.txt": {
+      "s81037-final": {
+        "digest": "76959197a5f973600fa4477dba2de47f3a73b0ab25bfa5d639dab35d05188079",
+        "outcome": "correct",
+        "reason": "All requested values are correct."
+      },
+      "s81037-release": {
+        "digest": "612d4b10b927eda17032cd1ef3a2c1abbcf6c3789ad1550ad07ab9c93324815a",
+        "outcome": "correct",
+        "reason": "All requested values are correct. The answer omits a citation for the alias relationship."
+      }
     }
   },
   "meetai": {}
