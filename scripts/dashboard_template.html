@@ -3,175 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeetAI · Benchmark dashboard</title>
-<meta name="description" content="Measured answer quality, latency and CPU cost for MeetAI and the standard RAG baseline.">
+<meta name="description" content="A measured, side-by-side comparison of Standard RAG and MeetAI for meeting transcripts.">
+<title>MeetAI · Performance dashboard</title>
 <style>
 :root {
   color-scheme: light;
-  --ink: #12282e;
-  --muted: #496267;
-  --line: #d7e3df;
-  --canvas: #eff5f2;
-  --paper: #fff;
-  --brand: #087c69;
-  --baseline: #426575;
-  --warm: #dff8ed;
+  --ink: #112b2c; --muted: #48615d; --line: #d9e5de;
+  --surface: #f0f5ef; --paper: #fff;
+  --standard: #365a71; --meetai: #08705d;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--canvas); color: var(--ink); font: 15px/1.55 system-ui, sans-serif; }
+body { margin: 0; background: var(--surface); color: var(--ink); font: 15px/1.45 system-ui, sans-serif; }
 a { color: #006654; text-underline-offset: .22em; }
-a:hover { text-decoration-thickness: 2px; }
 a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px solid #0c8b74; outline-offset: 4px; }
-.wrap { width: min(1180px, calc(100% - 64px)); margin-inline: auto; }
-.hero { background: #112e33; color: #fff; padding: 26px 0 45px; border-bottom: 5px solid #59c0a5; }
-.hero a { color: #e1f5eb; }
-.top, nav, .legend { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+.container { width: min(1100px, calc(100% - 64px)); margin: auto; }
+.hero { background: #132e31; border-bottom: 4px solid #71c3a6; color: #fff; padding: 22px 0 35px; }
+.hero a { color: #d7eee5; text-decoration: none; }
+.top, nav { display: flex; align-items: baseline; flex-wrap: wrap; gap: 9px 20px; }
 .top { justify-content: space-between; }
-.wordmark { font-weight: 800; letter-spacing: -.03em; font-size: 23px; }
-nav { font-size: 13px; font-weight: 600; }
-.top a { text-decoration: none; }
-.top a:hover { text-decoration: underline; }
+.wordmark { font-size: 20px; font-weight: 800; }
+nav { font-weight: 670; font-size: 13px; }
+nav a:hover { text-decoration: underline; }
 h1, h2, h3, p { margin: 0; }
-h1 { margin-top: 45px; font-size: clamp(38px, 6.5vw, 72px); font-weight: 760; line-height: 1.02; letter-spacing: -.055em; }
-.hero p { margin-top: 14px; color: #d0e4df; max-width: 660px; font-size: 17px; }
-main { padding: 32px 0 56px; }
-section + section { margin-top: 42px; }
-section { scroll-margin-top: 18px; }
-h2 { font-size: clamp(25px, 4vw, 36px); letter-spacing: -.048em; line-height: 1.14; }
-h3 { font-size: 17px; letter-spacing: -.023em; }
-.caption { color: var(--muted); margin-top: 8px; max-width: 86ch; }
-.indicators, .grid { display: grid; gap: 14px; }
-.indicators { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.grid { grid-template-columns: 1fr 1fr; align-items: start; margin-top: 16px; }
-.card { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: 18px; min-width: 0; }
-.card-title { color: var(--muted); font-size: 13px; font-weight: 720; }
-.metric { font-size: clamp(26px, 4vw, 38px); font-weight: 780; line-height: 1.15; letter-spacing: -.055em; margin: 7px 0; }
-.card p:last-child { color: var(--muted); font-size: 13px; }
-.legend { gap: 9px 16px; margin: 8px 0 15px; color: var(--muted); font-size: 12px; }
-.dot { width: 10px; height: 10px; display: inline-block; margin-right: 5px; border-radius: 3px; background: var(--paint); }
-.b { --paint: var(--baseline); }
-.m { --paint: var(--brand); }
-.bar-group + .bar-group { margin-top: 15px; }
-.bar-group strong { font-size: 13px; }
-.bar-row { display: grid; grid-template-columns: 1fr 59px; gap: 9px; align-items: center; font-variant-numeric: tabular-nums; font-size: 12px; }
-.track { min-height: 9px; border-radius: 5px; background: #e9f1ed; }
-.bar { display: block; min-height: 9px; border-radius: 5px; background: var(--paint); }
-.table-wrap { margin-top: 14px; overflow-x: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 13px; }
-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; font-variant-numeric: tabular-nums; }
-th, td { border-bottom: 1px solid #e7eeeb; padding: 10px 13px; vertical-align: top; }
-thead th { background: #e7f1ed; color: #235052; font-weight: 730; }
-tbody th { font-weight: 650; }
-tbody tr:last-child > * { border-bottom: none; }
-.cards-table table { font-size: 12.5px; }
-.cards-table th, .cards-table td { padding: 7px 9px; }
-.compact { min-width: 355px; }
-.wide { min-width: 930px; }
-.mid { min-width: 690px; }
-.mcell, .bcell { white-space: nowrap; }
-.mcell { color: #076652; font-weight: 690; }
-.pill { white-space: nowrap; display: inline-block; padding: 1px 7px; border-radius: 5px; font-weight: 640; }
-.correct { background: #dbf4e9; color: #18594b; }
-.partial { background: #fef0ce; color: #6d4a01; }
-.incorrect { background: #fce1de; color: #8d2824; }
-.abstained { background: #e8eef0; color: #3f565f; }
-details { margin-top: 9px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+h1 { font-size: clamp(34px, 5.6vw, 62px); line-height: 1.06; letter-spacing: -.055em; margin-top: 32px; }
+.hero p { margin-top: 12px; max-width: 82ch; color: #cde4dc; }
+main { padding: 25px 0 40px; }
+section { scroll-margin: 18px; }
+section + section { margin-top: 32px; }
+h2 { font-size: clamp(24px, 3.4vw, 34px); line-height: 1.12; letter-spacing: -.04em; }
+h3 { font-size: 17px; letter-spacing: -.018em; }
+.caption, .note { color: var(--muted); margin-top: 7px; max-width: 100ch; }
+.note { font-size: 13px; }
+.comparison, .highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.comparison { margin-top: 11px; }
+.block + .block { margin-top: 20px; }
+.block h3 { margin-top: 14px; }
+.column { border: 1px solid var(--line); border-radius: 10px; background: var(--paper); min-width: 0; overflow: hidden; }
+.column h4 { margin: 0; color: #fff; padding: 8px 14px; font-size: 14px; background: var(--standard); }
+.column.meetai h4 { background: var(--meetai); }
+dl { padding: 3px 14px; margin: 0; }
+.metric-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 5px 0; border-bottom: 1px solid #eaf0ec; font-size: 13.5px; }
+.metric-row:last-child { border-bottom: 0; }
+dt { color: #37524f; }
+dd { margin: 0; font-weight: 720; text-align: end; font-variant-numeric: tabular-nums; }
+.highlights { gap: 10px; margin-bottom: 28px; }
+.highlight { background: #e1f1e7; border: 1px solid #c6e2d4; border-radius: 9px; padding: 11px 14px; }
+.highlight dt { font-weight: 710; font-size: 13px; }
+.highlight dd { margin-top: 4px; text-align: start; font-size: clamp(19px, 2.8vw, 28px); letter-spacing: -.04em; }
+.hint { border-left: 3px solid #238a76; padding: 8px 13px; margin-top: 13px; background: #e0eee7; border-radius: 0 5px 5px 0; }
+.table-wrap { overflow-x: auto; margin-top: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 720px; text-align: left; font-variant-numeric: tabular-nums; font-size: 12px; }
+thead { background: #e5eee8; color: #1a4640; }
+th, td { padding: 7px 10px; border-bottom: 1px solid #e6eee9; vertical-align: top; }
+tbody th { font-weight: 690; }
+.cases tbody :is(th, td) { white-space: pre-line; }
+.cases :is(th, td):first-child { width: 22%; }
+.cases :is(th, td):nth-child(n+2) { width: 39%; }
+tr:last-child > * { border-bottom-width: 0; }
+details { border: 1px solid var(--line); border-radius: 8px; background: var(--paper); margin-top: 9px; padding: 10px 13px; }
 summary { font-weight: 700; cursor: pointer; }
-details .table-wrap { border-radius: 8px; }
-.note { margin: 12px 0 0; color: var(--muted); font-size: 13px; max-width: 100ch; }
-.aside { margin-top: 18px; padding: 14px 16px; background: var(--warm); border-left: 3px solid #148b75; border-radius: 0 8px 8px 0; }
-footer { border-top: 1px solid var(--line); padding: 26px 0 34px; color: var(--muted); }
-footer a { display: inline-block; margin: 6px 14px 0 0; }
-@media (max-width: 850px) {
-  .wrap { width: calc(100% - 36px); }
-  .indicators { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid { grid-template-columns: 1fr; }
-}
-@media (max-width: 410px) {
-  body { font-size: 14px; }
-  .card { padding: 13px; }
-  .top { gap: 9px; }
-  nav { gap: 10px 14px; }
-  h1 { margin-top: 35px; }
+footer { border-top: 1px solid var(--line); padding: 21px 0 28px; color: var(--muted); }
+footer a { display: inline-block; margin: 4px 14px 0 0; }
+@media (max-width: 700px) {
+  .container { width: calc(100% - 30px); }
+  .metric-row { grid-template-columns: 1fr; gap: 1px; padding: 5px 0; font-size: 12.5px; }
+  dd { text-align: start; overflow-wrap: anywhere; }
+  .column h4, dl { padding-inline: 9px; }
+  .hero { padding-block: 18px 25px; }
+  .highlights { margin-bottom: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 <header class="hero">
-  <div class="wrap">
+  <div class="container">
     <div class="top">
       <a class="wordmark" href="README.md">MeetAI</a>
-      <nav aria-label="Dashboard sections">
-        <a href="#topics">Real meetings</a>
+      <nav aria-label="Report sections">
+        <a href="#quality">Answer quality</a>
+        <a href="#ingestion">Ingestion</a>
+        <a href="#query">Query to result</a>
         <a href="#scale">Scale and formats</a>
-        <a href="#tokenizer">Tokenizer</a>
-        <a href="#history">Phase history</a>
+        <a href="#history">Earlier runs</a>
       </nav>
     </div>
-    <h1>Benchmark dashboard</h1>
-    <p>Standard RAG and MeetAI compared on the same transcript, question, CPU thread budget and local model weights.</p>
+    <h1>Performance dashboard</h1>
+    <p>$hardware. Both systems saw the same source transcripts and questions with the same Qwen, BGE and MiniLM weights and thread cap.</p>
   </div>
 </header>
-<main class="wrap">
-  <section class="indicators" aria-label="Results at a glance">$indicators</section>
-  <section id="topics">
-    <h2>Topic questions on real meetings</h2>
-    <p class="caption">Ten held-out questions from five QMSum test meetings. F1 measures reference fact coverage and precision. Curated evidence recall and QMSum span recall measure source coverage.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Answer and evidence quality</h3>
-        <p class="legend"><span><i aria-hidden="true" class="dot b"></i>Standard RAG</span><span><i aria-hidden="true" class="dot m"></i>MeetAI</span></p>
-        $bars
-      </div>
-      <div class="card cards-table">
-        <h3>Resources and latency</h3>
-        $topic_summary
-      </div>
-    </div>
-    <p class="aside">$topic_finding</p>
-    <p class="note">$host_note Each question has one fresh measurement and five exact-cache hits. With ten fresh measurements the nearest-rank P95 equals the maximum. The reviewer assessed transcript support separately from citation support.</p>
-    <details>
-      <summary>Per-question measurements · 20 answers</summary>
-      $topic_rows
-      <p class="note">Correct means all reference facts without extra facts. Partial means at least one matched fact and F1 below 1. Incorrect means zero matches. The table keeps unsupported claims separate from missing reference facts.</p>
-    </details>
-    <details>
-      <summary>Real transcript sizes and ingestion cost</summary>
-      $topic_sources
-    </details>
+<main class="container">
+  <dl class="highlights" aria-label="Key results">$highlights</dl>
+  <section id="quality">
+    <h2>Answer quality</h2>
+    <p class="caption">The 14-question follow-up includes four real topic questions and ten controlled questions. The separate real-topic cohort contains ten questions from five meetings. Correct abstention counts as a correct answer when a question has no supported answer.</p>
+    $quality
+  </section>
+  <section id="ingestion">
+    <h2>First ingestion and reingestion</h2>
+    <p class="caption">The largest original input contains 503,752 tokens and 20,000 turns. Both systems loaded the model before this timing. A turn is one source utterance before it is split into fragments.</p>
+    $ingestion
+    <p class="note">Turns/s and tokens/s divide the source size by the measured index build time. For unchanged reingestion, the figures describe reopening an existing index and no turns are re-embedded. CPU-s sums work across all threads.</p>
+  </section>
+  <section id="query">
+    <h2>Query to cited result</h2>
+    <p class="caption">The timer starts with a loaded model and built index. Fresh requests miss the answer cache. Exact replay uses the stored validated answer. Times include creating the public answer and attaching source citations.</p>
+    $query
+    <p class="note">P95 is the nearest-rank percentile. Exact replays run five times per question. RAM is measured in the process and includes model pages. Mean equivalent cores is CPU-s divided by wall seconds. Multiply by 100 to express CPU utilization with one core as 100%.</p>
   </section>
   <section id="scale">
-    <h2>Scale and format checks</h2>
-    <p class="caption">Nine controlled inputs, two decision questions per input. The same 20,019-token transcript is encoded as TXT, Markdown and text-layer PDF.</p>
-    $scale_summary
-    <p class="aside">$scale_finding</p>
-    $scale_sources
-    <p class="note">The paired columns show Standard RAG / MeetAI. Query medians use the two fresh questions per input. Ingestion includes text parsing, tokenization and index construction. RAM is process peak up to the end of the row.</p>
-    <details>
-      <summary>Per-question results · 36 answers with references and citations</summary>
-      $scale_rows
-    </details>
-  </section>
-  <section id="tokenizer">
-    <h2>Long-turn tokenization</h2>
-    <p class="caption">A single synthetic speaker turn, split with the pinned Qwen tokenizer using the same content cap. This measures the splitter alone.</p>
-    $tokenizer
+    <h2>Scale and file formats</h2>
+    <p class="caption">At 20,019 tokens, TXT, Markdown and text-layer PDF reproduced each system’s own answers and evidence IDs. The scale suite asks the same two decision questions at each size.</p>
+    $scale
+    $case_details
   </section>
   <section id="history">
-    <h2>Earlier phase results</h2>
-    <p class="caption">A row compares systems within one roster. Workloads and CPU conditions can differ across rows.</p>
+    <h2>Earlier checkpoint results</h2>
+    <p class="caption">These results came from the previous host. Compare systems within a run when comparing latencies.</p>
     $history
-    <p class="note">The Phase 4 release follow-up improved on controlled decision questions. The four real topic questions in that follow-up scored zero F1 for both systems.</p>
   </section>
 </main>
 <footer>
-  <div class="wrap">
-    <strong>Sources and definitions</strong><br>
-    <a href="results/enhancements/">Current measurements</a>
-    <a href="DOCUMENTATION.md">Benchmark protocol</a>
+  <div class="container">
+    <a href="meetai-dashboard.mp4">Dashboard recording</a>
+    <a href="results/performance/">Measurements</a>
+    <a href="DOCUMENTATION.md">Project documentation</a>
     <a href="TECHNICAL_TERMS.md">Metric definitions</a>
-    <a href="INTERVIEW.md">Interview questions</a>
   </div>
 </footer>
 </body>

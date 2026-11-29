@@ -1,410 +1,483 @@
-"""Build the static report using the recorded results and reviewed outcomes."""
+"""Build the static report from the committed performance measurements."""
 
 import argparse
 import json
-from collections import Counter
 from html import escape
 from pathlib import Path
-from statistics import median
+from statistics import mean, median
 from string import Template
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results/enhancements"
+RESULTS = ROOT / "results/performance"
 SYSTEMS = ("baseline", "meetai")
 NAMES = ("Standard RAG", "MeetAI")
-OUTCOMES = ("correct", "partial", "incorrect", "abstained")
+COHORTS = {
+    "followup": "Final follow-up · 14 questions",
+    "topics": "Real topic questions · 10 questions",
+    "scale": "Controlled decisions · 18 questions",
+}
 
 
 def load(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
 
-def pct(value):
+def percent(value):
     return "—" if value is None else f"{value:.1%}"
 
 
-def num(value, decimals=0):
-    return f"{value:,.{decimals}f}"
+def number(value, digits=0):
+    return f"{value:,.{digits}f}"
 
 
-def table(label, columns, rows, width="compact"):
+def seconds(value):
+    if value < 1:
+        return f"{value * 1000:.2f} ms"
+    return f"{value:,.2f} s"
+
+
+def cpu_seconds(value):
+    return f"{value:,.3f} CPU-s" if value < 10 else f"{value:,.2f} CPU-s"
+
+
+def gib(mib):
+    return f"{mib / 1024:.2f} GiB"
+
+
+def format_metrics(data, metrics):
+    return [(label, formatter(data[key])) for label, key, formatter in metrics]
+
+
+def metrics_pair(scores, metrics):
+    return [format_metrics(s, metrics) for s in scores]
+
+
+def row(title, value):
+    return f'<div class="metric-row"><dt>{escape(title)}</dt><dd>{escape(str(value))}</dd></div>'
+
+
+def block(title, pairs):
+    cards = []
+    for key, name, metrics in zip(SYSTEMS, NAMES, pairs, strict=True):
+        rows = "".join(row(label, v) for label, v in metrics)
+        cards.append(f'<div class="column {key}"><h4>{name}</h4><dl>{rows}</dl></div>')
+    return f'<div class="block"><h3>{escape(title)}</h3><div class="comparison">{"".join(cards)}</div></div>'
+
+
+def table(label, columns, rows):
     headers = "".join(f'<th scope="col">{escape(col)}</th>' for col in columns)
     body = []
     for first, *cells in rows:
-        values = "".join(f"<td>{cell}</td>" for cell in cells)
-        body.append(f'<tr><th scope="row">{first}</th>{values}</tr>')
+        values = "".join(f"<td>{escape(str(cell))}</td>" for cell in cells)
+        body.append(f'<tr><th scope="row">{escape(str(first))}</th>{values}</tr>')
     return (
         f'<div class="table-wrap" role="region" tabindex="0" aria-label="{escape(label)}">'
-        f'<table class="{width}"><thead><tr>{headers}</tr></thead><tbody>'
-        + "".join(body)
-        + "</tbody></table></div>"
+        f"<table><thead><tr>{headers}</tr></thead><tbody>{''.join(body)}</tbody></table></div>"
     )
 
 
-def pair(values):
-    b, m = values
-    return f'<span class="bcell">{b}</span> / <span class="mcell">{m}</span>'
+def pair(data, scope, field):
+    return [data[scope][s][field] for s in SYSTEMS]
 
 
-def comparison(label, rows):
-    rows = [(title, a, f'<span class="mcell">{b}</span>') for title, a, b in rows]
-    return table(label, ("Metric", *NAMES), rows)
+def indexed_metrics(row, reopened=False):
+    scope = "loaded" if reopened else "source"
+    return [
+        ("Wall time", seconds(row["wall_s"])),
+        ("CPU work", cpu_seconds(row["cpu_s"])),
+        ("Mean equivalent CPU cores", number(row["cpu_s"] / row["wall_s"], 2)),
+        ("Resident RAM at return", gib(row["rss_mib"])),
+        (f"Turns/s · {scope}", number(row["turns"] / row["wall_s"], 1)),
+        (f"Tokens/s · {scope}", number(row["tokens"] / row["wall_s"])),
+        ("Turns / source tokens", f"{row['turns']:,} / {row['tokens']:,}"),
+        (
+            "Chunks embedded / reused",
+            f"{row['embedded_chunks']:,} / {row['reused_embedding_chunks']:,}",
+        ),
+    ]
 
 
-def indicator(label, value, note):
-    return (
-        f'<article class="card"><h3 class="card-title">{label}</h3>'
-        f'<p class="metric">{value}</p><p>{note}</p></article>'
+def quality_sections(score):
+    sections = []
+    for scope, title in COHORTS.items():
+        queries = pair(score, scope, "query")
+        rows = []
+        for q in queries:
+            metrics = [("Evidence recall", percent(q["evidence_recall"]))]
+            if scope != "scale":
+                metrics.insert(0, ("Factual-unit F1", percent(q["answer_correctness"])))
+                metrics.extend(
+                    [
+                        (
+                            "Unsupported claims",
+                            f"{q['unsupported']}/{q['atomic_claims']}",
+                        ),
+                        ("Citation support", percent(q["citation_support_rate"])),
+                    ]
+                )
+                if scope == "followup":
+                    metrics.extend(
+                        [
+                            (
+                                "Real-question F1",
+                                percent(q["real"]["answer_correctness"]),
+                            ),
+                            (
+                                "Controlled-question F1",
+                                percent(q["controlled"]["answer_correctness"]),
+                            ),
+                        ]
+                    )
+                else:
+                    metrics.append(
+                        (
+                            "Official QMSum span recall",
+                            percent(q["official_span_recall"]),
+                        )
+                    )
+            else:
+                metrics.append(
+                    ("Cited evidence completeness", percent(q["cited_evidence"]))
+                )
+            metrics.extend(
+                [
+                    (
+                        "Fully correct",
+                        f"{q['outcomes'].get('correct', 0)}/{q['questions']}",
+                    ),
+                    (
+                        "Partial / incorrect / abstained",
+                        " / ".join(
+                            str(q["outcomes"].get(v, 0))
+                            for v in (
+                                "partial",
+                                "incorrect",
+                                "abstained",
+                            )
+                        ),
+                    ),
+                ]
+            )
+            rows.append(metrics)
+        sections.append(block(title, rows))
+    return "".join(sections)
+
+
+def ingestion_sections(scale):
+    target = "scale-turns.txt"
+    stages = {
+        "first": "First ingestion · largest transcript",
+        "disk": "Unchanged reingestion · SQLite index reload",
+        "memory": "Unchanged reingestion · index already in memory",
+        "append_10_turns": "Edited reingestion · ten turns appended",
+    }
+    return "".join(
+        block(
+            title,
+            [
+                indexed_metrics(d[target][stage], stage in {"disk", "memory"})
+                for d in scale
+            ],
+        )
+        for stage, title in stages.items()
     )
 
 
-def bar_group(label, values):
+def all_ingestion(score):
     rows = []
-    for system, color, value in zip(NAMES, ("b", "m"), values, strict=True):
+    labels = {
+        "first": "First build",
+        "disk": "SQLite reopen",
+        "memory": "Memory reopen",
+        "append_10_turns": "Ten-turn append",
+    }
+    for scope in COHORTS:
+        a, b = pair(score, scope, "index")
+        for stage, rates in a.items():
+            other = b[stage]
+            rows.append(
+                (
+                    f"{scope.capitalize()} · {labels[stage]}",
+                    rates["files"],
+                    number(rates["turns"]),
+                    seconds(rates["wall_s"]),
+                    seconds(other["wall_s"]),
+                    cpu_seconds(rates["cpu_s"]),
+                    cpu_seconds(other["cpu_s"]),
+                    number(rates["turns_per_s"], 1),
+                    number(other["turns_per_s"], 1),
+                )
+            )
+    return table(
+        "Ingestion totals by workload",
+        (
+            "Stage",
+            "Files",
+            "Turns",
+            "Standard wall",
+            "MeetAI wall",
+            "Standard CPU",
+            "MeetAI CPU",
+            "Standard turns/s",
+            "MeetAI turns/s",
+        ),
+        rows,
+    )
+
+
+def query_sections(score):
+    results = []
+    for scope, title in COHORTS.items():
+        queries = pair(score, scope, "query")
+        metrics = (
+            ("Fresh median response", "fresh_median_s", seconds),
+            ("Fresh P95 response", "cold_p95_s", seconds),
+            ("Fresh wall time · all questions", "fresh_wall_s", seconds),
+            ("Fresh CPU work · all questions", "fresh_cpu_s", cpu_seconds),
+            ("Mean equivalent CPU cores", "query_mean_cores", lambda v: number(v, 2)),
+            ("Exact replay P95", "warm_p95_s", seconds),
+            ("Exact replay CPU work · all repeats", "warm_cpu_s", cpu_seconds),
+            ("Max RAM at query return", "query_end_rss_mib", gib),
+            ("Run peak process RAM", "process_peak_mib", gib),
+            ("Mean evidence tokens / question", "context_tokens_mean", number),
+            ("Total prompt tokens", "prompt_tokens", number),
+            ("Total generated tokens", "output_tokens", number),
+            ("Fresh generator calls", "llm_calls", number),
+        )
+        groups = metrics_pair(queries, metrics)
+        for q, group, cases in zip(
+            queries, groups, pair(score, scope, "cases"), strict=True
+        ):
+            timings = [c["components_s"] for c in cases]
+            retrieval = mean(
+                sum(
+                    t.get(key, 0)
+                    for key in (
+                        "retrieval_s",
+                        "rerank_s",
+                        "assembly_s",
+                    )
+                )
+                for t in timings
+            )
+            generation = mean(t.get("generation_s", 0) for t in timings)
+            group.extend(
+                (
+                    ("Mean retrieval and evidence assembly", seconds(retrieval)),
+                    ("Mean generation time", seconds(generation)),
+                    (
+                        "Model startup · wall / CPU",
+                        f"{seconds(q['startup']['wall_s'])} / {cpu_seconds(q['startup']['cpu_s'])}",
+                    ),
+                )
+            )
+        results.append(block(title, groups))
+    return "".join(results)
+
+
+def scale_sections(scale):
+    names = list(scale[0])
+    rows = []
+    for name in names:
+        a, b = (d[name] for d in scale)
+        data = [a["first"], b["first"]]
+        turns = data[0]["turns"]
         rows.append(
-            f'<div class="bar-row" aria-label="{system} {pct(value)}">'
-            f'<div class="track" aria-hidden="true"><i class="bar {color}" '
-            f'style="width:{100 * value:.2f}%"></i></div><span>{pct(value)}</span></div>'
-        )
-    return f'<div class="bar-group"><strong>{label}</strong>{"".join(rows)}</div>'
-
-
-def badge(status):
-    if status not in OUTCOMES:
-        raise ValueError(f"Unknown review status {status}")
-    return f'<span class="pill {status}">{status.capitalize()}</span>'
-
-
-def topic_status(review):
-    if review["abstained"]:
-        return "abstained"
-    if review["correctness"] == 1:
-        return "correct"
-    return "partial" if review["matched"] else "incorrect"
-
-
-def topic_tables(data, score):
-    labels = ("Meeting", "Turns", "Source tokens", "Ingest wall s", "Ingest CPU-s")
-    sources = []
-    answers = []
-    for a, b in zip(*(d["records"] for d in data), strict=True):
-        name = a["name"]
-        assert name == b["name"] and a["source_sha256"] == b["source_sha256"]
-        ingest = [r["ingestion"] for r in (a, b)]
-        sources.append(
             (
-                escape(name),
-                num(ingest[0]["turns"]),
-                num(ingest[0]["tokens"]),
-                pair(num(r["wall_s"], 3) for r in ingest),
-                pair(num(r["cpu_s"], 3) for r in ingest),
+                name.removeprefix("scale-"),
+                number(data[0]["tokens"]),
+                number(turns),
+                *(seconds(r["wall_s"]) for r in data),
+                *(number(turns / r["wall_s"], 1) for r in data),
+                *(
+                    seconds(median(q["fresh"]["wall_s"] for q in d["queries"]))
+                    for d in (a, b)
+                ),
             )
         )
-        for queries in zip(a["queries"], b["queries"], strict=True):
-            assert queries[0]["id"] == queries[1]["id"]
-            for system, system_name, q in zip(SYSTEMS, NAMES, queries, strict=True):
-                review = score[system]["by_question"][q["id"]]
-                answers.append(
-                    (
-                        escape(q["id"].removeprefix("topic-")),
-                        system_name,
-                        badge(topic_status(review)),
-                        pct(review["correctness"]),
-                        f"{review['matched']}/{review['gold_units']}",
-                        pct(q["evidence_recall"]),
-                        f"{review['citations_supported']}/{review['atom_count']}",
-                        num(q["cold_repeats_s"][0], 2),
-                        num(q["cpu_s"], 2),
-                        num(q["context_tokens"]),
-                        num(q["usage"]["prompt_tokens"]),
-                        num(q["usage"]["completion_tokens"]),
-                        num(q["llm_calls"]),
-                    )
-                )
     columns = (
-        "Question",
-        "System",
-        "Outcome",
-        "F1",
-        "Gold facts",
-        "Recall",
-        "Supported citations",
-        "Wall s",
-        "CPU-s",
-        "Evidence tokens",
-        "Prompt tokens",
-        "Output tokens",
-        "Calls",
-    )
-    return table("Real transcript ingestion", labels, sources, "mid"), table(
-        "Real question outcomes and resources", columns, answers, "wide"
-    )
-
-
-def scale_tables(data, reviews):
-    sources, entries = [], []
-    counts = {s: Counter() for s in SYSTEMS}
-    for a, b in zip(*(d["records"] for d in data), strict=True):
-        name = a["name"]
-        assert name == b["name"] and a["source_sha256"] == b["source_sha256"]
-        ingest = [r["ingestion"] for r in (a, b)]
-        query_wall = [
-            median(q["cold_repeats_s"][0] for q in r["queries"]) for r in (a, b)
-        ]
-        sources.append(
-            (
-                escape(name.removeprefix("scale-")),
-                num(ingest[0]["tokens"]),
-                num(ingest[0]["turns"]),
-                pair(num(r["wall_s"], 3) for r in ingest),
-                pair(num(r["cpu_s"], 3) for r in ingest),
-                pair(num(w, 4) for w in query_wall),
-                pair(num(r["rss_mib"] / 1024, 2) for r in (a, b)),
-            )
-        )
-        for queries in zip(a["queries"], b["queries"], strict=True):
-            assert queries[0]["id"] == queries[1]["id"]
-            for system, system_name, q in zip(SYSTEMS, NAMES, queries, strict=True):
-                mark = reviews[system][name][q["id"]]
-                if mark["digest"] != q["answer_digest"]:
-                    raise ValueError(f"Unreviewed output {system} {name} {q['id']}")
-                outcome = mark["outcome"]
-                counts[system][outcome] += 1
-                generated = "; ".join(
-                    f"{c['text']} [{', '.join('T' + ref for ref in c['cites'])}]"
-                    for c in q["claims"]
-                )
-                entries.append(
-                    (
-                        escape(name.removeprefix("scale-")),
-                        system_name,
-                        escape(q["question"]),
-                        escape("; ".join(q["expected"])),
-                        escape(generated or "Abstained"),
-                        badge(outcome) + "<br>" + escape(mark["reason"]),
-                        pct(q["cited_evidence"]),
-                        num(q["cold_repeats_s"][0], 4),
-                        num(q["cpu_s"], 4),
-                        num(q["context_tokens"]),
-                        num(q["usage"]["prompt_tokens"]),
-                        num(q["usage"]["completion_tokens"]),
-                        num(q["llm_calls"]),
-                    )
-                )
-    source_columns = (
         "Input",
         "Tokens",
         "Turns",
-        "Ingest wall s",
-        "Ingest CPU-s",
-        "Query median s",
-        "Peak RAM GiB",
+        "Standard build",
+        "MeetAI build",
+        "Standard turns/s",
+        "MeetAI turns/s",
+        "Standard query median",
+        "MeetAI query median",
     )
-    query_columns = (
-        "Input",
-        "System",
-        "Question",
-        "Reference",
-        "Answer and citations",
-        "Outcome",
-        "Cited evidence",
-        "Wall s",
-        "CPU-s",
-        "Evidence tokens",
-        "Prompt tokens",
-        "Output tokens",
-        "Calls",
+    html = table("First ingestion and query time by file", columns, rows)
+    edit_columns = (
+        "Original input",
+        "Standard wall",
+        "MeetAI wall",
+        "Standard CPU",
+        "MeetAI CPU",
+        "Standard chunks reused",
+        "MeetAI chunks reused",
     )
+    edits = []
+    for name in names:
+        a, b = (d[name]["append_10_turns"] for d in scale)
+        if a is not None:
+            edits.append(
+                (
+                    name.removeprefix("scale-"),
+                    seconds(a["wall_s"]),
+                    seconds(b["wall_s"]),
+                    cpu_seconds(a["cpu_s"]),
+                    cpu_seconds(b["cpu_s"]),
+                    number(a["reused_embedding_chunks"]),
+                    number(b["reused_embedding_chunks"]),
+                )
+            )
     return (
-        table("Scale and format ingestion", source_columns, sources, "mid"),
-        table("Scale question outcomes and resources", query_columns, entries, "wide"),
-        counts,
+        html
+        + '<p class="caption">Ten-turn append probes</p>'
+        + table("Edited reingestion", edit_columns, edits)
     )
 
 
-def historical():
-    entries = (
-        ("Phase 3 held-out", "results/phase3/scores.json", ()),
-        ("Phase 4 initial", "results/phase4/scores.json", ("fresh",)),
-        ("Phase 4 release", "results/phase4/release/scores.json", ()),
+def case_result(q):
+    text = (
+        f"{q['outcome'].capitalize()} · Evidence recall {percent(q['evidence_recall'])}"
     )
-    rows = []
-    for title, path, keys in entries:
-        results = load(ROOT / path)
-        cases = [results[s] for s in SYSTEMS]
-        for key in keys:
-            cases = [r[key] for r in cases]
-        rows.append(
-            (
-                f'<a href="{path}">{title}</a>',
-                num(cases[0]["questions"]),
-                pair(pct(r["answer_correctness"]) for r in cases),
-                pair(pct(r["evidence_recall"]) for r in cases),
-                pair(pct(r["unsupported_claim_rate"]) for r in cases),
-                pair(num(r["cold_p95_s"], 2) for r in cases),
+    if "correctness" in q:
+        text += f" · F1 {percent(q['correctness'])}"
+    if "cited_evidence" in q:
+        text += f" · Cited evidence {percent(q['cited_evidence'])}"
+    parts = [
+        text,
+        f"{seconds(q['fresh']['wall_s'])} wall · {cpu_seconds(q['fresh']['cpu_s'])}",
+        f"{q['context_tokens']:,} evidence tokens · {q['prompt_tokens']:,} prompt · "
+        f"{q['completion_tokens']:,} output · {q['llm_calls']} calls",
+    ]
+    if q.get("claims"):
+        for claim in q["claims"]:
+            citations = ", ".join("T" + ref for ref in claim["cites"])
+            parts.append(f"{claim['text']} [{citations}]")
+    return "\n".join(parts)
+
+
+def case_sections(score):
+    sections = []
+    for scope, title in COHORTS.items():
+        rows = []
+        for a, b in zip(*pair(score, scope, "cases"), strict=True):
+            assert a["id"] == b["id"] and a["source"] == b["source"]
+            label = f"{a['id']} · {a['source']}"
+            if "expected" in a:
+                label += "\n" + (", ".join(a["expected"]) or "Unanswerable")
+            rows.append((label, case_result(a), case_result(b)))
+        details = table(title, ("Case / expected answer when public", *NAMES), rows)
+        sections.append(
+            f'<details class="cases"><summary>Per-case results · {escape(title)}</summary>{details}</details>'
+        )
+    return "".join(sections)
+
+
+def history():
+    prior = load(Path("results/phase4/release/scores.json"))
+    topics = load(Path("results/enhancements/scores.json"))
+    profile = load(Path("results/enhancements/fragment-profile.json"))["runs"][-1]
+    sections = []
+    for title, previous, median_key in (
+        ("Earlier final follow-up · 14 questions", prior, "cold_p50_s"),
+        ("Earlier real-topic audit · 10 questions", topics, "median_s"),
+    ):
+        row_defs = (
+            ("Answer F1", "answer_correctness", percent),
+            ("Evidence recall", "evidence_recall", percent),
+            ("Fresh median", median_key, seconds),
+            ("Fresh P95", "cold_p95_s", seconds),
+        )
+        sections.append(
+            block(title, metrics_pair([previous[s] for s in SYSTEMS], row_defs))
+        )
+    preceding = load(Path("results/phase3/scores.json"))
+    initial = load(Path("results/phase4/scores.json"))
+    sections.append(
+        "<details><summary>Phase 3 and initial Phase 4 comparisons</summary>"
+    )
+    for title, data in (
+        ("Phase 3 held-out · 19 questions", [preceding[s] for s in SYSTEMS]),
+        ("Phase 4 initial · 35 questions", [initial[s]["fresh"] for s in SYSTEMS]),
+    ):
+        sections.append(
+            block(
+                title,
+                metrics_pair(
+                    data,
+                    (
+                        ("Answer F1", "answer_correctness", percent),
+                        ("Evidence recall", "evidence_recall", percent),
+                        ("Unsupported claim rate", "unsupported_claim_rate", percent),
+                        ("Fresh P95", "cold_p95_s", seconds),
+                    ),
+                ),
             )
         )
-    return table(
-        "Historical benchmark cohorts",
-        (
-            "Benchmark",
-            "Questions",
-            "F1",
-            "Evidence recall",
-            "Unsupported claims",
-            "Fresh P95 s",
-        ),
-        rows,
-        "mid",
+    sections.append("</details>")
+    old_scale = topics["scale"]
+    old_labels = load(Path("results/enhancements/scale-reviews.json"))
+    old_correct = {
+        s: sum(
+            x["outcome"] == "correct"
+            for rows in old_labels[s].values()
+            for x in rows.values()
+        )
+        for s in SYSTEMS
+    }
+    sections.append(
+        block(
+            "Earlier controlled scale audit · 18 decisions",
+            [
+                [
+                    ("Fully correct", f"{old_correct[s]}/18"),
+                    ("Query CPU work", cpu_seconds(old_scale[s]["query_cpu_s"])),
+                ]
+                for s in SYSTEMS
+            ],
+        )
     )
+    sections.append(
+        f'<p class="note">An earlier isolated 29,840-token turn went from '
+        f"{profile['old']['wall_s']:.2f} s to {profile['new']['wall_s']:.2f} s in the tokenizer "
+        f"after an {profile['speedup']:.2f}× splitter improvement.</p>"
+    )
+    return "".join(sections)
 
 
 def render():
     score = load(RESULTS / "scores.json")
-    topic = [load(RESULTS / f"topic-{s}.json") for s in SYSTEMS]
-    scale = [load(RESULTS / f"scale-{s}.json") for s in SYSTEMS]
-    assert all(r["done"] for r in topic + scale)
-    profile = load(RESULTS / "fragment-profile.json")["runs"]
-    a, b = (score[s] for s in SYSTEMS)
-    topic_sources, topic_rows = topic_tables(topic, score)
-    scale_sources, scale_rows, counts = scale_tables(
-        scale, load(RESULTS / "scale-reviews.json")
-    )
-    base, proposed = (counts[s] for s in SYSTEMS)
-    fastest = profile[-1]["speedup"]
-    cards = (
-        indicator(
-            "Real topic F1",
-            pct(b["answer_correctness"]),
-            f"{pct(a['answer_correctness'])} standard RAG · 10 paired questions",
-        ),
-        indicator(
-            "Synthetic decisions correct",
-            f"{proposed['correct']}/{sum(proposed.values())}",
-            f"{base['correct']}/{sum(base.values())} standard RAG · 9 inputs",
-        ),
-        indicator(
-            "Longest transcript tested",
-            f"{scale[1]['records'][-1]['ingestion']['tokens']:,}",
-            "Normalized tokens across 20,000 speaker turns",
-        ),
-        indicator(
-            "Long-turn splitter speedup",
-            f"{fastest:.2f}×",
-            "Pinned Qwen tokenizer · 29,840-token turn",
-        ),
-    )
-    topic_metrics = (
+    scale = [load(RESULTS / f"scale-{s}.json")["records"] for s in SYSTEMS]
+    a, b = (d["scale-turns.txt"]["append_10_turns"]["wall_s"] for d in scale)
+    hardware = score["hardware"]
+    outcome = score["scale"]["meetai"]["query"]
+    highlights = (
+        ("Edited reingestion · 20,000-turn original", f"{seconds(a)} → {seconds(b)}"),
         (
-            "Fresh median / P95 wall (s)",
-            [f"{r['median_s']:.2f} / {r['cold_p95_s']:.2f}" for r in (a, b)],
+            "Controlled decisions fully correct",
+            f"{outcome['outcomes'].get('correct', 0)}/{outcome['questions']} with MeetAI",
         ),
-        ("Exact-cache P95 (ms)", [num(1000 * r["warm_p95_s"], 3) for r in (a, b)]),
-        ("Fresh query CPU-s (total)", [num(r["cpu_s"], 2) for r in (a, b)]),
-        ("Mean cores during queries", [num(r["cpu_mean_cores"], 2) for r in (a, b)]),
-        ("Ingest throughput (tokens/s)", [num(r["ingest_tokens_s"]) for r in (a, b)]),
-        ("Peak process RAM (GiB)", [num(r["peak_rss_mib"] / 1024, 2) for r in (a, b)]),
-        ("Mean evidence tokens", [num(r["context_tokens"], 1) for r in (a, b)]),
-        (
-            "Total prompt / output tokens",
-            [
-                f"{num(r['prompt_tokens'])} / {num(r['generated_tokens'])}"
-                for r in (a, b)
-            ],
-        ),
-        ("Fresh model calls", [num(r["llm_calls"]) for r in (a, b)]),
     )
-    scale_scores = [score["scale"][s] for s in SYSTEMS]
-    scale_queries = [[q for r in d["records"] for q in r["queries"]] for d in scale]
-    scale_metrics = [
-        (status.capitalize(), [counts[s][status] for s in SYSTEMS])
-        for status in OUTCOMES
-    ]
-    for title, key in (
-        ("Total query wall seconds", "query_wall_s"),
-        ("Total query CPU seconds", "query_cpu_s"),
-        ("Total ingestion CPU seconds", "ingest_cpu_s"),
-    ):
-        scale_metrics.append((title, [num(r[key], 3) for r in scale_scores]))
-    scale_metrics.extend(
-        (
-            (
-                "Fresh model calls",
-                [num(sum(q["llm_calls"] for q in rows)) for rows in scale_queries],
-            ),
-            (
-                "Total prompt / output tokens",
-                [
-                    f"{num(sum(q['usage']['prompt_tokens'] for q in rows))} / "
-                    f"{num(sum(q['usage']['completion_tokens'] for q in rows))}"
-                    for rows in scale_queries
-                ],
-            ),
-        )
-    )
-    tokenizer = table(
-        "Long-turn tokenizer comparison",
-        (
-            "Source tokens",
-            "Turns",
-            "Old wall s",
-            "New wall s",
-            "Old CPU-s",
-            "New CPU-s",
-            "Speedup",
-        ),
-        [
-            (
-                num(r["new"]["source_tokens"]),
-                num(r["new"]["turns"]),
-                num(r["old"]["wall_s"], 3),
-                num(r["new"]["wall_s"], 3),
-                num(r["old"]["cpu_s"], 3),
-                num(r["new"]["cpu_s"], 3),
-                f"{r['speedup']:.2f}×",
-            )
-            for r in profile
-        ],
-        "mid",
-    )
-    cpu = score["hardware"]
     return Template(
         (ROOT / "scripts/dashboard_template.html").read_text(encoding="utf-8")
     ).substitute(
-        indicators="".join(cards),
-        bars="".join(
-            bar_group(title, [a[k], b[k]])
-            for title, k in (
-                ("Factual-unit F1", "answer_correctness"),
-                ("Curated evidence recall", "evidence_recall"),
-                ("Official QMSum span recall", "official_span_recall"),
-                ("Unsupported claims · lower is better", "unsupported_claim_rate"),
-                ("Supported claims by citation", "citation_support_rate"),
-            )
+        hardware=escape(f"{hardware['cpu']} · {hardware['threads']} threads"),
+        highlights="".join(
+            f'<div class="highlight"><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>'
+            for k, v in highlights
         ),
-        topic_summary=comparison(
-            "Real topic latency and resource use", [(n, *v) for n, v in topic_metrics]
-        ),
-        topic_finding=(
-            f"F1 was {pct(a['answer_correctness'])} for standard RAG and {pct(b['answer_correctness'])} for MeetAI. "
-            f"Curated evidence recall was {pct(a['evidence_recall'])} and {pct(b['evidence_recall'])}, respectively. "
-            "The ten-question cohort is too small to establish a general accuracy gain."
-        ),
-        host_note=f"{escape(cpu['cpu'])} · {cpu['threads']} configured threads, {cpu['cpus']} logical CPUs visible.",
-        topic_rows=topic_rows,
-        topic_sources=topic_sources,
-        scale_summary=comparison(
-            "Controlled result outcomes and resources",
-            [(n, *v) for n, v in scale_metrics],
-        ),
-        scale_finding=(
-            "At 20,000 turns, MeetAI returned the revised owner and deadline. Standard RAG returned the former owner. "
-            "Across the three 20,019-token formats, each system reproduced its own output and delivered evidence IDs."
-        ),
-        scale_sources=scale_sources,
-        scale_rows=scale_rows,
-        tokenizer=tokenizer,
-        history=historical(),
+        quality=quality_sections(score),
+        ingestion=ingestion_sections(scale)
+        + "<details><summary>Ingestion and reingestion totals for every workload</summary>"
+        + all_ingestion(score)
+        + "</details>",
+        query=query_sections(score),
+        scale=scale_sections(scale),
+        case_details=case_sections(score),
+        history=history(),
     )
 
 
@@ -413,12 +486,12 @@ def main():
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     path = ROOT / "dashboard.html"
-    report = render()
+    page = render()
     if args.check:
-        if path.read_text(encoding="utf-8") != report:
-            parser.exit(1, "dashboard.html differs from recorded benchmark results\n")
+        if path.read_text(encoding="utf-8") != page:
+            parser.exit(1, "dashboard.html differs from the saved benchmark results\n")
     else:
-        path.write_text(report, encoding="utf-8")
+        path.write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
