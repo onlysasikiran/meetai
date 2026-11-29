@@ -1,0 +1,186 @@
+{
+  "system": "baseline",
+  "config": "adc8e71b37a557fe41d4412c969860fd0d260f0eda95256e67f13a066d482aa5",
+  "hardware": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "cpus": 4,
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "python": "3.12.16",
+    "packages": {
+      "llama-cpp-python": "0.3.19",
+      "onnxruntime": "1.23.2",
+      "numpy": "2.3.5",
+      "tokenizers": "0.22.1",
+      "pypdf": "6.21.4"
+    }
+  },
+  "threads": 4,
+  "startup_s": 1.8866754780000008,
+  "queries": [
+    {
+      "id": "s81037-final",
+      "meeting": "scale-500000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "temporal",
+      "gold_units": 2,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 903,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 1013,
+        "completion_tokens": 27,
+        "total_tokens": 1040
+      },
+      "evidence_recall": 1.0,
+      "stage_s": {
+        "retrieval_s": 0.017025978999981817,
+        "rerank_s": 0.05940697600001954,
+        "assembly_s": 0.01059884999997962,
+        "generation_s": 48.787476269999985,
+        "validation_s": 0.0013813829999946847,
+        "total_s": 48.87817174700001
+      },
+      "cold_repeats_s": [
+        48.878179606
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "787",
+        "788",
+        "789",
+        "790",
+        "791",
+        "792",
+        "793",
+        "794",
+        "795",
+        "796",
+        "14295",
+        "14296",
+        "14297",
+        "14298",
+        "14299",
+        "14300",
+        "14301",
+        "14302",
+        "14303",
+        "14304",
+        "18063",
+        "18064",
+        "18065",
+        "18066",
+        "18067",
+        "18068",
+        "18069",
+        "18070",
+        "18071",
+        "18072"
+      ],
+      "answer_digest": "76959197a5f973600fa4477dba2de47f3a73b0ab25bfa5d639dab35d05188079",
+      "claims": [
+        {
+          "text": "Current delivery owner: Omar . Deadline: June 18",
+          "cites": [
+            "14296",
+            "18068"
+          ]
+        }
+      ],
+      "gold": [
+        "Omar",
+        "June 18"
+      ]
+    },
+    {
+      "id": "s81037-release",
+      "meeting": "scale-500000.txt",
+      "dataset": "Scale",
+      "split": "scale",
+      "category": "multi-hop",
+      "gold_units": 1,
+      "claim_lines": 1,
+      "abstained": false,
+      "context_tokens": 871,
+      "llm_calls": 1,
+      "usage": {
+        "prompt_tokens": 980,
+        "completion_tokens": 17,
+        "total_tokens": 997
+      },
+      "evidence_recall": 0.5,
+      "stage_s": {
+        "retrieval_s": 0.015130328999987341,
+        "rerank_s": 0.052476194999997006,
+        "assembly_s": 0.01057768600000486,
+        "generation_s": 46.528999922000025,
+        "validation_s": 0.0011119839999764736,
+        "total_s": 46.61037330100001
+      },
+      "cold_repeats_s": [
+        46.61038042999999
+      ],
+      "warm_s": [],
+      "route": "standard",
+      "ids": [
+        "787",
+        "788",
+        "789",
+        "790",
+        "791",
+        "792",
+        "793",
+        "794",
+        "795",
+        "796",
+        "8337",
+        "8338",
+        "8339",
+        "8340",
+        "8341",
+        "8342",
+        "8343",
+        "8344",
+        "8345",
+        "8346",
+        "10722",
+        "10723",
+        "10724",
+        "10725",
+        "10726",
+        "10727",
+        "10728",
+        "10729",
+        "10730",
+        "10731"
+      ],
+      "answer_digest": "612d4b10b927eda17032cd1ef3a2c1abbcf6c3789ad1550ad07ab9c93324815a",
+      "claims": [
+        {
+          "text": "Dispatch requires the Maple clearance for Quartz before release",
+          "cites": [
+            "10722"
+          ]
+        }
+      ],
+      "gold": [
+        "Maple"
+      ]
+    }
+  ],
+  "ingestion": {
+    "scale-500000.txt": {
+      "tokens": 500023,
+      "seconds": 41.729623094999994,
+      "cache_hit": false,
+      "turns": 19855,
+      "chunks": 4134,
+      "source_sha256": "6eba585668768332236e47083f67d4578c19d585a7fb705e5806b6197b70349c",
+      "dataset": "Scale"
+    }
+  },
+  "warm_repeats": 5,
+  "peak_rss_mib": 5679.3671875
+}
